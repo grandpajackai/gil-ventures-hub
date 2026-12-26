@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ALINA Atlanta · Interactive Residence World · 1072 W Peachtree St NW</title>
+  <meta name="description" content="Explore ALINA Atlanta — Midtown's 60-story luxury residential tower at 1072 W Peachtree St NW. Step inside the porte-cochère, resort sky terrace, wellness club, and corner skyline residences." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="stage" data-scene="arrival">
+    <div id="camera">
+      <div id="frame">
+        <div id="screen" aria-hidden="true"></div>
+        <div id="layer" aria-label="Interactive architectural stations"></div>
+      </div>
+    </div>
+
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header id="top-chrome">
+      <button id="back" type="button" hidden>← Back to Arrival</button>
+      <div id="brand-lockup">
+        <span class="brand-name">ALINA</span>
+        <span class="brand-sub">1072 W PEACHTREE · MIDTOWN ATLANTA</span>
+      </div>
+      <nav id="room-nav" aria-label="Tower Destinations">
+        <button type="button" class="room-tab" data-room="arrival" aria-current="page">Arrival</button>
+        <button type="button" class="room-tab" data-room="pool">Sky Terrace</button>
+        <button type="button" class="room-tab" data-room="lounge">Lounge &amp; Wellness</button>
+        <button type="button" class="room-tab" data-room="residence">Skyline Suite</button>
+      </nav>
+    </header>
+
+    <section id="caption" aria-live="polite"></section>
+
+    <div id="guide" aria-hidden="true">Drag to pan · Select any marker to explore</div>
+
+    <div id="corner-controls">
+      <a id="walkthrough-link" href="./walkthrough/">Executive Walkthrough</a>
+      <button id="mark" type="button" aria-label="Open tower directory">Directory</button>
+    </div>
+
+    <!-- Tower Directory Dialog -->
+    <dialog id="directory-dialog" aria-label="ALINA Atlanta Directory">
+      <div class="dialog-inner">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow">60 STORIES · MIDTOWN ATLANTA</p>
+            <h2>ALINA Tower Directory</h2>
+          </div>
+          <button type="button" class="close-link" data-close>Close</button>
+        </div>
+        <div class="directory-list">
+          <button type="button" class="dir-row" data-goto="arrival">
+            <span class="dir-num">01</span>
+            <span class="dir-body">
+              <strong>Architectural Arrival &amp; Porte-Cochère</strong>
+              <span>24/7 attended lobby, valet motor court &amp; 30+ EV chargers</span>
+            </span>
+            <span class="dir-arrow">Enter →</span>
+          </button>
+          <button type="button" class="dir-row" data-goto="pool">
+            <span class="dir-num">02</span>
+            <span class="dir-body">
+              <strong>Rooftop Pool &amp; Sky Terrace</strong>
+              <span>Midtown's only high-rise resort lap pool, palms &amp; sunken firepit</span>
+            </span>
+            <span class="dir-arrow">Enter →</span>
+          </button>
+          <button type="button" class="dir-row" data-goto="lounge">
+            <span class="dir-num">03</span>
+            <span class="dir-body">
+              <strong>Co-Working Lounge &amp; Wellness Club</strong>
+              <span>Espresso bar, fireplace salon, 5,200 sq ft fitness &amp; steam saunas</span>
+            </span>
+            <span class="dir-arrow">Enter →</span>
+          </button>
+          <button type="button" class="dir-row" data-goto="residence">
+            <span class="dir-num">04</span>
+            <span class="dir-body">
+              <strong>Corner Skyline Residence Suite</strong>
+              <span>Two-cardinal views, Arabescato quartz &amp; floorplan collection</span>
+            </span>
+            <span class="dir-arrow">Enter →</span>
+          </button>
+        </div>
+        <div class="dialog-foot">
+          <span>1072 W Peachtree St NW, Atlanta, GA 30309 · Leasing Gallery: 30 12th Street NW</span>
+          <a href="tel:4702602774" class="text-link">470-260-2774</a>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Floorplan & Finish Selector Slide-In Drawer -->
+    <dialog id="residence-drawer" class="side-drawer" aria-label="Floorplans and Finish Palette">
+      <div class="drawer-inner">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow">RESIDENCES · FLOORS 2–60</p>
+            <h2>Floorplans &amp; Finishes</h2>
+          </div>
+          <button type="button" class="close-link" data-close>Close</button>
+        </div>
+
+        <div class="finish-section">
+          <p class="section-label">INTERIOR FINISH PALETTE</p>
+          <div class="finish-tabs" role="tablist" aria-label="Finish Tiers">
+            <button type="button" class="finish-tab is-active" data-finish="signature" role="tab" aria-selected="true">Signature</button>
+            <button type="button" class="finish-tab" data-finish="collection" role="tab" aria-selected="false">Collection</button>
+            <button type="button" class="finish-tab" data-finish="penthouse" role="tab" aria-selected="false">Penthouse · 60F</button>
+          </div>
+          <div id="finish-detail" class="finish-detail"></div>
+        </div>
+
+        <div class="plans-section">
+          <p class="section-label">CURRENT AVAILABILITY</p>
+          <div id="plan-list" class="plan-list"></div>
+        </div>
+
+        <div class="drawer-foot">
+          <p class="drawer-note">Lease terms 13–16 months · Pre-installed high-speed anyWAIR WiFi · Pet-friendly with rooftop dog park.</p>
+          <button type="button" id="drawer-book-btn" class="editorial-cta">Schedule Private Tour</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Private Tour Booking Modal -->
+    <dialog id="tour-modal" aria-label="Schedule a Private Tour">
+      <div class="dialog-inner">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow">LEASING GALLERY · 30 12TH STREET NW</p>
+            <h2>Reserve Your Private Viewing</h2>
+          </div>
+          <button type="button" class="close-link" data-close>Close</button>
+        </div>
+
+        <form id="tour-form" class="tour-form">
+          <div class="form-row">
+            <label for="tour-plan">Residence Collection</label>
+            <select id="tour-plan" name="plan">
+              <option value="SA.2 · Studio (464 sq ft · From $1,973 base)">SA.2 · Studio (464 sq ft · From $1,973 base)</option>
+              <option value="1A · 1 Bed / 1 Bath (750 sq ft · From $2,724 base)">1A · 1 Bed / 1 Bath (750 sq ft · From $2,724 base)</option>
+              <option value="1C · 1 Bed / 1 Bath (994 sq ft · From $3,645 base)">1C · 1 Bed / 1 Bath (994 sq ft · From $3,645 base)</option>
+              <option value="2B · 2 Bed / 2 Bath (1,077 sq ft · From $3,929 base)" selected>2B · 2 Bed / 2 Bath (1,077 sq ft · From $3,929 base)</option>
+              <option value="2A-ALT · 2 Bed / 2 Bath (1,125 sq ft · From $4,338 base)">2A-ALT · 2 Bed / 2 Bath (1,125 sq ft · From $4,338 base)</option>
+              <option value="Penthouse &amp; 3-Bedroom Collection (Floors 40–60)">Penthouse &amp; 3-Bedroom Collection (Floors 40–60)</option>
+            </select>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-row">
+              <label for="tour-format">Viewing Format</label>
+              <select id="tour-format" name="format">
+                <option value="In-Person · 30 12th Street NW">In-Person · Leasing Gallery</option>
+                <option value="Live Guided Virtual Tour">Live Guided Virtual Tour</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="tour-movein">Target Move-In</label>
+              <select id="tour-movein" name="movein">
+                <option value="Within 30 Days">Within 30 Days</option>
+                <option value="30–60 Days">30–60 Days</option>
+                <option value="60–90 Days">60–90 Days</option>
+                <option value="Spring 2027">Spring 2027</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-row">
+              <label for="tour-name">Full Name</label>
+              <input id="tour-name" name="name" type="text" placeholder="Alex Morgan" required />
+            </div>
+            <div class="form-row">
+              <label for="tour-email">Email</label>
+              <input id="tour-email" name="email" type="email" placeholder="alex@example.com" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="tour-phone">Phone (Optional)</label>
+            <input id="tour-phone" name="phone" type="tel" placeholder="(404) 555-0192" />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="editorial-cta">Confirm Viewing Request</button>
+            <span class="form-contact">Or call leasing directly: <a href="tel:4702602774" class="text-link">470-260-2774</a></span>
+          </div>
+        </form>
+
+        <div id="tour-confirmation" class="tour-confirmation" hidden>
+          <p class="eyebrow">PRIVATE VIEWING RESERVED</p>
+          <h3>We look forward to welcoming you to ALINA.</h3>
+          <p id="tour-confirm-summary"></p>
+          <p class="confirm-meta">Leasing Gallery · 30 12th Street NW · 1072 W Peachtree St NW, Atlanta, GA 30309 · 470-260-2774</p>
+          <button type="button" id="tour-reset-btn" class="text-link">Modify or book another time</button>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
