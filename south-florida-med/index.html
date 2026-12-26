@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>South Florida Med Group — Private Clinical Sanctuary</title>
+  <meta name="description" content="Explore South Florida Med Group — a serene South Florida clinical sanctuary for comprehensive primary care, psychiatric wellness, IV infusion therapy, and metabolic longevity." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./world.css" />
+</head>
+<body>
+  <main id="stage" data-scene="exterior">
+    <div id="camera">
+      <div id="frame">
+        <div id="screen" aria-hidden="true"></div>
+        <div id="layer"></div>
+      </div>
+    </div>
+
+    <div id="titles">
+      <p>Miami Lakes · South Florida</p>
+      <h1>South Florida Med Group</h1>
+    </div>
+
+    <div id="caption" hidden aria-live="polite"></div>
+
+    <button id="back" hidden type="button" aria-label="Go back">← Exterior</button>
+    <button id="view-all" hidden type="button">View all 5</button>
+    <button id="skip" hidden type="button">Skip</button>
+    <div id="guide" hidden></div>
+
+    <button id="mark" type="button" aria-label="Open sanctuary directory">SF</button>
+
+    <dialog id="directory" aria-label="Sanctuary Directory">
+      <button id="close-dir" type="button" aria-label="Close directory">×</button>
+      <p class="dir-eyebrow">South Florida Med Group</p>
+      <h2 class="dir-title">Private Sanctuary</h2>
+      <nav class="dir-nav" id="dir-nav">
+        <button type="button" data-goto="exterior"><span>01</span>Exterior Arrival</button>
+        <button type="button" data-goto="sanctuary"><span>02</span>The Clinical Sanctuary</button>
+        <button type="button" data-goto="folio"><span>03</span>Care Programs Folio</button>
+      </nav>
+      <div class="dir-foot">
+        <p class="dir-addr">16969 NW 67th Ave, Suite 205 · Miami Lakes, FL 33015<br />Mon–Fri 10 AM – 6 PM · (786) 860-8844</p>
+        <button type="button" class="dir-cta" id="open-consult-btn">Request Private Consultation</button>
+      </div>
+    </dialog>
+
+    <dialog id="drawer" aria-label="All 5 Care Programs">
+      <div class="drawer-head">
+        <div>
+          <p class="dir-eyebrow">Care Programs Folio</p>
+          <h2 class="dir-title">All 5 Clinical Programs</h2>
+        </div>
+        <button id="close-drawer" type="button" aria-label="Close drawer">×</button>
+      </div>
+      <div class="drawer-grid" id="drawer-grid"></div>
+    </dialog>
+
+    <dialog id="consult-modal" aria-label="Private Consultation Request">
+      <button id="close-consult" type="button" aria-label="Close consultation sheet">×</button>
+      <p class="dir-eyebrow">South Florida Med Group · Miami Lakes</p>
+      <h2 class="dir-title">Private Consultation</h2>
+      <p class="consult-sub">Speak with our clinical concierge to schedule an in-clinic or telehealth evaluation. Prefer to call? Reach us directly at <a href="tel:7868608844">(786) 860-8844</a>.</p>
+      <form id="consult-form" class="consult-form">
+        <label>
+          <span>Full Name</span>
+          <input type="text" name="name" required placeholder="Your full name" autocomplete="name" />
+        </label>
+        <div class="consult-row">
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" required placeholder="you@example.com" autocomplete="email" />
+          </label>
+          <label>
+            <span>Phone</span>
+            <input type="tel" name="phone" required placeholder="(786) 000-0000" autocomplete="tel" />
+          </label>
+        </div>
+        <div class="consult-row">
+          <label>
+            <span>Program of Interest</span>
+            <select name="program" id="consult-program">
+              <option value="Executive Longevity Panel">01 · Executive Longevity Panel</option>
+              <option value="Hormone & Metabolic Optimization">02 · Hormone &amp; Metabolic Optimization</option>
+              <option value="IV & Cellular Recovery">03 · IV &amp; Cellular Recovery</option>
+              <option value="Preventive Concierge Medicine">04 · Preventive Concierge Medicine</option>
+              <option value="Aesthetic & Regenerative Care">05 · Aesthetic &amp; Regenerative Care</option>
+              <option value="General Clinical Consultation">General Clinical Consultation</option>
+            </select>
+          </label>
+          <label>
+            <span>Visit Format</span>
+            <select name="format">
+              <option value="In-Clinic · Miami Lakes">In-Clinic · Miami Lakes</option>
+              <option value="Secure Telehealth">Secure Telehealth</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          <span>Notes or Preferred Time</span>
+          <textarea name="notes" rows="2" placeholder="Optional preferred days or care goals"></textarea>
+        </label>
+        <div class="consult-actions">
+          <button type="submit" class="consult-submit">Submit Request</button>
+          <span class="consult-hours">Mon–Fri · 10 AM – 6 PM ET</span>
+        </div>
+        <p id="consult-confirm" class="consult-confirm" hidden>
+          Thank you. Your private consultation request has been prepared for our clinical concierge at <strong>info@southfloridamedgroup.com</strong> · (786) 860-8844.
+        </p>
+      </form>
+    </dialog>
+  </main>
+
+  <script src="./world.js"></script>
+</body>
+</html>

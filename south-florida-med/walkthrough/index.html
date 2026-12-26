@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>South Florida Med Group — Executive Growth Walkthrough · Gil Marketing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f3ec;
+      --surface: #fcfaf6;
+      --ink: #1a1714;
+      --muted: #5c5349;
+      --bronze: #8e6d3f;
+      --rule: rgba(26, 23, 20, 0.14);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 15px/1.68 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px clamp(20px, 5vw, 64px);
+      border-bottom: 1px solid var(--rule);
+      font-size: 11.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .topbar a {
+      color: var(--ink);
+      border-bottom: 1px solid rgba(26, 23, 20, 0.35);
+      padding-bottom: 2px;
+    }
+    .topbar a:hover { color: var(--bronze); border-bottom-color: var(--bronze); }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 5vw, 64px);
+    }
+
+    header.hero {
+      padding: clamp(56px, 9vw, 108px) 0 clamp(44px, 6vw, 72px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .eyebrow {
+      font: 500 11px/1.4 var(--sans);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin: 0 0 18px;
+    }
+    h1 {
+      font: 500 clamp(40px, 6vw, 74px)/0.98 var(--serif);
+      letter-spacing: -0.02em;
+      margin: 0 0 24px;
+      max-width: 18ch;
+    }
+    .lede {
+      font: 300 clamp(16px, 1.9vw, 20px)/1.6 var(--sans);
+      color: var(--muted);
+      max-width: 66ch;
+      margin: 0 0 34px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      align-items: center;
+    }
+    .cta-primary {
+      display: inline-block;
+      padding: 13px 26px;
+      background: var(--ink);
+      color: #f8f2e8;
+      font: 400 12px/1 var(--sans);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .cta-primary:hover { background: var(--bronze); }
+    .cta-link {
+      font: 400 12.5px/1.4 var(--sans);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 3px;
+    }
+    .cta-link:hover { color: var(--bronze); border-bottom-color: var(--bronze); }
+
+    .preview-strip {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      padding: 44px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .preview-strip figure { margin: 0; }
+    .preview-strip img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      border: 1px solid var(--rule);
+    }
+    .preview-strip figcaption {
+      margin-top: 10px;
+      font: 400 11.5px/1.4 var(--sans);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    section.chapter {
+      padding: clamp(48px, 7vw, 84px) 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: clamp(24px, 5vw, 64px);
+      align-items: start;
+    }
+    h2 {
+      font: 500 clamp(30px, 3.6vw, 44px)/1.06 var(--serif);
+      letter-spacing: -0.015em;
+      margin: 0 0 14px;
+    }
+    h3 {
+      font: 500 24px/1.2 var(--serif);
+      margin: 0 0 8px;
+    }
+    .pillar {
+      padding: 24px 0;
+      border-top: 1px solid var(--rule);
+    }
+    .pillar:first-child { border-top: 0; padding-top: 0; }
+    .pillar-num {
+      font: 500 11px/1 var(--sans);
+      letter-spacing: 0.22em;
+      color: var(--bronze);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .pillar p { margin: 0; color: var(--muted); }
+
+    .flow-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 40px;
+      margin-top: 8px;
+    }
+    .flow-item {
+      border-top: 1px solid var(--rule);
+      padding-top: 18px;
+    }
+    .flow-item strong {
+      display: block;
+      font: 500 22px/1.2 var(--serif);
+      margin-bottom: 6px;
+    }
+    .flow-item span {
+      display: block;
+      font: 400 11px/1.4 var(--sans);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 8px;
+    }
+    .flow-item p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    /* Interactive Patient LTV & Membership Retention Estimator */
+    .estimator {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: clamp(24px, 4vw, 44px);
+    }
+    .est-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: clamp(28px, 4vw, 56px);
+      align-items: start;
+    }
+    .controls { display: flex; flex-direction: column; gap: 22px; }
+    .ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .ctrl-head label {
+      font: 400 12px/1.3 var(--sans);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .ctrl-head output {
+      font: 500 22px/1 var(--serif);
+      color: var(--ink);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--bronze);
+      cursor: pointer;
+    }
+    .results {
+      border-left: 1px solid var(--rule);
+      padding-left: clamp(20px, 3.5vw, 40px);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .metric {
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 18px;
+    }
+    .metric:last-child { border-bottom: 0; padding-bottom: 0; }
+    .metric-label {
+      font: 500 11px/1.3 var(--sans);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 6px;
+    }
+    .metric-val {
+      font: 500 clamp(34px, 4vw, 48px)/1 var(--serif);
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .metric-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    footer {
+      padding: 48px 0 72px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { color: var(--ink); border-bottom: 1px solid rgba(26, 23, 20, 0.35); }
+
+    @media (max-width: 820px) {
+      .preview-strip, .chapter-grid, .est-grid, .flow-list { grid-template-columns: 1fr; }
+      .results { border-left: 0; border-top: 1px solid var(--rule); padding-left: 0; padding-top: 24px; }
+      .topbar { flex-direction: column; align-items: flex-start; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <span>Prepared for Danny Cabrera · South Florida Med Group</span>
+    <a href="../index.html">← Launch 3D Clinical Sanctuary</a>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Gil Marketing · Executive Growth Architecture</p>
+      <h1>Compliant Patient Acquisition &amp; Compounding Clinic LTV</h1>
+      <p class="lede">
+        Built around South Florida Med Group’s Miami Lakes clinical foundation—dual board-certified primary &amp; psychiatric care, NeuroStar TMS, IV infusion therapy, and medical weight management—pairing a flagship 3D patient experience with policy-safe paid acquisition and automated membership retention.
+      </p>
+      <div class="hero-actions">
+        <a class="cta-primary" href="../index.html">Open Live 3D World</a>
+        <a class="cta-link" href="#estimator">Model Patient LTV &amp; Retention</a>
+      </div>
+    </header>
+
+    <div class="preview-strip">
+      <figure>
+        <img src="../assets/desktop/exterior.jpg" alt="South Florida Med Group 3D Golden-Hour Exterior Arrival" />
+        <figcaption>01 · Flagship Arrival &amp; Steadicam Atrium Entry</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/desktop/sanctuary.jpg" alt="South Florida Med Group Living Clinical Sanctuary" />
+        <figcaption>02 · Living Clinical Sanctuary &amp; Care Programs Folio</figcaption>
+      </figure>
+    </div>
+
+    <section class="chapter">
+      <div class="chapter-grid">
+        <div>
+          <p class="eyebrow">01 · Paid Acquisition</p>
+          <h2>Policy-Safe Healthcare &amp; Med-Wellness Demand</h2>
+        </div>
+        <div>
+          <div class="pillar">
+            <span class="pillar-num">COMPLIANCE-FIRST CREATIVE</span>
+            <h3>Zero Ad-Account Bans Across Restricted Medical Verticals</h3>
+            <p>Meta and Google routinely flag before-and-after imagery, direct personal-attribute callouts, and unverified peptide or psychiatric claims. Our creative architecture leads with clinical authority, sanctuary environment, and educational biomarker framing—keeping CPMs stable while attracting high-intent Miami Lakes, Aventura, Doral, and Coral Gables patients.</p>
+          </div>
+          <div class="pillar">
+            <span class="pillar-num">HIGH-TRUST LANDING EXPERIENCE</span>
+            <h3>3D Sanctuary Pre-Sells Quality Before the First Call</h3>
+            <p>Instead of dropping paid clicks onto a generic clinic form, prospects step directly into South Florida Med Group’s sunlit sanctuary and lift physical Care Program folios. By the time they book via phone or form, trust is already established and price sensitivity drops.</p>
+          </div>
+          <div class="pillar">
+            <span class="pillar-num">INTENT SEGMENTATION</span>
+            <h3>Dedicated Funnels by Clinical Line</h3>
+            <p>Separate local search and paid social lanes for (1) Executive Longevity &amp; Primary Concierge, (2) Medical Weight &amp; Metabolic Optimization, (3) IV Infusion Recovery, and (4) NeuroStar TMS &amp; Psychiatric Care—each routing into a tailored intake sequence.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-grid">
+        <div>
+          <p class="eyebrow">02 · Compounding LTV</p>
+          <h2>What Happens After the Ad: Automated Retention &amp; Reactivation</h2>
+        </div>
+        <div>
+          <p style="margin-top:0;color:var(--muted);">Paid acquisition only builds real enterprise value when connected directly to email and SMS lifecycle flows. With 800+ trusted patients already in South Florida Med Group’s database, compounding lifetime value starts on day one—before spending an extra dollar on media.</p>
+          <div class="flow-list">
+            <div class="flow-item">
+              <span>Flow 01 · Hours 0–72</span>
+              <strong>Consultation Speed-to-Lead &amp; Show-Rate Flow</strong>
+              <p>Immediate HIPAA-conscious SMS and email confirmation with suite directions, parking details, and clinician introduction—lifting booked-to-show rates without front-desk manual chasing.</p>
+            </div>
+            <div class="flow-item">
+              <span>Flow 02 · Days 14–45</span>
+              <strong>Single-Visit to Membership Bridge</strong>
+              <p>Follows an initial IV drip, weight consultation, or primary visit with an invitation into quarterly biomarker monitoring and monthly wellness membership.</p>
+            </div>
+            <div class="flow-item">
+              <span>Flow 03 · 90-Day Cadence</span>
+              <strong>Biomarker &amp; Protocol Renewal Reminders</strong>
+              <p>Automated 60- and 90-day lab review, peptide refill, and seasonal IV immunity check-ins that turn episodic visits into predictable recurring clinical revenue.</p>
+            </div>
+            <div class="flow-item">
+              <span>Flow 04 · Existing 800+ Base</span>
+              <strong>Dormant Patient Reactivation Engine</strong>
+              <p>Segmented, warm re-engagement campaigns inviting past Miami-Dade primary and psychiatric patients back for preventive wellness, telehealth check-ins, or IV recovery.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="estimator">
+      <p class="eyebrow">03 · Interactive Economics</p>
+      <h2>Patient Lifetime Value &amp; Membership Retention Estimator</h2>
+      <p style="max-width:66ch;color:var(--muted);margin:0 0 28px;">
+        Adjust the clinic parameters below to model how paid acquisition paired with automated membership conversion and reactivation flows compounds South Florida Med Group’s revenue over 12 and 24 months.
+      </p>
+
+      <div class="estimator">
+        <div class="est-grid">
+          <div class="controls">
+            <div>
+              <div class="ctrl-head">
+                <label for="in-patients">New Patients / Month</label>
+                <output id="out-patients">35</output>
+              </div>
+              <input id="in-patients" type="range" min="10" max="120" step="5" value="35" />
+            </div>
+
+            <div>
+              <div class="ctrl-head">
+                <label for="in-initial">Avg. Initial Visit / Panel Value</label>
+                <output id="out-initial">$420</output>
+              </div>
+              <input id="in-initial" type="range" min="150" max="1200" step="10" value="420" />
+            </div>
+
+            <div>
+              <div class="ctrl-head">
+                <label for="in-conv">Membership / Ongoing Plan Conversion</label>
+                <output id="out-conv">38%</output>
+              </div>
+              <input id="in-conv" type="range" min="10" max="75" step="1" value="38" />
+            </div>
+
+            <div>
+              <div class="ctrl-head">
+                <label for="in-retainer">Monthly Membership / IV &amp; Care Retainer</label>
+                <output id="out-retainer">$295</output>
+              </div>
+              <input id="in-retainer" type="range" min="125" max="850" step="5" value="295" />
+            </div>
+
+            <div>
+              <div class="ctrl-head">
+                <label for="in-months">Avg. Membership Retention (Months)</label>
+                <output id="out-months">11 mos</output>
+              </div>
+              <input id="in-months" type="range" min="3" max="24" step="1" value="11" />
+            </div>
+
+            <div>
+              <div class="ctrl-head">
+                <label for="in-react">Existing 800+ Patient Base Reactivated / Quarter</label>
+                <output id="out-react">45</output>
+              </div>
+              <input id="in-react" type="range" min="0" max="150" step="5" value="45" />
+            </div>
+          </div>
+
+          <div class="results" aria-live="polite">
+            <div class="metric">
+              <div class="metric-label">Blended 24-Month Patient LTV</div>
+              <div class="metric-val" id="res-ltv">$1,653</div>
+              <p class="metric-note">Initial clinical revenue plus compounded membership retention per acquired patient.</p>
+            </div>
+
+            <div class="metric">
+              <div class="metric-label">Month-12 Recurring Membership Run-Rate</div>
+              <div class="metric-val" id="res-mrr">$43,159 / mo</div>
+              <p class="metric-note" id="res-members">~146 active recurring wellness members by Month 12.</p>
+            </div>
+
+            <div class="metric">
+              <div class="metric-label">Annualized Clinic Revenue Lift (Acq + Flows)</div>
+              <div class="metric-val" id="res-annual">$524,496 / yr</div>
+              <p class="metric-note" id="res-react-note">Includes $75,600/yr from automated reactivation of existing patients.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>Gil Marketing</strong> · Prepared privately for Danny Cabrera &amp; South Florida Med Group (16969 NW 67th Ave, Suite 205, Miami Lakes, FL 33015).
+      </div>
+      <div>
+        <a href="mailto:brandon@gil.marketing?subject=South%20Florida%20Med%20Group%20%E2%80%94%203D%20Sanctuary%20%26%20Growth%20Engine">brandon@gil.marketing</a>
+        &nbsp;·&nbsp;
+        <a href="../index.html">Return to 3D Sanctuary</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var elP = document.getElementById("in-patients");
+      var elI = document.getElementById("in-initial");
+      var elC = document.getElementById("in-conv");
+      var elR = document.getElementById("in-retainer");
+      var elM = document.getElementById("in-months");
+      var elQ = document.getElementById("in-react");
+
+      var outP = document.getElementById("out-patients");
+      var outI = document.getElementById("out-initial");
+      var outC = document.getElementById("out-conv");
+      var outR = document.getElementById("out-retainer");
+      var outM = document.getElementById("out-months");
+      var outQ = document.getElementById("out-react");
+
+      var resLtv = document.getElementById("res-ltv");
+      var resMrr = document.getElementById("res-mrr");
+      var resMembers = document.getElementById("res-members");
+      var resAnnual = document.getElementById("res-annual");
+      var resReactNote = document.getElementById("res-react-note");
+
+      function fmt(n) {
+        return "$" + Math.round(n).toLocaleString("en-US");
+      }
+
+      function recalc() {
+        var patients = Number(elP.value);
+        var initial = Number(elI.value);
+        var conv = Number(elC.value) / 100;
+        var retainer = Number(elR.value);
+        var months = Number(elM.value);
+        var reactQ = Number(elQ.value);
+
+        outP.textContent = String(patients);
+        outI.textContent = fmt(initial);
+        outC.textContent = Math.round(conv * 100) + "%";
+        outR.textContent = fmt(retainer);
+        outM.textContent = months + " mos";
+        outQ.textContent = String(reactQ);
+
+        var blendedLtv = initial + (conv * retainer * months);
+        var newMembersPerMo = patients * conv;
+        var activeAt12 = Math.round(newMembersPerMo * Math.min(12, months));
+        var mrr12 = activeAt12 * retainer;
+
+        var annualInitial = patients * 12 * initial;
+        var avgActiveYear1 = newMembersPerMo * (Math.min(12, months) + 1) / 2;
+        var annualMembership = avgActiveYear1 * 12 * retainer;
+        var annualReact = reactQ * 4 * initial;
+        var totalAnnual = annualInitial + annualMembership + annualReact;
+
+        resLtv.textContent = fmt(blendedLtv);
+        resMrr.textContent = fmt(mrr12) + " / mo";
+        resMembers.textContent = "~" + activeAt12 + " active recurring wellness members by Month 12.";
+        resAnnual.textContent = fmt(totalAnnual) + " / yr";
+        resReactNote.textContent = "Includes " + fmt(annualReact) + "/yr from automated reactivation of existing patients.";
+      }
+
+      [elP, elI, elC, elR, elM, elQ].forEach(function (el) {
+        el.addEventListener("input", recalc);
+      });
+      recalc();
+    })();
+  </script>
+</body>
+</html>
