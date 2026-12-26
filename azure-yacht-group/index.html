@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Azure Yacht Group — South Florida Yacht Charters, Brokerage &amp; New Builds</title>
+  <meta name="description" content="Step aboard Azure Yacht Group in Fort Lauderdale &amp; Miami. Explore South Florida day charters, Bahamas &amp; Caribbean voyages, independent yacht brokerage, and custom new builds." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #08080a;
+      --ink: #f4f1ea;
+      --muted: #e7dbcb;
+      --gold: #ddc091;
+      --gold-dim: rgba(221, 192, 145, 0.42);
+      --hairline: rgba(244, 241, 234, 0.16);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    #camera {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      background: var(--bg);
+      cursor: grab;
+    }
+    #camera.dragging { cursor: grabbing; }
+
+    #frame {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: center center;
+      will-change: transform;
+      background: #08080a;
+    }
+
+    .scene-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .scene-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .scene-video.visible { opacity: 1; }
+
+    .scene-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      background:
+        radial-gradient(ellipse 65% 50% at 14% 92%, rgba(6, 5, 4, 0.72) 0%, rgba(6, 5, 4, 0.28) 52%, transparent 80%),
+        linear-gradient(to bottom, rgba(6, 5, 4, 0.38) 0%, transparent 18%, transparent 72%, rgba(6, 5, 4, 0.56) 100%);
+    }
+
+    #hotspots {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .hotspot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      background: none;
+      border: none;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      font-family: var(--sans);
+      text-align: left;
+      outline: none;
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hotspot-dot {
+      position: relative;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px rgba(221, 192, 145, 0.22), 0 2px 10px rgba(0, 0, 0, 0.75);
+      flex-shrink: 0;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+    .hotspot-dot::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1px solid rgba(221, 192, 145, 0.55);
+      animation: pulseRing 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.8); opacity: 0.75; }
+      75% { transform: scale(1.65); opacity: 0; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+
+    .hotspot-label {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--ink);
+      white-space: nowrap;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 1px 18px rgba(0, 0, 0, 0.88);
+      border-bottom: 1px solid rgba(221, 192, 145, 0.45);
+      padding-bottom: 2px;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .hotspot:hover .hotspot-dot,
+    .hotspot:focus-visible .hotspot-dot,
+    .hotspot.active .hotspot-dot {
+      transform: scale(1.25);
+      background: #fff7e6;
+    }
+    .hotspot:hover .hotspot-label,
+    .hotspot:focus-visible .hotspot-label,
+    .hotspot.active .hotspot-label {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    #top-nav {
+      position: fixed;
+      top: max(22px, env(safe-area-inset-top));
+      left: 7vw;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-link {
+      background: none;
+      border: none;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 6px 0;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.92);
+      border-bottom: 1px solid rgba(244, 241, 234, 0.35);
+      transition: color 0.25s ease, border-color 0.25s ease, opacity 0.3s ease;
+      text-decoration: none;
+    }
+    .nav-link:hover, .nav-link:focus-visible {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+      outline: none;
+    }
+    .nav-link.hidden {
+      opacity: 0;
+      pointer-events: none;
+      display: none;
+    }
+
+    .brand-whisper {
+      font-size: 11px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.92);
+    }
+
+    #caption {
+      position: fixed;
+      left: 7vw;
+      bottom: max(7.5%, calc(env(safe-area-inset-bottom) + 42px));
+      max-width: min(80vw, 560px);
+      z-index: 20;
+      pointer-events: auto;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      text-shadow: 0 2px 7px #000, 0 1px 21px #050301;
+    }
+    #caption.fading {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .cap-eyebrow {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .cap-title {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(32px, 4.2vw, 54px);
+      line-height: 1.04;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .cap-body {
+      font-family: var(--sans);
+      font-weight: 300;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 16px;
+      max-width: 500px;
+    }
+
+    .cap-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .cap-link {
+      background: none;
+      border: none;
+      padding: 0 0 3px 0;
+      border-bottom: 1px solid rgba(244, 241, 234, 0.55);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      cursor: pointer;
+      text-shadow: 0 2px 7px #000, 0 1px 18px #050301;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+    .cap-link:hover, .cap-link:focus-visible {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+      outline: none;
+    }
+
+    #hint {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 18;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.72);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+      white-space: nowrap;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+    #hint.gone { opacity: 0; }
+
+    #monogram-btn {
+      position: fixed;
+      right: 5vw;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      z-index: 25;
+      background: none;
+      border: 1px solid rgba(221, 192, 145, 0.42);
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 14px;
+      letter-spacing: 0.24em;
+      padding: 8px 13px 8px 16px;
+      cursor: pointer;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+      transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+    }
+    #monogram-btn:hover, #monogram-btn:focus-visible {
+      border-color: var(--gold);
+      color: var(--ink);
+      background: rgba(11, 11, 13, 0.55);
+      outline: none;
+    }
+
+    .overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(6, 6, 8, 0.72);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .overlay-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      width: min(540px, 100vw);
+      height: 100%;
+      background: #0b0b0d;
+      border-left: 1px solid var(--hairline);
+      padding: 36px 32px 44px;
+      overflow-y: auto;
+      transform: translateX(32px);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: text;
+      -webkit-user-select: text;
+      touch-action: pan-y;
+    }
+    .overlay-backdrop.open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    .modal-center {
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-panel {
+      width: min(500px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #0b0b0d;
+      border: 1px solid var(--hairline);
+      padding: 34px 32px;
+      user-select: text;
+      -webkit-user-select: text;
+      touch-action: pan-y;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 24px;
+    }
+    .panel-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .panel-title {
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+    }
+    .close-btn:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+    .dir-list { list-style: none; }
+    .dir-item { border-bottom: 1px solid var(--hairline); }
+    .dir-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 18px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .dir-btn:hover .dir-name { color: var(--gold); }
+    .dir-num {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-right: 14px;
+    }
+    .dir-name {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .dir-meta {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(231, 219, 203, 0.65);
+    }
+    .dir-foot {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .dir-foot a {
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(221, 192, 145, 0.35);
+      align-self: flex-start;
+      padding-bottom: 2px;
+    }
+    .dir-foot a:hover { border-bottom-color: var(--gold); }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .field-label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .field-select, .field-input, .field-textarea {
+      width: 100%;
+      background: #121216;
+      border: 1px solid var(--hairline);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13px;
+      padding: 10px 12px;
+      outline: none;
+    }
+    .field-select:focus, .field-input:focus, .field-textarea:focus {
+      border-color: var(--gold);
+    }
+    .field-textarea { min-height: 76px; resize: vertical; }
+
+    .vessel-count {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(231, 219, 203, 0.68);
+      margin-bottom: 14px;
+    }
+
+    .vessel-list { display: flex; flex-direction: column; }
+    .vessel-row {
+      padding: 18px 0;
+      border-top: 1px solid var(--hairline);
+    }
+    .vessel-row:last-child { border-bottom: 1px solid var(--hairline); }
+    .vessel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    .vessel-name {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .vessel-price {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .vessel-specs {
+      font-size: 12px;
+      color: rgba(231, 219, 203, 0.78);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+    .vessel-rates {
+      font-size: 12px;
+      color: rgba(231, 219, 203, 0.62);
+      margin-bottom: 12px;
+    }
+    .vessel-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .form-stack { display: flex; flex-direction: column; gap: 14px; }
+    .submit-btn {
+      background: var(--gold);
+      color: #0b0b0d;
+      border: none;
+      padding: 13px 20px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .submit-btn:hover { background: #e8cfa4; }
+    .form-note {
+      font-size: 12px;
+      line-height: 1.55;
+      color: rgba(231, 219, 203, 0.72);
+    }
+    .form-note a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(221, 192, 145, 0.4); }
+
+    @media (max-width: 680px) {
+      #top-nav { left: 6vw; top: max(18px, env(safe-area-inset-top)); }
+      #caption {
+        left: 6vw;
+        right: 6vw;
+        max-width: none;
+        bottom: max(11%, calc(env(safe-area-inset-bottom) + 56px));
+      }
+      .cap-title { font-size: clamp(28px, 8.2vw, 38px); }
+      .cap-body { font-size: 13px; margin-bottom: 14px; }
+      .cap-actions { gap: 16px; }
+      .hotspot-label { font-size: 10px; letter-spacing: 0.16em; }
+      #monogram-btn { right: 6vw; bottom: max(16px, env(safe-area-inset-bottom)); padding: 7px 11px 7px 13px; font-size: 12px; }
+      #hint { bottom: max(14px, env(safe-area-inset-bottom)); font-size: 10px; left: 6vw; transform: none; }
+      .filter-grid { grid-template-columns: 1fr; }
+      .drawer-panel { padding: 26px 20px 36px; }
+      .modal-panel { padding: 26px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="camera" aria-label="Interactive yacht environment">
+    <div id="frame">
+      <div id="video-stage" class="scene-layer"></div>
+      <div id="hotspots" aria-label="Room doorways and experience stations"></div>
+    </div>
+  </div>
+
+  <div class="scene-vignette" aria-hidden="true"></div>
+
+  <nav id="top-nav" aria-label="Primary navigation">
+    <button id="back-btn" class="nav-link hidden" type="button">&larr; Back to Arrival</button>
+    <span id="arrival-whisper" class="brand-whisper">Azure Yacht Group &middot; Fort Lauderdale</span>
+  </nav>
+
+  <section id="caption" aria-live="polite">
+    <div class="cap-eyebrow" id="cap-eyebrow"></div>
+    <h1 class="cap-title" id="cap-title"></h1>
+    <p class="cap-body" id="cap-body"></p>
+    <div class="cap-actions" id="cap-actions"></div>
+  </section>
+
+  <div id="hint">Select a doorway to step aboard</div>
+
+  <button id="monogram-btn" type="button" aria-label="Open Azure Yacht Group room directory">AYG</button>
+
+  <div id="dir-overlay" class="overlay-backdrop modal-center" role="dialog" aria-modal="true" aria-labelledby="dir-title">
+    <div class="modal-panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-eyebrow">515 E Las Olas Blvd &middot; Fort Lauderdale</div>
+          <h2 class="panel-title" id="dir-title">Aboard Azure Yacht Group</h2>
+        </div>
+        <button class="close-btn" type="button" data-close="dir-overlay">Close</button>
+      </div>
+      <ul class="dir-list">
+        <li class="dir-item">
+          <button class="dir-btn" type="button" data-room="arrival">
+            <span><span class="dir-num">01</span><span class="dir-name">Marina &amp; Boarding Pier</span></span>
+            <span class="dir-meta">Arrival</span>
+          </button>
+        </li>
+        <li class="dir-item">
+          <button class="dir-btn" type="button" data-room="aftdeck">
+            <span><span class="dir-num">02</span><span class="dir-name">Aft Deck &amp; Sunset Lounge</span></span>
+            <span class="dir-meta">Charters</span>
+          </button>
+        </li>
+        <li class="dir-item">
+          <button class="dir-btn" type="button" data-room="salon">
+            <span><span class="dir-num">03</span><span class="dir-name">Main Salon &amp; Interior</span></span>
+            <span class="dir-meta">Brokerage</span>
+          </button>
+        </li>
+        <li class="dir-item">
+          <button class="dir-btn" type="button" data-room="flybridge">
+            <span><span class="dir-num">04</span><span class="dir-name">Flybridge &amp; Charter Desk</span></span>
+            <span class="dir-meta">Matcher</span>
+          </button>
+        </li>
+      </ul>
+      <div class="dir-foot">
+        <div>(754) 444-6729 &middot; charters@azureyachtgroup.com &middot; sales@azureyachtgroup.com</div>
+        <a href="walkthrough/">Executive Winter Growth Walkthrough &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="matcher-overlay" class="overlay-backdrop" role="dialog" aria-modal="true" aria-labelledby="matcher-title">
+    <div class="drawer-panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-eyebrow">Verified Fleet &middot; Azure Yacht Group</div>
+          <h2 class="panel-title" id="matcher-title">Charter Route &amp; Vessel Matcher</h2>
+        </div>
+        <button class="close-btn" type="button" data-close="matcher-overlay">Close</button>
+      </div>
+
+      <div class="filter-grid">
+        <div>
+          <label class="field-label" for="f-region">Departure / Region</label>
+          <select id="f-region" class="field-select">
+            <option value="all">All South Florida &amp; Islands</option>
+            <option value="miami">Miami Beach &amp; Miami</option>
+            <option value="ftlaud">Fort Lauderdale &amp; South Florida</option>
+            <option value="sunny">Sunny Isles &amp; Haulover</option>
+            <option value="islands">Bahamas &amp; Caribbean</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="f-duration">Charter Length</label>
+          <select id="f-duration" class="field-select">
+            <option value="all">Day &amp; Multi-Day Voyages</option>
+            <option value="day">Day Charters (3&ndash;10 hr)</option>
+            <option value="weekly">Multi-Day &amp; Weekly</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="vessel-count" id="vessel-count"></div>
+      <div class="vessel-list" id="vessel-list"></div>
+    </div>
+  </div>
+
+  <div id="inquiry-overlay" class="overlay-backdrop modal-center" role="dialog" aria-modal="true" aria-labelledby="inquiry-title">
+    <div class="modal-panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-eyebrow">Private Charter Desk</div>
+          <h2 class="panel-title" id="inquiry-title">Request Private Charter</h2>
+        </div>
+        <button class="close-btn" type="button" data-close="inquiry-overlay">Close</button>
+      </div>
+
+      <form id="charter-form" class="form-stack">
+        <div>
+          <label class="field-label" for="q-vessel">Selected Vessel or Route</label>
+          <input id="q-vessel" class="field-input" type="text" value="South Florida Day Charter — Bespoke Match" required />
+        </div>
+        <div class="filter-grid" style="margin-bottom:0">
+          <div>
+            <label class="field-label" for="q-name">Your Name</label>
+            <input id="q-name" class="field-input" type="text" placeholder="Full name" required />
+          </div>
+          <div>
+            <label class="field-label" for="q-guests">Guests &amp; Date</label>
+            <input id="q-guests" class="field-input" type="text" placeholder="e.g. 8 guests, Jan 18" required />
+          </div>
+        </div>
+        <div class="filter-grid" style="margin-bottom:0">
+          <div>
+            <label class="field-label" for="q-email">Email</label>
+            <input id="q-email" class="field-input" type="email" placeholder="you@domain.com" required />
+          </div>
+          <div>
+            <label class="field-label" for="q-phone">Phone</label>
+            <input id="q-phone" class="field-input" type="tel" placeholder="(754) 000-0000" />
+          </div>
+        </div>
+        <div>
+          <label class="field-label" for="q-notes">Itinerary Notes</label>
+          <textarea id="q-notes" class="field-textarea" placeholder="Preferred departure marina, half-day or full-day, provisioning, or charter-before-you-buy interest..."></textarea>
+        </div>
+        <button class="submit-btn" type="submit">Prepare Charter Brief</button>
+        <p id="form-status" class="form-note">
+          Prefer to speak directly with the Fort Lauderdale desk? Call <a href="tel:+17544446729">(754) 444-6729</a> or email <a href="mailto:charters@azureyachtgroup.com">charters@azureyachtgroup.com</a>.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var ASPECT = 16 / 9;
+
+      var FLEET = [
+        {
+          name: "Sunseeker 60",
+          region: "miami",
+          duration: "day",
+          port: "Miami Beach Marina",
+          length: "60 ft",
+          guests: "Up to 13 guests",
+          headline: "From $4,500",
+          rates: "Half Day (4 hr) $4,500 · Full Day (8 hr) $8,500 · Extended Day (10 hr) $10,500",
+          url: "https://www.azureyachtgroup.com/products/sunseeker-60-charter-miami"
+        },
+        {
+          name: "Prestige 70 Flybridge",
+          region: "miami",
+          duration: "day",
+          port: "Miami Beach",
+          length: "70 ft",
+          guests: "Day Charter · Hardtop Flybridge",
+          headline: "From $3,900",
+          rates: "Half Day (4 hr) $3,900 · Extended Day (6 hr) $5,200 · Full Day (8 hr) $6,500",
+          url: "https://www.azureyachtgroup.com/products/prestige-70-flybridge-charter-miami-beach"
+        },
+        {
+          name: "2022 Azimut 55 Flybridge",
+          region: "ftlaud",
+          duration: "day",
+          port: "Fort Lauderdale & South Florida",
+          length: "55 ft",
+          guests: "Up to 12 guests",
+          headline: "From $4,000",
+          rates: "Half Day (4 hr) $4,000 · Full Day (8 hr) $7,500 · Extended Day (10 hr) $9,200",
+          url: "https://www.azureyachtgroup.com/products/2022-azimut-50-flybridge"
+        },
+        {
+          name: "2025 Galeon 55 Flybridge",
+          region: "sunny",
+          duration: "day",
+          port: "Sunny Isles",
+          length: "55 ft",
+          guests: "Up to 12 guests · 3 cabins · Crew of 2",
+          headline: "From $3,900",
+          rates: "Half Day (4 hr) $3,900 · Extended Day (6 hr) $5,460 · Full Day (8 hr) $6,500",
+          url: "https://www.azureyachtgroup.com/products/galeon-55-charter-sunny-isles"
+        },
+        {
+          name: "Sea Ray Sundancer 60",
+          region: "ftlaud",
+          duration: "day",
+          port: "Fort Lauderdale & South Florida",
+          length: "60 ft",
+          guests: "Up to 12 guests · 3 cabins",
+          headline: "From $2,700",
+          rates: "Half Day (4 hr) $2,700 · Full Day (8 hr) $5,200 · Full Day + Sunset (10 hr) $6,500",
+          url: "https://www.azureyachtgroup.com/products/sea-ray-sundancer-60-charter-south-florida"
+        },
+        {
+          name: "Fjord 41 XL",
+          region: "ftlaud",
+          duration: "day",
+          port: "South Florida",
+          length: "41 ft",
+          guests: "Day Charter · Open Nordic Deck",
+          headline: "From $3,000",
+          rates: "Half Day (4 hr) $3,000 · Extended Day (6 hr) $4,500 · Full Day (8 hr) $5,800",
+          url: "https://www.azureyachtgroup.com/products/fjord-41-xl-charter-scandinavian-elegance"
+        },
+        {
+          name: "Prestige 420 Flybridge",
+          region: "miami",
+          duration: "day",
+          port: "Miami",
+          length: "42 ft",
+          guests: "Day & Sunset Cruise",
+          headline: "From $2,200",
+          rates: "Half Day (4 hr) $2,200 · Sunset Cruise (3 hr) $2,700 · Full Day (8 hr) $5,000",
+          url: "https://www.azureyachtgroup.com/products/prestige-420-flybridge-charter-miami"
+        },
+        {
+          name: "Beneteau Gran Turismo 40",
+          region: "sunny",
+          duration: "day",
+          port: "Haulover",
+          length: "40 ft",
+          guests: "Up to 10 guests",
+          headline: "From $1,430",
+          rates: "Half Day (4 hr) $1,430 · Extended Day (6 hr) $1,950 · Full Day (8 hr) $2,470 · Sunset (4 hr) $2,800",
+          url: "https://www.azureyachtgroup.com/products/beneteau-gran-turismo-40-charter-haulover"
+        },
+        {
+          name: "PLAYTIME · 64' Lagoon Power Catamaran",
+          region: "islands",
+          duration: "weekly",
+          port: "Nassau, Bahamas",
+          length: "64 ft",
+          guests: "6 guests · 3 en-suite cabins · Crew of 3",
+          headline: "Multi-Day · Inquire",
+          rates: "Tailored Bahamas term charters departing Nassau",
+          url: "https://www.azureyachtgroup.com/products/playtime-64-lagoon-power-catamaran-charter-bahamas"
+        },
+        {
+          name: "A-PLAN · 2025 Sunreef 80 Catamaran",
+          region: "islands",
+          duration: "weekly",
+          port: "St. Maarten & BVI",
+          length: "78.8 ft",
+          guests: "9 guests · 4 cabins · Crew of 4",
+          headline: "Winter Weeks · Inquire",
+          rates: "Caribbean winter term charters · St. Maarten & British Virgin Islands",
+          url: "https://www.azureyachtgroup.com/products/a-plan-sunreef-80-catamaran-charter-st-maarten-bvi"
+        },
+        {
+          name: "TIGA LAUT · 50 m Tankoa Superyacht",
+          region: "islands",
+          duration: "weekly",
+          port: "Caribbean",
+          length: "163 ft 9 in",
+          guests: "6 staterooms · Full Superyacht Crew",
+          headline: "20% Off Jan 2027",
+          rates: "Weekly Caribbean superyacht charter · Custom provisioning & APA",
+          url: "https://www.azureyachtgroup.com/products/tiga-laut-50-m-tankoa-charter-caribbean-20-off-january-2027"
+        }
+      ];
+
+      var ROOMS = {
+        arrival: {
+          video: "assets/media/arrival.mp4",
+          poster: "assets/media/arrival-poster.jpg",
+          mobileFocus: 0.44, desktopFocus: 0.44,
+          caption: {
+            eyebrow: "Fort Lauderdale · Miami · South Florida",
+            title: "Azure Yacht Group",
+            body: "A boutique yacht partner on your side of the table—for South Florida day charters, Bahamas & Caribbean voyages, independent brokerage, and custom new builds.",
+            actions: [
+              { label: "Step onto Aft Deck", room: "aftdeck" },
+              { label: "Charter Matcher", action: "openMatcher" },
+              { label: "Call (754) 444-6729", href: "tel:+17544446729" }
+            ]
+          },
+          hotspots: [
+            { x: 47, y: 53, label: "Aft Deck Lounge", room: "aftdeck" },
+            { x: 60, y: 41, label: "Main Salon", room: "salon" },
+            { x: 61, y: 23, label: "Flybridge Desk", room: "flybridge" }
+          ]
+        },
+        aftdeck: {
+          video: "assets/media/aftdeck.mp4",
+          poster: "assets/media/aftdeck-poster.jpg",
+          mobileFocus: 0.48,
+          caption: {
+            eyebrow: "02 · Aft Deck & Sunset Champagne Lounge",
+            title: "Biscayne Bay at Dusk",
+            body: "Forty-two curated charter yachts across Miami Beach Marina, Fort Lauderdale, Sunny Isles, and Haulover—crewed, provisioned, and rated 5.0 across verified Google client reviews.",
+            actions: [
+              { label: "Open Charter Matcher", action: "openMatcher" },
+              { label: "Enter Main Salon", room: "salon" },
+              { label: "Request Private Charter", action: "openInquiry" }
+            ]
+          },
+          hotspots: [
+            {
+              x: 45, y: 44, label: "Crew & Hospitality",
+              caption: {
+                eyebrow: "5.0 Verified Google Reviews · Crewed Charters",
+                title: "Smooth, Calm, Handled",
+                body: "\"The crew was super professional the whole way through… Everything felt smooth, calm, handled.\" — Dmitry S., 2-day charter. Every vessel arrives immaculate, crewed, and tailored to your group.",
+                actions: [
+                  { label: "Request Private Charter", action: "openInquiry" },
+                  { label: "View Day Charter Fleet", action: "openMatcher" }
+                ]
+              }
+            },
+            {
+              x: 20, y: 31, label: "South Florida Routes",
+              caption: {
+                eyebrow: "Miami Beach · Fort Lauderdale · Sunny Isles · Haulover",
+                title: "Four Home Ports",
+                body: "Depart from Miami Beach Marina for Biscayne Bay & Star Island, Fort Lauderdale for the Intracoastal and Atlantic, Sunny Isles & Haulover for sandbar afternoons, or cross to Nassau and the BVI.",
+                actions: [
+                  { label: "Filter Fleet by Port", action: "openMatcher" },
+                  { label: "Ascend to Flybridge", room: "flybridge" }
+                ]
+              }
+            },
+            {
+              x: 74, y: 56, label: "Day Charter Rates",
+              caption: {
+                eyebrow: "Half-Day, Full-Day & Sunset Cruising",
+                title: "From $1,300 to Superyachts",
+                body: "Day charters range from the Beneteau Gran Turismo 38 ($1,300 half-day) and Sea Ray Sundancer 60 ($2,700) to the Azimut 55 ($4,000) and Sunseeker 60 Miami ($4,500 half-day / $8,500 full-day).",
+                actions: [
+                  { label: "Compare Verified Vessels", action: "openMatcher" },
+                  { label: "Request Private Charter", action: "openInquiry" }
+                ]
+              }
+            }
+          ]
+        },
+        salon: {
+          video: "assets/media/salon.mp4",
+          poster: "assets/media/salon-poster.jpg",
+          mobileFocus: 0.45,
+          caption: {
+            eyebrow: "03 · Main Salon & Interior Showcase",
+            title: "On Your Side of the Table",
+            body: "Independent yacht brokerage carried out in line with IYBA practices from 515 E Las Olas Blvd, Suite 1301. We represent you—not a shipyard or a brand.",
+            actions: [
+              { label: "Ascend to Flybridge", room: "flybridge" },
+              { label: "Email Sales Desk", href: "mailto:sales@azureyachtgroup.com?subject=Brokerage%20%26%20New%20Build%20Consultation" }
+            ]
+          },
+          hotspots: [
+            {
+              x: 39, y: 47, label: "Brokerage Collection",
+              caption: {
+                eyebrow: "Verified Pre-Owned & Motor Yachts for Sale",
+                title: "Curated South Florida Listings",
+                body: "Featured brokerage includes the 2021 Ocean Alexander 32L GALILEO ($9,995,000), 2020 Riva 110' Dolcevita NO SURRENDER ($8,950,000), 2010 Sunseeker 40M ABOUT TIME ($8,750,000), and 2024 Absolute Navetta 68 DOUBLE DOWN ($3,299,000).",
+                actions: [
+                  { label: "Inquire with Brokerage", href: "mailto:sales@azureyachtgroup.com?subject=South%20Florida%20Brokerage%20Inquiry" },
+                  { label: "View on AzureYachtGroup.com", href: "https://www.azureyachtgroup.com", external: true }
+                ]
+              }
+            },
+            {
+              x: 18, y: 48, label: "New Construction",
+              caption: {
+                eyebrow: "Brief · Design · Build · Delivery",
+                title: "Managed Custom New Builds",
+                body: "Owner-side project management across Sanlorenzo Yachts (500EXP 47 m Explorer, $37.67M), Canados Yachts (Oceanic 100 Shadow, $10.5M), Franco Gnessi / DYD (AWAHA 160, $45M), Monarch Yachts, and Azure Yacht Design.",
+                actions: [
+                  { label: "Discuss a New Build", href: "mailto:sales@azureyachtgroup.com?subject=New%20Construction%20Brief" },
+                  { label: "Call (754) 444-6729", href: "tel:+17544446729" }
+                ]
+              }
+            },
+            {
+              x: 65, y: 47, label: "Charter Before You Buy",
+              caption: {
+                eyebrow: "One Accountable Team",
+                title: "Try the Layout at Sea First",
+                body: "Experience a builder, length, and crew layout on charter before committing to ownership. The same advisors you meet on the first call guide you from sea trial through closing or delivery.",
+                actions: [
+                  { label: "Match a Trial Charter", action: "openMatcher" },
+                  { label: "Request Consultation", action: "openInquiry" }
+                ]
+              }
+            }
+          ]
+        },
+        flybridge: {
+          video: "assets/media/flybridge.mp4",
+          poster: "assets/media/flybridge-poster.jpg",
+          mobileFocus: 0.56,
+          caption: {
+            eyebrow: "04 · Flybridge & Private Charter Desk",
+            title: "Chart Your Winter Passage",
+            body: "Match verified South Florida day yachts, Nassau power catamarans, and Caribbean superyachts by home port and duration—then send your brief straight to our Fort Lauderdale charter desk.",
+            actions: [
+              { label: "Open Route & Vessel Matcher", action: "openMatcher" },
+              { label: "Request Private Charter", action: "openInquiry" }
+            ]
+          },
+          hotspots: [
+            { x: 69, y: 55, label: "Route & Vessel Matcher", action: "openMatcher" },
+            { x: 18, y: 58, label: "Request Private Charter", action: "openInquiry" },
+            {
+              x: 34, y: 40, label: "Bahamas & Caribbean",
+              caption: {
+                eyebrow: "Multi-Day & Weekly Term Charters",
+                title: "Nassau, St. Maarten & BVI",
+                body: "Extend beyond South Florida aboard PLAYTIME (64' Lagoon Power Catamaran in Nassau), the 2025 Sunreef 80 A-PLAN in St. Maarten & BVI, or the 50 m Tankoa TIGA LAUT (20% off January 2027).",
+                actions: [
+                  { label: "Filter Island Voyages", action: "openIslands" },
+                  { label: "Request Private Charter", action: "openInquiry" }
+                ]
+              }
+            }
+          ]
+        }
+      };
+
+      var cameraEl = document.getElementById("camera");
+      var frameEl = document.getElementById("frame");
+      var stageEl = document.getElementById("video-stage");
+      var hotspotsEl = document.getElementById("hotspots");
+      var backBtn = document.getElementById("back-btn");
+      var arrivalWhisper = document.getElementById("arrival-whisper");
+      var captionEl = document.getElementById("caption");
+      var capEyebrow = document.getElementById("cap-eyebrow");
+      var capTitle = document.getElementById("cap-title");
+      var capBody = document.getElementById("cap-body");
+      var capActions = document.getElementById("cap-actions");
+      var hintEl = document.getElementById("hint");
+
+      var currentRoom = "arrival";
+      var activeVideo = null;
+      var panX = 0;
+      var maxPanX = 0;
+      var targetParallaxX = 0;
+      var currentParallaxX = 0;
+      var isDragging = false;
+      var dragStartX = 0;
+      var dragStartPan = 0;
+      var interacted = false;
+
+      function dismissHint() {
+        if (!interacted) {
+          interacted = true;
+          hintEl.classList.add("gone");
+        }
+      }
+
+      function layoutFrame(resetFocus) {
+        var vw = window.innerWidth;
+        var vh = window.innerHeight;
+        var isMobile = vw < 860;
+        var fw, fh;
+
+        if (vw / vh > ASPECT) {
+          fw = vw * 1.04;
+          fh = fw / ASPECT;
+        } else {
+          fh = vh * (isMobile ? 1.0 : 1.04);
+          fw = fh * ASPECT;
+        }
+
+        frameEl.style.width = Math.ceil(fw) + "px";
+        frameEl.style.height = Math.ceil(fh) + "px";
+        maxPanX = Math.max(0, (fw - vw) / 2);
+
+        if (resetFocus) {
+          var focus = isMobile
+            ? (ROOMS[currentRoom].mobileFocus != null ? ROOMS[currentRoom].mobileFocus : 0.5)
+            : (ROOMS[currentRoom].desktopFocus != null ? ROOMS[currentRoom].desktopFocus : 0.5);
+          panX = (0.5 - focus) * (fw - vw);
+          panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
+        } else {
+          panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
+        }
+
+        if (isMobile && !interacted) {
+          hintEl.textContent = "Drag to pan · Tap a doorway";
+        }
+        applyTransform();
+      }
+
+      function applyTransform() {
+        var offsetX = panX + currentParallaxX;
+        frameEl.style.transform = "translate3d(calc(-50% + " + offsetX.toFixed(1) + "px), -50%, 0)";
+      }
+
+      function tickParallax() {
+        if (Math.abs(targetParallaxX - currentParallaxX) > 0.08) {
+          currentParallaxX += (targetParallaxX - currentParallaxX) * 0.08;
+          applyTransform();
+        }
+        requestAnimationFrame(tickParallax);
+      }
+
+      window.addEventListener("pointermove", function (e) {
+        if (isDragging) {
+          var dx = e.clientX - dragStartX;
+          if (Math.abs(dx) > 6) dismissHint();
+          panX = Math.max(-maxPanX, Math.min(maxPanX, dragStartPan + dx));
+          applyTransform();
+          return;
+        }
+        if (window.innerWidth >= 860 && maxPanX > 0) {
+          var norm = (e.clientX / window.innerWidth) - 0.5;
+          targetParallaxX = -norm * Math.min(28, maxPanX * 0.85);
+        }
+      });
+
+      cameraEl.addEventListener("pointerdown", function (e) {
+        if (e.target.closest("button, a")) return;
+        if (maxPanX <= 1) return;
+        isDragging = true;
+        dragStartX = e.clientX;
+        dragStartPan = panX;
+        cameraEl.classList.add("dragging");
+      });
+
+      window.addEventListener("pointerup", function () {
+        isDragging = false;
+        cameraEl.classList.remove("dragging");
+      });
+      window.addEventListener("pointercancel", function () {
+        isDragging = false;
+        cameraEl.classList.remove("dragging");
+      });
+
+      function renderCaption(data) {
+        captionEl.classList.add("fading");
+        window.setTimeout(function () {
+          capEyebrow.textContent = data.eyebrow || "";
+          capTitle.textContent = data.title || "";
+          capBody.textContent = data.body || "";
+          capActions.innerHTML = "";
+          (data.actions || []).forEach(function (act) {
+            if (act.href) {
+              var a = document.createElement("a");
+              a.className = "cap-link";
+              a.href = act.href;
+              if (act.external) {
+                a.target = "_blank";
+                a.rel = "noopener noreferrer";
+              }
+              a.textContent = act.label;
+              capActions.appendChild(a);
+            } else {
+              var b = document.createElement("button");
+              b.type = "button";
+              b.className = "cap-link";
+              b.textContent = act.label;
+              b.addEventListener("click", function () { handleAction(act); });
+              capActions.appendChild(b);
+            }
+          });
+          captionEl.classList.remove("fading");
+        }, 160);
+      }
+
+      function handleAction(act) {
+        dismissHint();
+        if (act.room) {
+          goToRoom(act.room);
+        } else if (act.action === "openMatcher") {
+          openOverlay("matcher-overlay");
+        } else if (act.action === "openIslands") {
+          document.getElementById("f-region").value = "islands";
+          document.getElementById("f-duration").value = "all";
+          renderFleet();
+          openOverlay("matcher-overlay");
+        } else if (act.action === "openInquiry") {
+          openInquiry();
+        }
+      }
+
+      function renderHotspots(roomKey) {
+        hotspotsEl.innerHTML = "";
+        var room = ROOMS[roomKey];
+        room.hotspots.forEach(function (hs) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "hotspot";
+          btn.style.left = hs.x + "%";
+          btn.style.top = hs.y + "%";
+          btn.innerHTML = '<span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label">' + hs.label + '</span>';
+          btn.addEventListener("click", function () {
+            dismissHint();
+            hotspotsEl.querySelectorAll(".hotspot").forEach(function (el) { el.classList.remove("active"); });
+            btn.classList.add("active");
+            if (hs.room) {
+              goToRoom(hs.room);
+            } else if (hs.action) {
+              handleAction({ action: hs.action });
+            } else if (hs.caption) {
+              renderCaption(hs.caption);
+            }
+          });
+          hotspotsEl.appendChild(btn);
+        });
+      }
+
+      function swapVideo(src, poster) {
+        var incoming = document.createElement("video");
+        incoming.className = "scene-video";
+        incoming.src = src;
+        incoming.poster = poster;
+        incoming.autoplay = true;
+        incoming.muted = true;
+        incoming.loop = true;
+        incoming.playsInline = true;
+        incoming.setAttribute("muted", "");
+        incoming.setAttribute("playsinline", "");
+        incoming.setAttribute("autoplay", "");
+        incoming.setAttribute("loop", "");
+        incoming.preload = "auto";
+        stageEl.appendChild(incoming);
+
+        var committed = false;
+        function commit() {
+          if (committed) return;
+          committed = true;
+          var outgoing = activeVideo;
+          activeVideo = incoming;
+          incoming.classList.add("visible");
+          if (outgoing && outgoing !== incoming) {
+            window.setTimeout(function () {
+              if (outgoing.parentNode) outgoing.parentNode.removeChild(outgoing);
+            }, 700);
+          }
+        }
+
+        var playPromise = incoming.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(function () {});
+        }
+
+        if (typeof incoming.requestVideoFrameCallback === "function") {
+          incoming.requestVideoFrameCallback(function () { commit(); });
+          window.setTimeout(commit, 900);
+        } else {
+          incoming.addEventListener("loadeddata", function () { requestAnimationFrame(commit); }, { once: true });
+          window.setTimeout(commit, 750);
+        }
+      }
+
+      function goToRoom(roomKey) {
+        if (!ROOMS[roomKey]) return;
+        currentRoom = roomKey;
+        var room = ROOMS[roomKey];
+
+        backBtn.classList.toggle("hidden", roomKey === "arrival");
+        arrivalWhisper.style.display = roomKey === "arrival" ? "inline" : "none";
+
+        layoutFrame(true);
+        swapVideo(room.video, room.poster);
+        renderHotspots(roomKey);
+        renderCaption(room.caption);
+      }
+
+      function openOverlay(id) {
+        dismissHint();
+        document.getElementById(id).classList.add("open");
+      }
+      function closeOverlay(id) {
+        document.getElementById(id).classList.remove("open");
+      }
+      function openInquiry(vesselLabel) {
+        closeOverlay("matcher-overlay");
+        closeOverlay("dir-overlay");
+        if (vesselLabel) {
+          document.getElementById("q-vessel").value = vesselLabel;
+        }
+        openOverlay("inquiry-overlay");
+      }
+
+      document.getElementById("monogram-btn").addEventListener("click", function () { openOverlay("dir-overlay"); });
+      backBtn.addEventListener("click", function () {
+        dismissHint();
+        goToRoom("arrival");
+      });
+
+      document.querySelectorAll("[data-close]").forEach(function (btn) {
+        btn.addEventListener("click", function () { closeOverlay(btn.getAttribute("data-close")); });
+      });
+      document.querySelectorAll(".overlay-backdrop").forEach(function (ov) {
+        ov.addEventListener("click", function (e) {
+          if (e.target === ov) ov.classList.remove("open");
+        });
+      });
+      document.querySelectorAll("[data-room]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          closeOverlay("dir-overlay");
+          goToRoom(btn.getAttribute("data-room"));
+        });
+      });
+
+      window.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          document.querySelectorAll(".overlay-backdrop.open").forEach(function (el) { el.classList.remove("open"); });
+        }
+      });
+
+      var fRegion = document.getElementById("f-region");
+      var fDuration = document.getElementById("f-duration");
+      var vesselListEl = document.getElementById("vessel-list");
+      var vesselCountEl = document.getElementById("vessel-count");
+
+      function renderFleet() {
+        var reg = fRegion.value;
+        var dur = fDuration.value;
+        var matches = FLEET.filter(function (v) {
+          return (reg === "all" || v.region === reg) && (dur === "all" || v.duration === dur);
+        });
+        vesselCountEl.textContent = matches.length + " verified " + (matches.length === 1 ? "vessel" : "vessels") + " matching your criteria";
+        vesselListEl.innerHTML = "";
+
+        if (!matches.length) {
+          vesselListEl.innerHTML = '<div class="vessel-row"><div class="vessel-specs">No vessels match this combination. Adjust Departure or Charter Length, or call (754) 444-6729 for off-market South Florida &amp; Bahamas availability.</div></div>';
+          return;
+        }
+
+        matches.forEach(function (v) {
+          var row = document.createElement("div");
+          row.className = "vessel-row";
+          row.innerHTML =
+            '<div class="vessel-top">' +
+              '<div class="vessel-name">' + v.name + '</div>' +
+              '<div class="vessel-price">' + v.headline + '</div>' +
+            '</div>' +
+            '<div class="vessel-specs">' + v.port + ' &middot; ' + v.length + ' &middot; ' + v.guests + '</div>' +
+            '<div class="vessel-rates">' + v.rates + '</div>' +
+            '<div class="vessel-links">' +
+              '<button type="button" class="cap-link inquire-pick">Select &amp; Inquire</button>' +
+              '<a class="cap-link" href="' + v.url + '" target="_blank" rel="noopener noreferrer">Official Listing &rarr;</a>' +
+            '</div>';
+          row.querySelector(".inquire-pick").addEventListener("click", function () {
+            openInquiry(v.name + " — " + v.port + " (" + v.headline + ")");
+          });
+          vesselListEl.appendChild(row);
+        });
+      }
+
+      fRegion.addEventListener("change", renderFleet);
+      fDuration.addEventListener("change", renderFleet);
+
+      document.getElementById("charter-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var vessel = document.getElementById("q-vessel").value.trim();
+        var name = document.getElementById("q-name").value.trim();
+        var guests = document.getElementById("q-guests").value.trim();
+        var email = document.getElementById("q-email").value.trim();
+        var phone = document.getElementById("q-phone").value.trim();
+        var notes = document.getElementById("q-notes").value.trim();
+
+        var subject = encodeURIComponent("Private Charter Inquiry — " + vessel);
+        var body = encodeURIComponent(
+          "Hello Azure Yacht Group Charter Desk,\n\nVessel / Route: " + vessel +
+          "\nName: " + name +
+          "\nGuests & Target Date: " + guests +
+          "\nEmail: " + email +
+          "\nPhone: " + (phone || "N/A") +
+          "\nNotes: " + (notes || "Please share availability and full itinerary options.") + "\n"
+        );
+        var mailto = "mailto:charters@azureyachtgroup.com?subject=" + subject + "&body=" + body;
+        document.getElementById("form-status").innerHTML =
+          'Charter brief prepared for <strong>' + name + '</strong>. <a href="' + mailto + '">Send directly to charters@azureyachtgroup.com &rarr;</a> or call <a href="tel:+17544446729">(754) 444-6729</a>.';
+      });
+
+      window.addEventListener("resize", function () { layoutFrame(false); });
+      renderFleet();
+      goToRoom("arrival");
+      requestAnimationFrame(tickParallax);
+    })();
+  </script>
+</body>
+</html>

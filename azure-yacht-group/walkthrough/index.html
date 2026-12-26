@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Azure Yacht Group — Executive Winter Growth Walkthrough | Gil Marketing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --surface: #121216;
+      --ink: #f4f1ea;
+      --muted: rgba(244, 241, 234, 0.72);
+      --dim: rgba(244, 241, 234, 0.48);
+      --gold: #c6a972;
+      --hairline: rgba(244, 241, 234, 0.13);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Editorial Top Bar */
+    header {
+      border-bottom: 1px solid var(--hairline);
+      padding: 22px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(11, 11, 13, 0.94);
+      backdrop-filter: blur(8px);
+      z-index: 30;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .brand-mark {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+    }
+    .brand-mark span { color: var(--gold); }
+    .header-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .text-link {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .text-link:hover { color: var(--gold); border-bottom-color: var(--gold); }
+    .text-link.gold { color: var(--gold); border-bottom-color: rgba(198, 169, 114, 0.45); }
+
+    /* Hero */
+    .hero {
+      padding: 88px 0 72px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(40px, 6vw, 72px);
+      line-height: 1.03;
+      letter-spacing: -0.015em;
+      max-width: 920px;
+      margin-bottom: 26px;
+    }
+    .lead {
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 38px;
+    }
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--gold);
+      color: #0b0b0d;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 15px 28px;
+      transition: background 0.2s ease;
+    }
+    .btn-primary:hover { background: #d6ba84; }
+    .btn-line {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink);
+      border-bottom: 1px solid rgba(244, 241, 234, 0.45);
+      padding: 6px 0;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-line:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+    /* Editorial Strip Metrics (Hairline rules, zero rounded boxes) */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .metric-cell {
+      padding: 36px 28px 36px 0;
+      border-right: 1px solid var(--hairline);
+    }
+    .metric-cell:not(:first-child) { padding-left: 28px; }
+    .metric-cell:last-child { border-right: none; padding-right: 0; }
+    .metric-val {
+      font-family: var(--serif);
+      font-size: 42px;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .metric-label {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .metric-note {
+      font-size: 13px;
+      color: var(--dim);
+      line-height: 1.5;
+    }
+
+    /* Sections */
+    section.editorial-sec {
+      padding: 76px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .sec-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(30px, 3.6vw, 44px);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+    .sec-aside {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Ledger Table */
+    .ledger { width: 100%; border-collapse: collapse; }
+    .ledger tr { border-top: 1px solid var(--hairline); }
+    .ledger tr:last-child { border-bottom: 1px solid var(--hairline); }
+    .ledger td {
+      padding: 18px 16px 18px 0;
+      vertical-align: top;
+      font-size: 14px;
+    }
+    .ledger td:first-child {
+      width: 34%;
+      color: var(--ink);
+      font-weight: 400;
+    }
+    .ledger td:nth-child(2) {
+      width: 18%;
+      font-family: var(--serif);
+      font-size: 20px;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .ledger td:last-child {
+      color: var(--muted);
+      padding-right: 0;
+    }
+
+    /* Findings & Playbook Rows */
+    .row-stack { display: flex; flex-direction: column; }
+    .editorial-row {
+      padding: 28px 0;
+      border-top: 1px solid var(--hairline);
+    }
+    .editorial-row:first-child { padding-top: 0; border-top: none; }
+    .editorial-row:last-child { padding-bottom: 0; }
+    .row-num {
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .row-title {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .row-copy {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .row-meta {
+      font-size: 13px;
+      color: var(--dim);
+    }
+    .row-meta strong { color: var(--ink); font-weight: 400; }
+
+    /* Visual Proof Frame */
+    .plate-preview {
+      margin-top: 28px;
+      border: 1px solid var(--hairline);
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .plate-preview img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .plate-cap {
+      padding: 16px 20px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Closing CTA */
+    .closing {
+      padding: 88px 0 96px;
+    }
+    .closing-box {
+      border-top: 1px solid var(--gold);
+      padding-top: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      border-top: 1px solid var(--hairline);
+      padding: 28px 0 40px;
+      font-size: 12px;
+      color: var(--dim);
+    }
+    .foot-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .metrics-strip { grid-template-columns: repeat(2, 1fr); }
+      .metric-cell { border-right: none; border-bottom: 1px solid var(--hairline); padding: 26px 0; }
+      .metric-cell:not(:first-child) { padding-left: 0; }
+      .metric-cell:last-child { border-bottom: none; }
+      .sec-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 20px; }
+      .metrics-strip { grid-template-columns: 1fr; }
+      .hero { padding: 56px 0 48px; }
+      section.editorial-sec { padding: 52px 0; }
+      .ledger td { display: block; width: 100% !important; padding: 6px 0; }
+      .ledger td:first-child { padding-top: 16px; }
+      .ledger td:last-child { padding-bottom: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a class="brand-mark" href="../">GIL <span>MARKETING</span></a>
+      <div class="header-links">
+        <a class="text-link" href="../">&larr; Return to 3D Yacht World</a>
+        <a class="text-link" href="#audit">Audit Findings</a>
+        <a class="text-link" href="#architecture">Winter Playbook</a>
+        <a class="text-link gold" href="https://cal.com/brandongil/15min" target="_blank" rel="noopener noreferrer">Book 15-Min Call</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Executive Growth Walkthrough &middot; Prepared for Azure Yacht Group &middot; Dec 25, 2026</div>
+        <h1>Capturing South Florida&rsquo;s Winter Charter &amp; Brokerage Demand</h1>
+        <p class="lead">
+          Azure Yacht Group already has the hardest assets to earn: a 42-yacht South Florida &amp; island charter fleet, multi-million-dollar brokerage &amp; new-build listings, a 5.0 Google rating, and live Meta &amp; Google tracking tags. Our December 25 technical audit of <strong>azureyachtgroup.com</strong> scored <strong>59 / 100</strong>—revealing where high-intent winter inquiries leak between first click, charter booking, and brokerage ownership.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://cal.com/brandongil/15min" target="_blank" rel="noopener noreferrer">Book 15-Min Winter Walkthrough</a>
+          <a class="btn-line" href="mailto:brandon@gil.marketing?subject=Azure%20Yacht%20Group%20%E2%80%94%20Winter%20Growth%20Walkthrough&amp;body=Hi%20Brandon%2C%0A%0AI%20reviewed%20the%20Azure%20Yacht%20Group%203D%20experience%20and%20executive%20walkthrough.%20Let%E2%80%99s%20connect%20for%2015%20minutes%20on%20our%20winter%20charter%20%26%20brokerage%20funnel.%0A">Email brandon@gil.marketing &rarr;</a>
+          <a class="btn-line" href="../">&larr; Explore the 3D Yacht World</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="metrics-strip">
+        <div class="metric-cell">
+          <div class="metric-val">59 / 100</div>
+          <div class="metric-label">Verified Audit Score</div>
+          <div class="metric-note">Band: Leaking. Strong tracking foundation paired with missing post-click automation.</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val">4 Forms</div>
+          <div class="metric-label">Inquiry Capture</div>
+          <div class="metric-note">Email &amp; phone forms live on homepage and /pages/contact—zero instant scheduler detected.</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val">0 ESP / SMS</div>
+          <div class="metric-label">Follow-Up Stack</div>
+          <div class="metric-note">No Klaviyo, HubSpot, ActiveCampaign, Mailchimp, Attentive, or SMS opt-in detected.</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val">4 Tags Live</div>
+          <div class="metric-label">Tracking Foundation</div>
+          <div class="metric-note">Meta Pixel, GA4, Google Ads AW-, and Google Tag GT- are already installed on Shopify.</div>
+        </div>
+      </div>
+    </div>
+
+    <section class="editorial-sec" id="audit">
+      <div class="container sec-grid">
+        <div>
+          <div class="eyebrow">01 &middot; Verified Technical Scan</div>
+          <h2>What Today&rsquo;s Scan Confirmed</h2>
+          <p class="sec-aside">
+            Observed directly from public HTML on <strong>azureyachtgroup.com</strong> and <strong>/pages/contact</strong> (December 25, 2026). No internal metrics are assumed—where data isn&rsquo;t visible from outside, it is marked transparently.
+          </p>
+        </div>
+
+        <div>
+          <table class="ledger">
+            <tbody>
+              <tr>
+                <td>Inquiry-to-Consultation &amp; Follow-Up</td>
+                <td>18 / 35</td>
+                <td>4 forms detected across homepage &amp; contact page (2 inquiry forms with email/phone + 2 search forms). Zero instant calendar booking link (Cal.com / Calendly) and zero detected ESP/CRM or SMS opt-in cues.</td>
+              </tr>
+              <tr>
+                <td>Paid Acquisition &amp; Authority Creative</td>
+                <td>15 / 30</td>
+                <td><strong>Pending manual Meta Ad Library check.</strong> Middle baseline score applied until active ad count, format mix, and broker-authority creative hooks are verified directly in Meta Ad Library.</td>
+              </tr>
+              <tr>
+                <td>Retargeting &amp; Tracking Infrastructure</td>
+                <td>15 / 15</td>
+                <td>Full credit earned: Shopify platform with Meta Pixel (<code>1614244869011482</code> via Shopify Web Pixel), GA4 (<code>G-B316MZ9SNY</code>), Google Ads (<code>AW-345995327</code>), Google Tag (<code>GT-MB8CKDMP</code>), and Meta domain verification active.</td>
+              </tr>
+              <tr>
+                <td>Proof &amp; Lead Qualification</td>
+                <td>8 / 15</td>
+                <td>5.0 rating from 7 Google reviews and rich 42-yacht fleet + brokerage inventory ($2.99M&ndash;$45M) are live, but forms lack structured intent routing (Day Charter vs. Bahamas Weekly vs. Brokerage vs. New Build).</td>
+              </tr>
+              <tr>
+                <td>Site Speed (Side Point)</td>
+                <td>3 / 5</td>
+                <td>Not measured by HTML scan; held at baseline. Revenue impact sits in post-ad follow-up and LTV compounding, not micro-optimizing load speed.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-sec" id="architecture">
+      <div class="container sec-grid">
+        <div>
+          <div class="eyebrow">02 &middot; Winter Revenue Playbook</div>
+          <h2>Three Compounding Levers for Q1</h2>
+          <p class="sec-aside">
+            High-net-worth South Florida charter and brokerage prospects compare multiple brokers in parallel. Paid acquisition only compounds when every click enters a fast, tailored email/SMS and retargeting system.
+          </p>
+        </div>
+
+        <div class="row-stack">
+          <article class="editorial-row">
+            <div class="row-num">Lever 01 &middot; Speed-to-Lead &amp; Intent Routing</div>
+            <h3 class="row-title">Instant Email/SMS Concierge &amp; Direct Booking Bridge</h3>
+            <p class="row-copy">
+              Replace generic contact-form dead ends with a 3-question charter &amp; brokerage qualifier (Departure Port, Charter Length / Budget Tier, Ownership Interest) wired to an instant email + SMS acknowledgment, a direct 15-minute broker calendar link, and a 5-touch follow-up sequence for unbooked inquiries.
+            </p>
+            <p class="row-meta"><strong>Why it matters now:</strong> Day charters ($1,300&ndash;$10,500) close on speed; multi-day Bahamas/Caribbean voyages and $3M&ndash;$10M brokerage buyers close on immediate, calm authority.</p>
+          </article>
+
+          <article class="editorial-row">
+            <div class="row-num">Lever 02 &middot; Paid Acquisition &amp; Retargeting</div>
+            <h3 class="row-title">Winter South Florida Search + Broker-Authority Meta Retargeting</h3>
+            <p class="row-copy">
+              Your Meta Pixel (<code>1614244869011482</code>) and Google Ads tag (<code>AW-345995327</code>) are already collecting high-intent Miami Beach, Fort Lauderdale, Sunny Isles, and Bahamas traffic. Segment retargeting by collection viewed—serving short founder/broker authority walkthroughs and vessel highlights instead of generic product cards.
+            </p>
+            <p class="row-meta"><strong>First step on our call:</strong> Complete the live Meta Ad Library review together so every creative test outperforms your current baseline.</p>
+          </article>
+
+          <article class="editorial-row">
+            <div class="row-num">Lever 03 &middot; Repeat-Charter &amp; Charter-to-Brokerage LTV</div>
+            <h3 class="row-title">Operationalizing &ldquo;Charter First&rdquo; Into Ownership Pipeline</h3>
+            <p class="row-copy">
+              Azure Yacht Group&rsquo;s own homepage highlights <em>&ldquo;Charter first — try a size, layout and style of yacht before you commit.&rdquo;</em> Connecting a lightweight CRM/ESP unlocks automated post-charter review capture (compounding your 5.0 Google footprint), seasonal repeat-charter reminders for Miami/Fort Lauderdale winter guests, and private off-market brokerage dossiers for repeat charterers.
+            </p>
+            <p class="row-meta"><strong>Compounding payoff:</strong> One converted brokerage client ($3M&ndash;$10M+) or new-build project ($10.5M&ndash;$45M) pays for an entire year of winter acquisition multiple times over.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-sec">
+      <div class="container sec-grid">
+        <div>
+          <div class="eyebrow">03 &middot; Flagship Consumer Experience</div>
+          <h2>Built to Match the Calibre of the Fleet</h2>
+          <p class="sec-aside">
+            Alongside this audit, we produced a 100% consumer-facing, four-room interactive twilight yacht world using Azure Yacht Group&rsquo;s real South Florida &amp; island fleet, routes, and IYBA positioning.
+          </p>
+        </div>
+
+        <div>
+          <p class="row-copy">
+            High-ticket buyers judge a boutique brokerage within five seconds of landing from a paid ad or referral. The companion 3D experience lets winter visitors step from a South Florida twilight marina onto the Aft Deck, explore independent brokerage &amp; new-build programs in the Main Salon, and match verified vessels on the Flybridge—without clutter or pitch copy.
+          </p>
+          <div class="plate-preview">
+            <img src="../assets/media/arrival-poster.jpg" alt="Azure Yacht Group twilight marina and superyacht boarding pier preview" />
+            <div class="plate-cap">
+              <span>4-Room Living Video World &middot; South Florida Marina, Aft Deck, Main Salon &amp; Flybridge Matcher</span>
+              <a class="text-link gold" href="../">Launch Interactive 3D World &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="container">
+        <div class="closing-box">
+          <div style="max-width: 620px;">
+            <div class="eyebrow">Next Step &middot; Winter Season Window</div>
+            <h2>15 Minutes to Walk Through Your Q1 Charter &amp; Brokerage Funnel</h2>
+            <p class="row-copy" style="margin-bottom:0;">
+              We&rsquo;ll review your live Meta Ad Library baseline, map the instant email/SMS + booking layer onto your existing Shopify &amp; pixel setup, and outline a 90-day winter acquisition roadmap.
+            </p>
+          </div>
+          <div class="cta-row">
+            <a class="btn-primary" href="https://cal.com/brandongil/15min" target="_blank" rel="noopener noreferrer">Book 15-Min Walkthrough</a>
+            <a class="btn-line" href="mailto:brandon@gil.marketing?subject=Azure%20Yacht%20Group%20%E2%80%94%20Winter%20Growth%20Walkthrough&amp;body=Hi%20Brandon%2C%0A%0ALet%E2%80%99s%20walk%20through%20the%20Azure%20Yacht%20Group%20winter%20charter%20%26%20brokerage%20growth%20plan.%0A">Email Brandon &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div>Prepared exclusively for Azure Yacht Group (515 E Las Olas Blvd, Suite 1301, Fort Lauderdale, FL) &middot; Gil Marketing</div>
+      <div>Audit Date: December 25, 2026 &middot; <a class="text-link" href="../">Return to 3D Experience</a></div>
+    </div>
+  </footer>
+</body>
+</html>
