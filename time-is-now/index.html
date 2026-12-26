@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>The Time Is Now Design &amp; Build — Luxury Outdoor Living · Fort Lauderdale to Boca Raton</title>
+  <meta name="description" content="Explore a private South Florida twilight estate by The Time Is Now Design &amp; Build. Artificial turf, custom pools, pergolas, outdoor kitchens, and landscape lighting built by 5 in-house crews across Broward and Palm Beach." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/world.css" />
+</head>
+<body>
+  <main id="stage" data-scene="arrival" aria-label="The Time Is Now Design &amp; Build Interactive Estate">
+    <div id="camera">
+      <div id="frame">
+        <div id="screen" aria-hidden="true">
+          <img id="poster" src="assets/media/arrival-poster.jpg" alt="" />
+        </div>
+        <div id="layer" aria-label="Interactive estate pathways and stations"></div>
+      </div>
+    </div>
+
+    <div class="editorial-scrim" aria-hidden="true"></div>
+
+    <nav class="top-chrome" aria-label="Estate navigation">
+      <button id="back" type="button" class="chrome-link" hidden>← Back to Arrival</button>
+      <div class="top-brand" id="topBrand">
+        <span class="brand-word">THE TIME IS NOW</span>
+        <span class="brand-sub">DESIGN &amp; BUILD · EST. 2015</span>
+      </div>
+      <div class="top-actions">
+        <button id="openPaletteTop" type="button" class="chrome-link">Scope &amp; Palette</button>
+        <button id="openConsultTop" type="button" class="chrome-link chrome-link--gold">Free Yard Walk</button>
+      </div>
+    </nav>
+
+    <section id="caption" aria-live="polite"></section>
+
+    <div id="guide" class="gesture-guide" aria-hidden="true"></div>
+
+    <div class="bottom-right-chrome">
+      <button id="mark" type="button" class="monogram-btn" aria-haspopup="dialog" aria-controls="directoryDialog" aria-label="Open estate directory">
+        <span class="monogram-code">TIN</span>
+        <span class="monogram-label">Spaces</span>
+      </button>
+    </div>
+
+    <dialog id="directoryDialog" class="directory-dialog" aria-labelledby="directoryTitle">
+      <div class="dialog-inner">
+        <header class="dialog-header">
+          <div>
+            <p class="eyebrow-line">BROWARD &amp; PALM BEACH · 5 IN-HOUSE CREWS</p>
+            <h2 id="directoryTitle" class="dialog-title">Estate Directory</h2>
+          </div>
+          <button type="button" class="close-link" data-close-dialog="directoryDialog" aria-label="Close directory">Close ×</button>
+        </header>
+
+        <ol class="space-list" id="directoryList"></ol>
+
+        <div class="dialog-utility">
+          <button type="button" class="utility-link" id="dirOpenPalette">Backyard Scope &amp; Material Palette →</button>
+          <button type="button" class="utility-link" id="dirOpenConsult">Book Free On-Site Yard Walk with Matt →</button>
+        </div>
+
+        <footer class="dialog-footer">
+          <p class="dialog-address">
+            The Time Is Now Design &amp; Build · 3600 NE 5th Ave, Oakland Park, FL 33334 ·
+            <a href="tel:+19544821221">(954) 482-1221</a> ·
+            5.0 Stars (167 Google Reviews)
+          </p>
+          <a class="quiet-walkthrough-link" href="walkthrough/">Executive Growth Walkthrough →</a>
+        </footer>
+      </div>
+    </dialog>
+
+    <aside id="paletteDrawer" class="side-drawer" aria-hidden="true" aria-labelledby="paletteTitle">
+      <div class="drawer-backdrop" data-close-drawer></div>
+      <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
+        <header class="drawer-header">
+          <div>
+            <p class="eyebrow-line">3D DESIGN STUDIO · MATERIAL &amp; SCOPE PLANNER</p>
+            <h2 id="paletteTitle" class="drawer-title">Backyard Scope &amp; Palette</h2>
+          </div>
+          <button type="button" class="close-link" data-close-drawer aria-label="Close scope and material palette">Close ×</button>
+        </header>
+
+        <div class="drawer-body">
+          <p class="drawer-intro">
+            Select the architectural elements and finishes you want Matt to plan around during your free on-site yard walk. Larger estates begin with a full 3D rendering before construction starts.
+          </p>
+
+          <div class="selector-group">
+            <h3 class="selector-heading">01 · Project Scope <span class="selector-hint">Select all that apply</span></h3>
+            <div class="option-grid" id="scopeOptions"></div>
+          </div>
+
+          <div class="selector-group" id="materialSection">
+            <h3 class="selector-heading">02 · Stone &amp; Hardscape Palette</h3>
+            <div class="swatch-grid" id="stoneOptions"></div>
+          </div>
+
+          <div class="selector-group">
+            <h3 class="selector-heading">03 · Turf &amp; Shade Architecture</h3>
+            <div class="option-grid" id="turfOptions"></div>
+          </div>
+
+          <div class="selector-group">
+            <h3 class="selector-heading">04 · Target Investment Range</h3>
+            <div class="option-grid option-grid--single" id="budgetOptions"></div>
+            <p class="selector-note">Most backyard projects land between $20,000 and $30,000. Full custom estates range up to $300,000–$400,000.</p>
+          </div>
+        </div>
+
+        <footer class="drawer-footer">
+          <div class="selection-summary" id="paletteSummary"></div>
+          <button type="button" class="editorial-cta" id="carryToConsult">Carry Selection into Free Yard Walk →</button>
+        </footer>
+      </div>
+    </aside>
+
+    <dialog id="consultDialog" class="consult-dialog" aria-labelledby="consultTitle">
+      <div class="dialog-inner consult-inner">
+        <header class="dialog-header">
+          <div>
+            <p class="eyebrow-line">FREE ON-SITE CONSULTATION · FORT LAUDERDALE TO BOCA RATON</p>
+            <h2 id="consultTitle" class="dialog-title">Walk Your Yard with Matt</h2>
+          </div>
+          <button type="button" class="close-link" data-close-dialog="consultDialog" aria-label="Close consultation form">Close ×</button>
+        </header>
+
+        <p class="consult-lead">
+          “I’ll walk your yard myself, plan to your budget, and give you a clear plan and price before anything gets built. No pressure.” — Matt, Co-owner &amp; Landscape Designer
+        </p>
+
+        <form id="consultForm" class="consult-form" novalidate>
+          <div class="form-row">
+            <label class="field">
+              <span class="field-label">Your Name</span>
+              <input type="text" name="name" required placeholder="Full name" autocomplete="name" />
+            </label>
+            <label class="field">
+              <span class="field-label">Phone (Call or Text)</span>
+              <input type="tel" name="phone" required placeholder="(954) 555-0148" autocomplete="tel" />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label class="field">
+              <span class="field-label">Email</span>
+              <input type="email" name="email" required placeholder="you@domain.com" autocomplete="email" />
+            </label>
+            <label class="field">
+              <span class="field-label">City in Broward / Palm Beach</span>
+              <select name="city" required>
+                <option value="Fort Lauderdale">Fort Lauderdale</option>
+                <option value="Boca Raton">Boca Raton</option>
+                <option value="Oakland Park">Oakland Park</option>
+                <option value="Coral Springs">Coral Springs</option>
+                <option value="Delray Beach">Delray Beach</option>
+                <option value="Parkland">Parkland</option>
+                <option value="Pompano Beach / Lighthouse Point">Pompano Beach / Lighthouse Point</option>
+                <option value="Other Broward or Palm Beach">Other Broward or Palm Beach</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="field-label">Selected Scope &amp; Material Palette</span>
+            <textarea name="notes" id="consultNotes" rows="3" placeholder="Tell Matt about your yard, goals, and timeline..."></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="editorial-cta">Request Free On-Site Yard Walk →</button>
+            <a class="direct-phone-link" href="tel:+19544821221">Or call / text Matt directly: (954) 482-1221</a>
+          </div>
+        </form>
+
+        <div id="consultConfirmation" class="consult-confirmation" hidden>
+          <p class="eyebrow-line">CONSULTATION REQUEST PREPARED</p>
+          <h3 class="confirm-title">Ready for Your Yard Walk</h3>
+          <p class="confirm-copy" id="confirmCopy"></p>
+          <div class="confirm-links">
+            <a class="editorial-cta" id="confirmMailto" href="mailto:Matt@thetimeisnowdesignandbuild.com">Send Directly to Matt@thetimeisnowdesignandbuild.com →</a>
+            <a class="utility-link" href="tel:+19544821221">Call or Text Matt: (954) 482-1221</a>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <script src="assets/js/world.js" defer></script>
+</body>
+</html>
