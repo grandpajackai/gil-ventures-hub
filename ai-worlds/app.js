@@ -276,3 +276,26 @@
   form.addEventListener("submit", function (e) { e.preventDefault(); });
   render();
 })();
+
+/* Gil Marketing v2 mobile navigation drawer */
+(function () {
+  var menuBtn = document.querySelector(".menu-toggle");
+  var drawer = document.getElementById("mobile-drawer");
+  if (!menuBtn || !drawer) return;
+  menuBtn.addEventListener("click", function () {
+    var isOpen = !drawer.hasAttribute("hidden");
+    if (isOpen) {
+      drawer.setAttribute("hidden", "");
+      menuBtn.setAttribute("aria-expanded", "false");
+    } else {
+      drawer.removeAttribute("hidden");
+      menuBtn.setAttribute("aria-expanded", "true");
+    }
+  });
+  drawer.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      drawer.setAttribute("hidden", "");
+      menuBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+})();
