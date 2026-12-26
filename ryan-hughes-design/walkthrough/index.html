@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Ryan Hughes Design Build — Q1 Executive Growth Walkthrough | Gil Marketing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --obsidian: #0B0B0D;
+      --alabaster: #F4F1EA;
+      --champagne: #C6A972;
+      --champagne-light: #DFC695;
+      --muted: #A39D92;
+      --hairline: rgba(244, 241, 234, 0.13);
+      --hairline-gold: rgba(198, 169, 114, 0.36);
+      --good: #7CC29A;
+      --gap: #DF8B7B;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--obsidian);
+      color: var(--alabaster);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    header.site-header {
+      border-bottom: 1px solid var(--hairline);
+      padding: 24px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .gm-wordmark {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .gm-wordmark span { color: var(--champagne); }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .header-nav a {
+      font-size: 11.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      padding-bottom: 3px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .header-nav a:hover,
+    .header-nav a.back-world {
+      color: var(--alabaster);
+      border-bottom-color: var(--hairline-gold);
+    }
+
+    .hero {
+      padding: 76px 0 64px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(42px, 5.6vw, 68px);
+      line-height: 1.03;
+      max-width: 900px;
+      margin-bottom: 22px;
+    }
+
+    .hero-deck {
+      font-size: 16.5px;
+      line-height: 1.7;
+      color: #D7D1C5;
+      max-width: 740px;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 22px;
+      margin-bottom: 48px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--champagne);
+      color: var(--obsidian);
+      text-decoration: none;
+      padding: 15px 28px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: background 0.2s ease;
+    }
+
+    .btn-primary:hover { background: var(--champagne-light); }
+
+    .btn-secondary {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--alabaster);
+      padding: 14px 0;
+      border-bottom: 1px solid var(--hairline-gold);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      color: var(--champagne);
+      border-bottom-color: var(--champagne);
+    }
+
+    .audit-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--hairline);
+      padding-top: 28px;
+      gap: 28px;
+    }
+
+    .strip-item .k {
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .strip-item .v {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.05;
+      color: var(--alabaster);
+    }
+
+    .strip-item .v.gold { color: var(--champagne); }
+
+    .strip-item .sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    section.editorial-section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .sec-head {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+      align-items: start;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(32px, 3.6vw, 44px);
+      line-height: 1.08;
+    }
+
+    .sec-intro {
+      font-size: 15px;
+      color: #D4CEC2;
+      max-width: 680px;
+    }
+
+    .table-wrap { width: 100%; overflow-x: auto; }
+
+    table.ledger {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    table.ledger th {
+      text-align: left;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 14px 16px 14px 0;
+      border-bottom: 1px solid var(--hairline-gold);
+    }
+
+    table.ledger td {
+      padding: 16px 16px 16px 0;
+      border-bottom: 1px solid var(--hairline);
+      vertical-align: top;
+      color: #DDD7CB;
+    }
+
+    table.ledger td.sig-name {
+      color: var(--alabaster);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .status-good {
+      color: var(--good);
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .status-gap {
+      color: var(--gap);
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .status-pending {
+      color: var(--champagne);
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 44px;
+    }
+
+    .pillar {
+      border-top: 1px solid var(--hairline-gold);
+      padding-top: 22px;
+    }
+
+    .pillar-num {
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 12px;
+    }
+
+    .pillar h3 {
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 500;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .pillar p {
+      font-size: 14px;
+      color: #CEC8BC;
+      line-height: 1.7;
+    }
+
+    .roadmap { display: flex; flex-direction: column; }
+
+    .roadmap-row {
+      display: grid;
+      grid-template-columns: 180px 260px 1fr;
+      gap: 32px;
+      padding: 28px 0;
+      border-top: 1px solid var(--hairline);
+      align-items: baseline;
+    }
+
+    .roadmap-row:last-child { border-bottom: 1px solid var(--hairline); }
+
+    .rm-phase {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .rm-title {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1.15;
+    }
+
+    .rm-desc {
+      font-size: 14px;
+      color: #CEC8BC;
+      line-height: 1.7;
+    }
+
+    section.closing-band {
+      padding: 76px 0 84px;
+    }
+
+    .closing-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 48px;
+      align-items: end;
+    }
+
+    .closing-grid h2 {
+      font-size: clamp(34px, 4.2vw, 52px);
+      margin-bottom: 18px;
+    }
+
+    .closing-grid p {
+      font-size: 15px;
+      color: #CEC8BC;
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    .proof-column {
+      border-left: 1px solid var(--hairline-gold);
+      padding-left: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .proof-stat .n {
+      font-family: var(--serif);
+      font-size: 34px;
+      font-weight: 500;
+      color: var(--champagne);
+      line-height: 1;
+    }
+
+    .proof-stat .l {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    footer.site-footer {
+      border-top: 1px solid var(--hairline);
+      padding: 28px 0 42px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-inner a {
+      text-decoration: none;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 2px;
+    }
+
+    .footer-inner a:hover {
+      color: var(--champagne);
+      border-bottom-color: var(--champagne);
+    }
+
+    @media (max-width: 900px) {
+      .audit-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+      .sec-head,
+      .pillar-grid,
+      .roadmap-row,
+      .closing-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .proof-column {
+        border-left: none;
+        border-top: 1px solid var(--hairline-gold);
+        padding-left: 0;
+        padding-top: 24px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 20px; }
+      .hero { padding: 48px 0 44px; }
+      .audit-strip { grid-template-columns: 1fr; gap: 20px; }
+      section.editorial-section { padding: 48px 0; }
+      table.ledger td.sig-name { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="gm-wordmark" href="../">Gil<span>.</span>Marketing</a>
+      <nav class="header-nav" aria-label="Walkthrough navigation">
+        <a href="../" class="back-world">&larr; Return to 3D Estate World</a>
+        <a href="#audit-signals">Audit Findings</a>
+        <a href="#q1-thesis">Q1 Strategy</a>
+        <a href="#roadmap">90-Day Plan</a>
+        <a href="https://cal.com/brandongil/15min" target="_blank" rel="noopener">Book 15 Min</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Q1 Executive Growth Walkthrough &middot; Prepared for Stephen &middot; Dec 25, 2026</div>
+        <h1>Turning Tampa Bay&rsquo;s $250K&ndash;$500K+ Outdoor Living Demand Into Compounding Pipeline</h1>
+        <p class="hero-deck">
+          Ryan Hughes Design Build already owns the hardest part of luxury growth: an unmistakable portfolio led by <em>Amarula Sun</em> (10,000 sq ft, 2018 APSP Gold Award, HGTV <em>Best Pools Ever!</em>) and over $110 million in completed environments. Our December 25 public-site audit of <strong>ryanhughesdesign.com</strong> surfaced clear attribution and post-inquiry follow-up leaks that quietly cost six-figure consultations every winter planning season.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="https://cal.com/brandongil/15min" target="_blank" rel="noopener">Book 15-Min Walkthrough</a>
+          <a class="btn-secondary" href="mailto:brandon@gil.marketing?subject=Ryan%20Hughes%20Design%20Build%20%E2%80%94%20Q1%20Growth%20Walkthrough&body=Hi%20Brandon%2C%0A%0AI%20reviewed%20the%203D%20estate%20world%20and%20Q1%20growth%20walkthrough%20for%20Ryan%20Hughes%20Design%20Build.%20Let%27s%20find%2015%20minutes%20to%20walk%20through%20the%20tracking%20and%20post-inquiry%20nurture%20plan.%0A%0A%E2%80%94%20Stephen">Email Brandon Directly &rarr;</a>
+          <a class="btn-secondary" href="../">Experience 3D Estate World &rarr;</a>
+        </div>
+
+        <div class="audit-strip">
+          <div class="strip-item">
+            <div class="k">Public-Signal Score</div>
+            <div class="v gold">52 / 100</div>
+            <div class="sub">Leaking &middot; Core Retainer Fit</div>
+          </div>
+          <div class="strip-item">
+            <div class="k">Starting Project Scope</div>
+            <div class="v">$250K&ndash;$500K+</div>
+            <div class="sub">Signature Projects &middot; Lyon Financial</div>
+          </div>
+          <div class="strip-item">
+            <div class="k">Paid Pixel Coverage</div>
+            <div class="v">0 / 2</div>
+            <div class="sub">Meta Pixel &amp; Google AW- not detected</div>
+          </div>
+          <div class="strip-item">
+            <div class="k">Email / SMS Stack</div>
+            <div class="v">None Seen</div>
+            <div class="sub">1 contact form &middot; no instant booking</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="audit-signals" class="editorial-section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow">01 &middot; Verified Wave 7 Audit</div>
+            <h2>Public-Site Signal Ledger</h2>
+          </div>
+          <p class="sec-intro">
+            Inspected directly on <code>ryanhughesdesign.com</code> and <code>/contact-us/</code> on December 25, 2026 (HTTP 200 across both pages). Every status below reflects verifiable public HTML—items internal to your studio (CRM speed-to-lead, offline referrals) are never guessed.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="ledger">
+            <thead>
+              <tr>
+                <th>Signal</th>
+                <th>Observed on ryanhughesdesign.com</th>
+                <th>Status</th>
+                <th>Q1 Revenue Implication</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="sig-name">Platform &amp; Analytics</td>
+                <td>WordPress &middot; GA4 (<code>G-DRFFXM93RK</code>) &middot; GTM (<code>GTM-PZ4Q95ZK</code>) &middot; Google Tag (<code>GT-MBGDZRN9</code>)</td>
+                <td><span class="status-good">Detected</span></td>
+                <td>Clean GTM foundation already in place—conversion tags can ship in days without a site rebuild.</td>
+              </tr>
+              <tr>
+                <td class="sig-name">Meta Pixel &amp; Domain Verification</td>
+                <td><code>fbevents.js</code> and Meta domain verification meta tag not detected in public HTML</td>
+                <td><span class="status-gap">Not Detected</span></td>
+                <td>High-intent estate owners viewing <em>Amarula Sun</em>, <em>Shore Line</em>, and <em>Prism Vue</em> cannot be retargeted on Instagram or Facebook.</td>
+              </tr>
+              <tr>
+                <td class="sig-name">Google Ads Conversion Tag</td>
+                <td><code>AW-</code> conversion script not detected in public HTML</td>
+                <td><span class="status-gap">Not Detected</span></td>
+                <td>Search campaigns for Tampa luxury pool builders cannot optimize bidding toward qualified consultation inquiries.</td>
+              </tr>
+              <tr>
+                <td class="sig-name">Email / SMS / CRM Scripts</td>
+                <td>No Klaviyo, HubSpot, ActiveCampaign, Mailchimp, Attentive, or Postscript scripts detected</td>
+                <td><span class="status-gap">Not Detected</span></td>
+                <td>Six-figure builds have a 30&ndash;90 day consideration cycle; without automated nurture, winter browsers cool off before booking.</td>
+              </tr>
+              <tr>
+                <td class="sig-name">Lead Capture &amp; Scheduling</td>
+                <td>1 contact form on <code>/contact-us/</code> (email + phone); no direct calendar booking link or SMS opt-in detected</td>
+                <td><span class="status-gap">Single Friction Point</span></td>
+                <td>Adding instant qualification + calendar booking removes multi-day back-and-forth with affluent homeowners.</td>
+              </tr>
+              <tr>
+                <td class="sig-name">Interactive Experience</td>
+                <td>Video &amp; photo gallery detected; no interactive 3D estate tour detected on public site</td>
+                <td><span class="status-gap">Opportunity</span></td>
+                <td>Interactive 3D worlds (like the companion experience at <code>../</code>) elevate time-on-site and pre-sell $250K+ scope.</td>
+              </tr>
+              <tr>
+                <td class="sig-name">Meta Ad Library</td>
+                <td>Pending manual Meta Ad Library verification before launch</td>
+                <td><span class="status-pending">Pending Check</span></td>
+                <td>We verify active creative count and messaging live with you before recommending a single dollar of spend.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="q1-thesis" class="editorial-section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow">02 &middot; Q1 Growth Architecture</div>
+            <h2>Acquisition Paired With Post-Inquiry Compounding</h2>
+          </div>
+          <p class="sec-intro">
+            Paid ads alone only fill the top of a leaky bucket. For a $250,000&ndash;$500,000+ Tampa Bay design-build studio, the real leverage is what happens <em>after</em> the click: capturing estate-owner intent, qualifying scope cleanly, and nurturing both prospects and past clients into Signature Projects and <em>Solana Outdoor Living</em> upgrades.
+          </p>
+        </div>
+
+        <div class="pillar-grid">
+          <div class="pillar">
+            <div class="pillar-num">Pillar 01</div>
+            <h3>Affluent Tampa Bay Acquisition</h3>
+            <p>
+              Deploy Meta Pixel + Conversions API and Google Ads <code>AW-</code> conversion tracking through your existing GTM container. Pair high-intent Tampa Bay search capture with architectural video creative featuring <em>Amarula Sun</em>, <em>Modern American</em>, and <em>Villa Millan</em> aimed strictly at waterfront and estate zip codes during peak winter-to-spring planning months.
+            </p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">Pillar 02</div>
+            <h3>Sub-60-Second Post-Inquiry Nurture</h3>
+            <p>
+              Connect your WordPress inquiry flow to automated email + SMS sequences: an immediate luxury studio acknowledgment, a direct private consultation booking link, and a 60-day architectural lookbook series addressing timeline, engineering, and Lyon Financial options—so every qualified homeowner stays warm until they sign.
+            </p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">Pillar 03</div>
+            <h3>Compounding Client LTV &amp; Solana</h3>
+            <p>
+              Turn past custom pool clients and non-ready winter inquiries into a durable asset. Structured seasonal email flows showcase <em>Solana Outdoor Living</em> furniture collections, outdoor kitchen upgrades, and private referral introductions—multiplying lifetime value per acquired homeowner.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap" class="editorial-section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow">03 &middot; Execution Cadence</div>
+            <h2>90-Day Q1 Implementation Plan</h2>
+          </div>
+          <p class="sec-intro">
+            Built to plug directly into your existing WordPress and Google Tag Manager stack with zero disruption to active studio operations at 13808 Monroes Business Park.
+          </p>
+        </div>
+
+        <div class="roadmap">
+          <div class="roadmap-row">
+            <div class="rm-phase">Days 1 &ndash; 30</div>
+            <div class="rm-title">Tracking, Capture &amp; Instant Response</div>
+            <div class="rm-desc">
+              Verify Meta Ad Library baseline, deploy Meta Pixel + CAPI + Google Ads <code>AW-</code> conversion events via <code>GTM-PZ4Q95ZK</code>, upgrade consultation intake with scope pre-qualification (Signature Projects / Custom Pools &amp; Spas / Solana), and launch instant email/SMS speed-to-lead automation.
+            </div>
+          </div>
+          <div class="roadmap-row">
+            <div class="rm-phase">Days 31 &ndash; 60</div>
+            <div class="rm-title">Tampa Bay Estate Campaigns &amp; Nurture</div>
+            <div class="rm-desc">
+              Launch segmented Meta retargeting + lookalike campaigns using filmed architectural proof, pair with high-intent Google Search for Tampa Bay luxury pool design-build, and activate the 60-day estate lookbook + Lyon Financial education sequence for unbooked inquiries.
+            </div>
+          </div>
+          <div class="roadmap-row">
+            <div class="rm-phase">Days 61 &ndash; 90</div>
+            <div class="rm-title">Scale Winners &amp; Solana LTV Flows</div>
+            <div class="rm-desc">
+              Reallocate spend strictly to campaigns generating booked $250K+ consultations, embed interactive 3D estate experiences into top-converting landing paths, and launch recurring <em>Solana Outdoor Living</em> seasonal reactivation campaigns across your historical client list.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-band">
+      <div class="container closing-grid">
+        <div>
+          <div class="eyebrow">Next Step &middot; 15-Minute Studio Review</div>
+          <h2>Ready to Walk Through Your Q1 Plan, Stephen?</h2>
+          <p>
+            In 15 minutes we will verify your live Meta Ad Library footprint, review the exact GTM tracking gaps on <code>ryanhughesdesign.com</code>, and map the post-inquiry email/SMS flow to convert winter estate browsers into booked consultations.
+          </p>
+          <div class="hero-actions" style="margin-bottom:0;">
+            <a class="btn-primary" href="https://cal.com/brandongil/15min" target="_blank" rel="noopener">Book 15-Min Walkthrough</a>
+            <a class="btn-secondary" href="mailto:brandon@gil.marketing?subject=Ryan%20Hughes%20Design%20Build%20%E2%80%94%20Q1%20Growth%20Walkthrough&body=Hi%20Brandon%2C%0A%0AI%20reviewed%20the%203D%20estate%20world%20and%20Q1%20growth%20walkthrough%20for%20Ryan%20Hughes%20Design%20Build.%20Let%27s%20find%2015%20minutes%20to%20walk%20through%20the%20tracking%20and%20post-inquiry%20nurture%20plan.%0A%0A%E2%80%94%20Stephen">Email brandon@gil.marketing &rarr;</a>
+          </div>
+        </div>
+        <div class="proof-column">
+          <div class="proof-stat">
+            <div class="n">$30M+</div>
+            <div class="l">Annual paid ad spend managed across 100+ brands</div>
+          </div>
+          <div class="proof-stat">
+            <div class="n">$425M+</div>
+            <div class="l">Client revenue driven across digital acquisition</div>
+          </div>
+          <div class="proof-stat">
+            <div class="n">$40M+</div>
+            <div class="l">Tracked revenue through automated email &amp; SMS flows</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Prepared privately for Ryan Hughes Design Build (Tampa, FL) &middot; Gil Ventures LLC &middot; 66 W Flagler St #900, Miami, FL</div>
+      <div>
+        <a href="../">&larr; Return to 3D Estate World</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

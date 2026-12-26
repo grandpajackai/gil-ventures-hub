@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ryan Hughes Design — Tampa Bay Luxury Outdoor Living Estate</title>
+  <meta name="description" content="Explore an interactive Tampa Bay waterfront outdoor living estate designed by Ryan Hughes Design. Custom luxury pools, fire-bowl resort decks, outdoor culinary pavilions, and private design atelier." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --obsidian: #0B0B0D;
+      --alabaster: #F4F1EA;
+      --champagne: #DDC091;
+      --champagne-deep: #C6A972;
+      --ink-soft: #E7DBCB;
+      --hairline: rgba(244, 241, 234, 0.16);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--obsidian);
+      color: var(--alabaster);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    #camera {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      background: var(--obsidian);
+    }
+
+    #frame {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: center center;
+      will-change: transform;
+      background: var(--obsidian);
+    }
+
+    .video-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .room-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .room-video.visible {
+      opacity: 1;
+    }
+
+    .cinema-feather {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      background:
+        linear-gradient(to top, rgba(9, 8, 7, 0.78) 0%, rgba(9, 8, 7, 0.28) 28%, rgba(9, 8, 7, 0) 56%),
+        linear-gradient(to bottom, rgba(9, 8, 7, 0.42) 0%, rgba(9, 8, 7, 0) 20%);
+    }
+
+    #hotspots {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+    }
+
+    .hotspot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      color: var(--alabaster);
+      font-family: var(--sans);
+      outline: none;
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hotspot:focus-visible .hs-ring {
+      box-shadow: 0 0 0 2px var(--champagne);
+    }
+
+    .hs-node {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      display: grid;
+      place-items: center;
+    }
+
+    .hs-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--alabaster);
+      box-shadow: 0 0 12px rgba(221, 192, 145, 0.9), 0 1px 4px rgba(0, 0, 0, 0.8);
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .hs-ring {
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1px solid rgba(221, 192, 145, 0.72);
+      animation: hsPulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .hotspot:hover .hs-dot,
+    .hotspot.active .hs-dot {
+      transform: scale(1.35);
+      background: var(--champagne);
+    }
+
+    .hotspot:hover .hs-ring,
+    .hotspot.active .hs-ring {
+      border-color: var(--champagne);
+      animation: none;
+      transform: scale(1.18);
+    }
+
+    .hs-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--alabaster);
+      white-space: nowrap;
+      text-shadow: 0 2px 8px #000, 0 1px 18px rgba(0, 0, 0, 0.95);
+      opacity: 0.92;
+      transition: color 0.25s ease, opacity 0.25s ease;
+    }
+
+    .hotspot:hover .hs-label,
+    .hotspot.active .hs-label {
+      color: var(--champagne);
+      opacity: 1;
+    }
+
+    @keyframes hsPulse {
+      0% { transform: scale(0.88); opacity: 0.85; }
+      70% { transform: scale(1.55); opacity: 0; }
+      100% { transform: scale(1.55); opacity: 0; }
+    }
+
+    #top-nav {
+      position: fixed;
+      top: max(26px, env(safe-area-inset-top) + 18px);
+      left: 7vw;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-back {
+      background: none;
+      border: none;
+      color: var(--alabaster);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 6px 0;
+      border-bottom: 1px solid transparent;
+      text-shadow: 0 2px 7px #000, 0 1px 18px #050301;
+      transition: color 0.25s ease, border-color 0.25s ease, opacity 0.35s ease;
+    }
+
+    .nav-back:hover {
+      color: var(--champagne);
+      border-bottom-color: rgba(221, 192, 145, 0.65);
+    }
+
+    .brand-mark {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      text-shadow: 0 2px 7px #000, 0 1px 18px #050301;
+    }
+
+    #top-right {
+      position: fixed;
+      top: max(26px, env(safe-area-inset-top) + 18px);
+      right: 7vw;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .quiet-link {
+      background: none;
+      border: none;
+      color: var(--alabaster);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(244, 241, 234, 0.35);
+      text-shadow: 0 2px 7px #000, 0 1px 18px #050301;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .quiet-link:hover {
+      color: var(--champagne);
+      border-bottom-color: var(--champagne);
+    }
+
+    /* Unboxed Lower-Left Editorial Caption (#caption) — strictly no card, no border, no blur */
+    #caption {
+      position: fixed;
+      left: 7vw;
+      bottom: max(8%, env(safe-area-inset-bottom) + 46px);
+      max-width: min(80vw, 560px);
+      z-index: 20;
+      background: none;
+      border: none;
+      border-radius: 0;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      padding: 0;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: auto;
+    }
+
+    #caption.fading {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .cap-eyebrow {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 8px;
+      text-shadow: 0 2px 7px #000, 0 1px 21px #050301;
+    }
+
+    .cap-title {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(32px, 4.2vw, 54px);
+      line-height: 1.04;
+      color: var(--alabaster);
+      margin-bottom: 10px;
+      text-shadow: 0 2px 7px #000, 0 1px 21px #050301;
+    }
+
+    .cap-body {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.58;
+      color: var(--ink-soft);
+      margin-bottom: 16px;
+      text-shadow: 0 2px 7px #000, 0 1px 21px #050301;
+    }
+
+    .cap-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .cap-link {
+      background: none;
+      border: none;
+      border-bottom: 1px solid rgba(221, 192, 145, 0.72);
+      padding: 0 0 3px 0;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--alabaster);
+      cursor: pointer;
+      text-decoration: none;
+      text-shadow: 0 2px 7px #000, 0 1px 21px #050301;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .cap-link:hover {
+      color: var(--champagne);
+      border-bottom-color: var(--champagne);
+    }
+
+    #gesture-hint {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom) + 14px);
+      transform: translateX(-50%);
+      z-index: 18;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(231, 219, 203, 0.78);
+      text-shadow: 0 2px 7px #000, 0 1px 16px #050301;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.6s ease;
+    }
+
+    #gesture-hint.hidden {
+      opacity: 0;
+    }
+
+    #monogram-btn {
+      position: fixed;
+      right: 7vw;
+      bottom: max(8%, env(safe-area-inset-bottom) + 46px);
+      z-index: 22;
+      background: none;
+      border: none;
+      border-bottom: 1px solid rgba(221, 192, 145, 0.48);
+      padding: 4px 2px;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      color: var(--alabaster);
+      cursor: pointer;
+      text-shadow: 0 2px 7px #000, 0 1px 21px #050301;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    #monogram-btn:hover {
+      color: var(--champagne);
+      border-bottom-color: var(--champagne);
+    }
+
+    dialog.rhd-dialog {
+      margin: auto;
+      background: #0E0E11;
+      color: var(--alabaster);
+      border: 1px solid var(--hairline);
+      padding: 36px 38px;
+      width: min(92vw, 460px);
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
+    }
+
+    dialog.rhd-dialog::backdrop {
+      background: rgba(6, 6, 8, 0.76);
+      backdrop-filter: blur(6px);
+    }
+
+    .dlg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 22px;
+    }
+
+    .dlg-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .dlg-close {
+      background: none;
+      border: none;
+      color: var(--ink-soft);
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .dlg-close:hover {
+      color: var(--champagne);
+    }
+
+    .room-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .room-list li {
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .room-list button {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 15px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      color: var(--alabaster);
+      cursor: pointer;
+      text-align: left;
+      transition: color 0.2s ease;
+    }
+
+    .room-list button:hover,
+    .room-list button.current {
+      color: var(--champagne);
+    }
+
+    .rl-num {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--champagne-deep);
+      margin-right: 14px;
+    }
+
+    .rl-name {
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 500;
+      flex: 1;
+    }
+
+    .rl-tag {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(231, 219, 203, 0.58);
+    }
+
+    .dlg-meta {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+      color: rgba(231, 219, 203, 0.72);
+      line-height: 1.55;
+    }
+
+    .dlg-meta a {
+      color: var(--champagne);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(221, 192, 145, 0.45);
+      align-self: flex-start;
+      padding-bottom: 2px;
+    }
+
+    .dlg-footer-row {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(231, 219, 203, 0.52);
+    }
+
+    .dlg-footer-row a {
+      color: rgba(231, 219, 203, 0.78);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(231, 219, 203, 0.3);
+      padding-bottom: 2px;
+    }
+
+    .dlg-footer-row a:hover {
+      color: var(--champagne);
+      border-bottom-color: var(--champagne);
+    }
+
+    #scope-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(520px, 100%);
+      z-index: 35;
+      background: #0D0D10;
+      border-left: 1px solid var(--hairline);
+      padding: 36px 34px 44px;
+      overflow-y: auto;
+      transform: translateX(102%);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: text;
+      -webkit-user-select: text;
+      touch-action: pan-y;
+    }
+
+    #scope-drawer.open {
+      transform: translateX(0);
+    }
+
+    #drawer-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 32;
+      background: rgba(5, 5, 7, 0.64);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    #drawer-scrim.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-title {
+      font-family: var(--serif);
+      font-size: 34px;
+      font-weight: 500;
+      line-height: 1.1;
+      margin: 10px 0 12px;
+    }
+
+    .drawer-lead {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      margin-bottom: 26px;
+    }
+
+    .scope-section-label {
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .service-options {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--hairline);
+      margin-bottom: 26px;
+    }
+
+    .service-opt {
+      background: none;
+      border: none;
+      border-bottom: 1px solid var(--hairline);
+      padding: 16px 0;
+      text-align: left;
+      color: var(--alabaster);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: padding-left 0.2s ease;
+    }
+
+    .service-opt.selected {
+      padding-left: 12px;
+      border-left: 2px solid var(--champagne);
+    }
+
+    .service-opt-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .service-opt-name {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    .service-opt.selected .service-opt-name {
+      color: var(--champagne);
+    }
+
+    .service-opt-tag {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(231, 219, 203, 0.56);
+    }
+
+    .service-opt-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: rgba(231, 219, 203, 0.78);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .feature-toggle {
+      background: none;
+      border: 1px solid var(--hairline);
+      padding: 11px 12px;
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--ink-soft);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .feature-toggle.active {
+      border-color: var(--champagne);
+      color: var(--alabaster);
+      background: rgba(221, 192, 145, 0.1);
+    }
+
+    .scope-summary {
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      padding: 18px 0;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      font-size: 13px;
+    }
+
+    .summary-k {
+      color: rgba(231, 219, 203, 0.62);
+    }
+
+    .summary-v {
+      color: var(--alabaster);
+      text-align: right;
+    }
+
+    .portfolio-line {
+      font-size: 12px;
+      line-height: 1.65;
+      color: rgba(231, 219, 203, 0.66);
+      margin-bottom: 24px;
+    }
+
+    .portfolio-line strong {
+      color: var(--champagne);
+      font-weight: 500;
+    }
+
+    .primary-editorial-btn {
+      width: 100%;
+      background: var(--champagne-deep);
+      color: #0B0B0D;
+      border: none;
+      padding: 15px 22px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .primary-editorial-btn:hover {
+      background: var(--champagne);
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .field label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: rgba(244, 241, 234, 0.04);
+      border: 1px solid var(--hairline);
+      color: var(--alabaster);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      padding: 11px 12px;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--champagne);
+    }
+
+    .field textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .consult-confirm {
+      display: none;
+      padding: 12px 0;
+    }
+
+    .consult-confirm.shown {
+      display: block;
+    }
+
+    .consult-confirm h3 {
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 500;
+      margin-bottom: 10px;
+      color: var(--champagne);
+    }
+
+    .consult-confirm p {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 680px) {
+      #top-nav {
+        left: 6vw;
+        top: max(18px, env(safe-area-inset-top) + 12px);
+      }
+
+      #top-right {
+        right: 6vw;
+        top: max(18px, env(safe-area-inset-top) + 12px);
+        gap: 14px;
+      }
+
+      .hide-sm { display: none; }
+
+      .brand-mark {
+        font-size: 10px;
+        letter-spacing: 0.16em;
+      }
+
+      .quiet-link {
+        font-size: 10px;
+        letter-spacing: 0.14em;
+      }
+
+      #caption {
+        left: 6vw;
+        bottom: max(7%, env(safe-area-inset-bottom) + 52px);
+        max-width: 74vw;
+      }
+
+      .cap-title {
+        font-size: clamp(26px, 7.6vw, 36px);
+      }
+
+      .cap-body {
+        font-size: 13px;
+        margin-bottom: 12px;
+      }
+
+      #monogram-btn {
+        right: 6vw;
+        bottom: max(7%, env(safe-area-inset-bottom) + 52px);
+        font-size: 18px;
+      }
+
+      #gesture-hint {
+        font-size: 10px;
+        letter-spacing: 0.14em;
+      }
+
+      .hs-label {
+        font-size: 10px;
+        letter-spacing: 0.16em;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      dialog.rhd-dialog {
+        padding: 26px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="camera" aria-label="Interactive Tampa Bay Estate World">
+    <div id="frame">
+      <div class="video-layer" id="video-layer"></div>
+      <div id="hotspots"></div>
+    </div>
+  </div>
+
+  <div class="cinema-feather" aria-hidden="true"></div>
+
+  <nav id="top-nav" aria-label="Room navigation">
+    <button id="back-btn" class="nav-back" type="button" hidden>&larr; Back to Arrival</button>
+    <span id="arrival-mark" class="brand-mark">Ryan Hughes Design<span class="hide-sm"> &middot; Tampa Bay</span></span>
+  </nav>
+
+  <div id="top-right">
+    <button id="open-scope-top" class="quiet-link" type="button">Estate Scope</button>
+  </div>
+
+  <section id="caption" aria-live="polite">
+    <div class="cap-eyebrow" id="cap-eyebrow"></div>
+    <h1 class="cap-title" id="cap-title"></h1>
+    <p class="cap-body" id="cap-body"></p>
+    <div class="cap-actions" id="cap-actions"></div>
+  </section>
+
+  <div id="gesture-hint"></div>
+
+  <button id="monogram-btn" type="button" aria-label="Open Estate Room Directory">RHD</button>
+
+  <dialog id="dir-dialog" class="rhd-dialog" aria-labelledby="dir-title">
+    <div class="dlg-head">
+      <span id="dir-title" class="dlg-eyebrow">Estate Directory &middot; Tampa Bay</span>
+      <button class="dlg-close" type="button" data-close-dialog="dir-dialog">Close</button>
+    </div>
+    <ul class="room-list" id="room-list"></ul>
+    <div class="dlg-meta">
+      <div><strong>Ryan Hughes Design</strong> &mdash; President &amp; Creative Director Ryan Hughes</div>
+      <div>13808 Monroes Business Park, Tampa, FL 33635</div>
+      <div>(727) 940-2653 &middot; info@ryanhughesdesign.com &middot; Florida License #CPC1458355</div>
+      <a href="https://ryanhughesdesign.com" target="_blank" rel="noopener">ryanhughesdesign.com</a>
+    </div>
+    <div class="dlg-footer-row">
+      <span>Signature Projects &middot; Pools &amp; Spas &middot; Solana</span>
+      <a href="walkthrough/">Executive Walkthrough &rarr;</a>
+    </div>
+  </dialog>
+
+  <div id="drawer-scrim"></div>
+  <aside id="scope-drawer" aria-label="Estate Scope and Outdoor Living Explorer">
+    <div class="dlg-head">
+      <span class="dlg-eyebrow">Private Design Atelier</span>
+      <button class="dlg-close" id="close-scope-btn" type="button">Close</button>
+    </div>
+    <h2 class="drawer-title">Estate Scope &amp; Outdoor Living Explorer</h2>
+    <p class="drawer-lead">
+      For nearly two decades, Ryan Hughes Design has delivered more than $110 million in high-concept outdoor living environments across Tampa Bay. Select a core discipline and architectural elements to shape your private consultation brief.
+    </p>
+
+    <span class="scope-section-label">1 &middot; Core Service Discipline</span>
+    <div class="service-options" id="service-options">
+      <button type="button" class="service-opt selected" data-service="Signature Projects">
+        <div class="service-opt-head">
+          <span class="service-opt-name">Signature Projects</span>
+          <span class="service-opt-tag">Master-Planned</span>
+        </div>
+        <span class="service-opt-desc">High-concept, fully integrated outdoor living environments uniting custom pools, signature landscaping, water &amp; fire features, and architectural structures.</span>
+      </button>
+      <button type="button" class="service-opt" data-service="Custom Pools & Spas">
+        <div class="service-opt-head">
+          <span class="service-opt-name">Custom Pools &amp; Spas</span>
+          <span class="service-opt-tag">Architectural Water</span>
+        </div>
+        <span class="service-opt-desc">Specialized custom pool and spa design and engineering, from glass-tile negative edges to multi-level waterfront installations.</span>
+      </button>
+      <button type="button" class="service-opt" data-service="Solana Outdoor Living">
+        <div class="service-opt-head">
+          <span class="service-opt-name">Solana Outdoor Living</span>
+          <span class="service-opt-tag">Sister Company</span>
+        </div>
+        <span class="service-opt-desc">Curated luxury outdoor furniture, architectural shade, and exterior d&eacute;cor partnered with leading outdoor living brands.</span>
+      </button>
+    </div>
+
+    <span class="scope-section-label">2 &middot; Architectural Elements</span>
+    <div class="feature-grid" id="feature-grid">
+      <button type="button" class="feature-toggle active" data-feat="Glass-Edge Infinity Pool">Glass-Edge Infinity Pool</button>
+      <button type="button" class="feature-toggle active" data-feat="Bronze Fire Bowls & Sunken Lounge">Bronze Fire Bowls &amp; Sunken Lounge</button>
+      <button type="button" class="feature-toggle" data-feat="Outdoor Culinary Pavilion">Outdoor Culinary Pavilion</button>
+      <button type="button" class="feature-toggle" data-feat="Multi-Level Spa & Spillway">Multi-Level Spa &amp; Spillway</button>
+      <button type="button" class="feature-toggle" data-feat="Signature Coastal Landscaping">Signature Coastal Landscaping</button>
+      <button type="button" class="feature-toggle" data-feat="Solana Furniture Curation">Solana Furniture Curation</button>
+    </div>
+
+    <div class="scope-summary">
+      <div class="summary-row">
+        <span class="summary-k">Selected Discipline</span>
+        <span class="summary-v" id="sum-service">Signature Projects</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-k">Starting Investment Range</span>
+        <span class="summary-v">$250,000 &ndash; $500,000+</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-k">Dedicated Financing Partner</span>
+        <span class="summary-v">Lyon Financial</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-k">Selected Elements</span>
+        <span class="summary-v" id="sum-features">2 architectural elements</span>
+      </div>
+    </div>
+
+    <p class="portfolio-line">
+      <strong>Notable Works &amp; Recognition:</strong> <em>Amarula Sun</em> (10,000 sq ft, 4 interconnected pool levels, 2018 APSP Gold Award, HGTV <em>Best Pools Ever!</em>), <em>Modern American</em>, <em>Shore Line</em>, <em>Prism Vue</em>, <em>Odyssey</em>, <em>Carmel Estate</em>, and <em>Villa Millan</em>. Featured in <em>Haute Residence</em>, <em>Pool Magazine</em>, <em>Dream Homes Series</em>, and <em>Perspectives on Design</em>.
+    </p>
+
+    <button id="scope-to-consult" class="primary-editorial-btn" type="button">Request Private Design Consultation</button>
+  </aside>
+
+  <dialog id="consult-dialog" class="rhd-dialog" aria-labelledby="consult-title">
+    <div class="dlg-head">
+      <span id="consult-title" class="dlg-eyebrow">Private Design Consultation</span>
+      <button class="dlg-close" type="button" data-close-dialog="consult-dialog">Close</button>
+    </div>
+
+    <form id="consult-form" class="form-grid">
+      <div class="field">
+        <label for="c-name">Full Name</label>
+        <input id="c-name" name="name" type="text" required placeholder="Your name" />
+      </div>
+      <div class="field">
+        <label for="c-email">Email</label>
+        <input id="c-email" name="email" type="email" required placeholder="name@domain.com" />
+      </div>
+      <div class="field">
+        <label for="c-phone">Phone</label>
+        <input id="c-phone" name="phone" type="tel" required placeholder="(727) 000-0000" />
+      </div>
+      <div class="field">
+        <label for="c-service">Core Discipline</label>
+        <select id="c-service" name="service">
+          <option value="Signature Projects">Signature Projects ($250K&ndash;$500K+ starting)</option>
+          <option value="Custom Pools & Spas">Custom Pools &amp; Spas</option>
+          <option value="Solana Outdoor Living">Solana Outdoor Living</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="c-notes">Tampa Bay Property &amp; Vision</label>
+        <textarea id="c-notes" name="notes" placeholder="Neighborhood, waterfront lot details, target timeline..."></textarea>
+      </div>
+      <button class="primary-editorial-btn" type="submit">Submit Private Inquiry</button>
+    </form>
+
+    <div id="consult-confirm" class="consult-confirm">
+      <h3>Consultation Brief Ready</h3>
+      <p id="confirm-copy">
+        Your private outdoor living brief has been prepared for the Ryan Hughes Design studio in Tampa. You can send it directly by email or call the studio at (727) 940-2653.
+      </p>
+      <div class="cap-actions">
+        <a id="confirm-mailto" class="cap-link" href="mailto:info@ryanhughesdesign.com">Open in Email Studio &rarr;</a>
+        <button id="confirm-reset" class="cap-link" type="button">Edit Inquiry</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var ROOMS = [
+        {
+          id: "arrival",
+          num: "01",
+          short: "Estate Arrival",
+          eyebrow: "Tampa Bay Waterfront Estate",
+          title: "Ryan Hughes Design",
+          body: "High-concept, fully integrated outdoor living spaces crafted across nearly two decades and more than $110 million in custom environments. Enter any illuminated threshold to explore the estate.",
+          video: "assets/room-01-arrival.mp4",
+          poster: "assets/poster-01-arrival.jpg",
+          wideOnMobile: true,
+          defaultPan: 0.62,
+          hotspots: [
+            { id: "go-pool", x: 11.8, y: 46.0, label: "Infinity Pool Deck", targetRoom: "pool" },
+            { id: "go-pavilion", x: 51.0, y: 46.0, label: "Culinary Pavilion", targetRoom: "pavilion" },
+            { id: "go-atelier", x: 91.2, y: 48.0, label: "Design Atelier", targetRoom: "atelier" }
+          ],
+          actions: [
+            { label: "Enter Infinity Pool Deck", room: "pool" },
+            { label: "Explore Estate Scope", action: "scope" }
+          ]
+        },
+        {
+          id: "pool",
+          num: "02",
+          short: "Infinity Pool Deck",
+          eyebrow: "02 · Architectural Water & Fire",
+          title: "Infinity Pool & Fire-Bowl Deck",
+          body: "A multi-level glass-edge infinity pool cantilevered over Tampa Bay at golden hour, framed by sculpted bronze fire bowls and a recessed bayfront lounge.",
+          video: "assets/room-02-pool.mp4",
+          poster: "assets/poster-02-pool.jpg",
+          wideOnMobile: true,
+          defaultPan: 0.50,
+          hotspots: [
+            {
+              id: "st-cabana",
+              x: 18.0,
+              y: 38.0,
+              label: "Architectural Cabana",
+              station: {
+                eyebrow: "Infinity Pool Deck · Station 01",
+                title: "Architectural Cabana & Sun Deck",
+                body: "Honed travertine columns, shaded resort chaises curated through sister company Solana Outdoor Living, and warm concealed architectural lighting designed for seamless daytime-to-twilight entertaining."
+              }
+            },
+            {
+              id: "st-infinity",
+              x: 31.5,
+              y: 57.5,
+              label: "Fire Bowls & Spillway",
+              station: {
+                eyebrow: "Infinity Pool Deck · Station 02",
+                title: "Glass-Edge Infinity & Bronze Fire",
+                body: "Iridescent glass mosaic tile spillways paired with sculpted bronze fire bowls—echoing landmark multi-level engineering like Amarula Sun, Ryan Hughes Design's 10,000 sq ft 2018 APSP Gold Award and HGTV Best Pools Ever! waterfront build."
+              }
+            },
+            {
+              id: "st-sunken",
+              x: 71.0,
+              y: 65.0,
+              label: "Sunken Bayfront Lounge",
+              station: {
+                eyebrow: "Infinity Pool Deck · Station 03",
+                title: "Sunken Bayfront Fire Lounge",
+                body: "A conversation pit recessed into the travertine terrace at water level, bringing homeowners and guests eye-to-eye with Tampa Bay sunset reflections around a linear stone fire table."
+              }
+            }
+          ],
+          actions: [
+            { label: "Next: Culinary Pavilion", room: "pavilion" },
+            { label: "Request Private Consultation", action: "consult" }
+          ]
+        },
+        {
+          id: "pavilion",
+          num: "03",
+          short: "Culinary Pavilion",
+          eyebrow: "03 · Summer Kitchen & Hospitality",
+          title: "Outdoor Culinary Pavilion",
+          body: "Travertine and fluted teak cabinetry, a wood-fired masonry oven, and a monolithic quartzite island opening directly onto the illuminated waterfront pool terrace.",
+          video: "assets/room-03-pavilion.mp4",
+          poster: "assets/poster-03-pavilion.jpg",
+          wideOnMobile: true,
+          defaultPan: 0.50,
+          hotspots: [
+            {
+              id: "st-hearth",
+              x: 16.5,
+              y: 54.5,
+              label: "Wood-Fired Hearth",
+              station: {
+                eyebrow: "Culinary Pavilion · Station 01",
+                title: "Wood-Fired Oven & Chef's Grill",
+                body: "A recessed stone pizza oven glowing beside a commercial-grade stainless steel grill and custom hood, engineered for effortless private-chef dinners and coastal humidity durability."
+              }
+            },
+            {
+              id: "st-island",
+              x: 47.0,
+              y: 63.0,
+              label: "Quartzite Island",
+              station: {
+                eyebrow: "Culinary Pavilion · Station 02",
+                title: "Monolithic Quartzite Waterfall Bar",
+                body: "Honed natural stone wrapped around fluted teak millwork beneath brushed-brass pendants and a warm cedar ceiling—anchoring conversation between kitchen and pool."
+              }
+            },
+            {
+              id: "st-dining",
+              x: 79.5,
+              y: 57.5,
+              label: "Waterfront Dining",
+              station: {
+                eyebrow: "Culinary Pavilion · Station 03",
+                title: "Poolside Al-Fresco Dining",
+                body: "Candlelit waterfront dining furnished through Solana Outdoor Living, framing unobstructed twilight views across the custom pool and Tampa Bay shoreline."
+              }
+            }
+          ],
+          actions: [
+            { label: "Next: Private Design Atelier", room: "atelier" },
+            { label: "Explore Estate Scope", action: "scope" }
+          ]
+        },
+        {
+          id: "atelier",
+          num: "04",
+          short: "Design Atelier",
+          eyebrow: "04 · Tampa Material Studio",
+          title: "Private Design Atelier",
+          body: "Where master estate blueprints meet iridescent glass mosaic tiles, honed limestone, coral stone, and brushed brass—guided by President & Creative Director Ryan Hughes.",
+          video: "assets/room-04-atelier.mp4",
+          poster: "assets/poster-04-atelier.jpg",
+          wideOnMobile: true,
+          defaultPan: 0.50,
+          hotspots: [
+            {
+              id: "st-library",
+              x: 18.0,
+              y: 44.5,
+              label: "Stone & Tile Library",
+              station: {
+                eyebrow: "Design Atelier · Station 01",
+                title: "Curated Natural Stone Archive",
+                body: "Hand-selected limestone, coral stone, travertine, and architectural masonry curated to weather gracefully under Florida sun and salt air."
+              }
+            },
+            {
+              id: "st-blueprints",
+              x: 48.0,
+              y: 65.5,
+              label: "Estate Blueprints",
+              station: {
+                eyebrow: "Design Atelier · Station 02",
+                title: "Master-Planned Estate Engineering",
+                body: "Every Signature Project—from Modern American and Shore Line to Prism Vue and Carmel Estate—begins with integrated architectural drawings uniting water, elevation, lighting, and landscape."
+              }
+            },
+            {
+              id: "st-scope",
+              x: 79.0,
+              y: 72.5,
+              label: "Scope & Consultation",
+              openScope: true
+            }
+          ],
+          actions: [
+            { label: "Open Estate Scope Explorer", action: "scope" },
+            { label: "Request Private Consultation", action: "consult" }
+          ]
+        }
+      ];
+
+      var frameEl = document.getElementById("frame");
+      var videoLayer = document.getElementById("video-layer");
+      var hotspotsEl = document.getElementById("hotspots");
+      var backBtn = document.getElementById("back-btn");
+      var arrivalMark = document.getElementById("arrival-mark");
+      var captionEl = document.getElementById("caption");
+      var capEyebrow = document.getElementById("cap-eyebrow");
+      var capTitle = document.getElementById("cap-title");
+      var capBody = document.getElementById("cap-body");
+      var capActions = document.getElementById("cap-actions");
+      var gestureHint = document.getElementById("gesture-hint");
+
+      var dirDialog = document.getElementById("dir-dialog");
+      var roomListEl = document.getElementById("room-list");
+      var consultDialog = document.getElementById("consult-dialog");
+      var scopeDrawer = document.getElementById("scope-drawer");
+      var drawerScrim = document.getElementById("drawer-scrim");
+
+      var PLATE_ASPECT = 16 / 9;
+      var currentRoom = ROOMS[0];
+      var currentVideo = null;
+      var panNorm = 0.5;
+      var maxPanPx = 0;
+      var isDragging = false;
+      var dragStartX = 0;
+      var dragStartPan = 0.5;
+      var hintDismissed = false;
+
+      function isMobileViewport() {
+        return window.innerWidth / window.innerHeight < 1.15;
+      }
+
+      function layoutFrame() {
+        var vw = window.innerWidth;
+        var vh = window.innerHeight;
+        var fw, fh;
+
+        if (isMobileViewport() && currentRoom.wideOnMobile) {
+          fh = vh;
+          fw = Math.max(vw, vh * PLATE_ASPECT);
+        } else {
+          if (vw / vh > PLATE_ASPECT) {
+            fw = vw;
+            fh = vw / PLATE_ASPECT;
+          } else {
+            fh = vh;
+            fw = vh * PLATE_ASPECT;
+          }
+        }
+
+        frameEl.style.width = fw + "px";
+        frameEl.style.height = fh + "px";
+        maxPanPx = Math.max(0, (fw - vw) / 2);
+        applyPan();
+      }
+
+      function applyPan() {
+        var offsetPx = (0.5 - panNorm) * 2 * maxPanPx;
+        frameEl.style.transform = "translate3d(calc(-50% + " + offsetPx.toFixed(1) + "px), -50%, 0)";
+      }
+
+      function centerOnX(percentX) {
+        if (maxPanPx <= 1) return;
+        var targetNorm = Math.min(1, Math.max(0, percentX / 100));
+        panNorm = targetNorm;
+        frameEl.style.transition = "transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)";
+        applyPan();
+        setTimeout(function () {
+          frameEl.style.transition = "";
+        }, 680);
+      }
+
+      function dismissHint() {
+        if (hintDismissed) return;
+        hintDismissed = true;
+        gestureHint.classList.add("hidden");
+      }
+
+      function setCaption(eyebrow, title, body, actions) {
+        captionEl.classList.add("fading");
+        setTimeout(function () {
+          capEyebrow.textContent = eyebrow;
+          capTitle.textContent = title;
+          capBody.textContent = body;
+          capActions.innerHTML = "";
+          (actions || []).forEach(function (act) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "cap-link";
+            btn.textContent = act.label;
+            btn.addEventListener("click", function () {
+              dismissHint();
+              if (act.room) enterRoom(act.room);
+              else if (act.action === "scope") openScopeDrawer();
+              else if (act.action === "consult") openConsultModal();
+            });
+            capActions.appendChild(btn);
+          });
+          captionEl.classList.remove("fading");
+        }, 160);
+      }
+
+      function mountRoomVideo(room) {
+        var incoming = document.createElement("video");
+        incoming.className = "room-video";
+        incoming.src = room.video;
+        incoming.poster = room.poster;
+        incoming.autoplay = true;
+        incoming.muted = true;
+        incoming.loop = true;
+        incoming.playsInline = true;
+        incoming.setAttribute("muted", "");
+        incoming.setAttribute("playsinline", "");
+        incoming.setAttribute("preload", "auto");
+        videoLayer.appendChild(incoming);
+
+        var outgoing = currentVideo;
+        currentVideo = incoming;
+
+        var revealed = false;
+        function reveal() {
+          if (revealed) return;
+          revealed = true;
+          incoming.classList.add("visible");
+          if (outgoing && outgoing !== incoming) {
+            setTimeout(function () {
+              if (outgoing.parentNode) outgoing.parentNode.removeChild(outgoing);
+            }, 520);
+          }
+        }
+
+        var playPromise = incoming.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(function () {});
+        }
+
+        if (typeof incoming.requestVideoFrameCallback === "function") {
+          incoming.requestVideoFrameCallback(function () { reveal(); });
+        } else {
+          incoming.addEventListener("loadeddata", function () { requestAnimationFrame(reveal); }, { once: true });
+        }
+        setTimeout(reveal, 650);
+      }
+
+      function renderHotspots(room) {
+        hotspotsEl.innerHTML = "";
+        room.hotspots.forEach(function (hs) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "hotspot";
+          btn.style.left = hs.x + "%";
+          btn.style.top = hs.y + "%";
+          btn.dataset.hsId = hs.id;
+          btn.innerHTML =
+            '<span class="hs-node"><span class="hs-ring"></span><span class="hs-dot"></span></span>' +
+            '<span class="hs-label">' + hs.label + "</span>";
+          btn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            dismissHint();
+            if (hs.targetRoom) {
+              enterRoom(hs.targetRoom);
+            } else if (hs.openScope) {
+              openScopeDrawer();
+            } else if (hs.station) {
+              document.querySelectorAll(".hotspot.active").forEach(function (el) { el.classList.remove("active"); });
+              btn.classList.add("active");
+              centerOnX(hs.x);
+              setCaption(hs.station.eyebrow, hs.station.title, hs.station.body, room.actions);
+            }
+          });
+          hotspotsEl.appendChild(btn);
+        });
+      }
+
+      function renderDirectory() {
+        roomListEl.innerHTML = "";
+        ROOMS.forEach(function (r) {
+          var li = document.createElement("li");
+          var btn = document.createElement("button");
+          btn.type = "button";
+          if (r.id === currentRoom.id) btn.className = "current";
+          btn.innerHTML =
+            '<span class="rl-num">' + r.num + "</span>" +
+            '<span class="rl-name">' + r.short + "</span>" +
+            '<span class="rl-tag">' + (r.id === currentRoom.id ? "Current" : "Enter") + "</span>";
+          btn.addEventListener("click", function () {
+            dirDialog.close();
+            enterRoom(r.id);
+          });
+          li.appendChild(btn);
+          roomListEl.appendChild(li);
+        });
+      }
+
+      function enterRoom(roomId) {
+        var next = ROOMS.find(function (r) { return r.id === roomId; }) || ROOMS[0];
+        currentRoom = next;
+        panNorm = typeof next.defaultPan === "number" ? next.defaultPan : 0.5;
+        layoutFrame();
+        mountRoomVideo(next);
+        renderHotspots(next);
+        renderDirectory();
+
+        var isArrival = next.id === "arrival";
+        backBtn.hidden = isArrival;
+        arrivalMark.hidden = !isArrival;
+
+        setCaption(next.eyebrow, next.title, next.body, next.actions);
+      }
+
+      var cameraEl = document.getElementById("camera");
+      cameraEl.addEventListener("pointerdown", function (e) {
+        if (e.target.closest("button") || maxPanPx <= 1) return;
+        isDragging = true;
+        dragStartX = e.clientX;
+        dragStartPan = panNorm;
+        cameraEl.setPointerCapture(e.pointerId);
+      });
+
+      cameraEl.addEventListener("pointermove", function (e) {
+        if (!isDragging || maxPanPx <= 1) return;
+        var dx = e.clientX - dragStartX;
+        if (Math.abs(dx) > 10) dismissHint();
+        var deltaNorm = -dx / (maxPanPx * 2);
+        panNorm = Math.min(1, Math.max(0, dragStartPan + deltaNorm));
+        applyPan();
+      });
+
+      function endDrag() { isDragging = false; }
+      cameraEl.addEventListener("pointerup", endDrag);
+      cameraEl.addEventListener("pointercancel", endDrag);
+
+      function openScopeDrawer() {
+        dismissHint();
+        scopeDrawer.classList.add("open");
+        drawerScrim.classList.add("open");
+      }
+
+      function closeScopeDrawer() {
+        scopeDrawer.classList.remove("open");
+        drawerScrim.classList.remove("open");
+      }
+
+      var selectedService = "Signature Projects";
+      var selectedFeatures = new Set(["Glass-Edge Infinity Pool", "Bronze Fire Bowls & Sunken Lounge"]);
+
+      function syncScopeSummary() {
+        document.getElementById("sum-service").textContent = selectedService;
+        var count = selectedFeatures.size;
+        document.getElementById("sum-features").textContent =
+          count === 0 ? "Custom brief" : count === 1 ? "1 architectural element" : count + " architectural elements";
+      }
+
+      document.querySelectorAll(".service-opt").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".service-opt").forEach(function (b) { b.classList.remove("selected"); });
+          btn.classList.add("selected");
+          selectedService = btn.dataset.service;
+          syncScopeSummary();
+        });
+      });
+
+      document.querySelectorAll(".feature-toggle").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var feat = btn.dataset.feat;
+          if (selectedFeatures.has(feat)) {
+            selectedFeatures.delete(feat);
+            btn.classList.remove("active");
+          } else {
+            selectedFeatures.add(feat);
+            btn.classList.add("active");
+          }
+          syncScopeSummary();
+        });
+      });
+
+      function openConsultModal() {
+        dismissHint();
+        closeScopeDrawer();
+        document.getElementById("c-service").value = selectedService;
+        var notesEl = document.getElementById("c-notes");
+        if (!notesEl.value.trim() && selectedFeatures.size > 0) {
+          notesEl.value = "Interested in: " + Array.from(selectedFeatures).join(", ") + ".";
+        }
+        document.getElementById("consult-form").style.display = "flex";
+        document.getElementById("consult-confirm").classList.remove("shown");
+        consultDialog.showModal();
+      }
+
+      document.getElementById("consult-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = document.getElementById("c-name").value.trim();
+        var email = document.getElementById("c-email").value.trim();
+        var phone = document.getElementById("c-phone").value.trim();
+        var service = document.getElementById("c-service").value;
+        var notes = document.getElementById("c-notes").value.trim();
+
+        var subject = encodeURIComponent("Private Design Consultation — " + service + " (" + name + ")");
+        var body = encodeURIComponent(
+          "Name: " + name + "\nEmail: " + email + "\nPhone: " + phone + "\nDiscipline: " + service + "\n\nProject Vision:\n" + notes
+        );
+        document.getElementById("confirm-mailto").href = "mailto:info@ryanhughesdesign.com?subject=" + subject + "&body=" + body;
+        document.getElementById("consult-form").style.display = "none";
+        document.getElementById("consult-confirm").classList.add("shown");
+      });
+
+      document.getElementById("confirm-reset").addEventListener("click", function () {
+        document.getElementById("consult-form").style.display = "flex";
+        document.getElementById("consult-confirm").classList.remove("shown");
+      });
+
+      backBtn.addEventListener("click", function () {
+        dismissHint();
+        enterRoom("arrival");
+      });
+
+      document.getElementById("open-scope-top").addEventListener("click", openScopeDrawer);
+      document.getElementById("close-scope-btn").addEventListener("click", closeScopeDrawer);
+      drawerScrim.addEventListener("click", closeScopeDrawer);
+      document.getElementById("scope-to-consult").addEventListener("click", openConsultModal);
+
+      document.getElementById("monogram-btn").addEventListener("click", function () {
+        dismissHint();
+        renderDirectory();
+        dirDialog.showModal();
+      });
+
+      document.querySelectorAll("[data-close-dialog]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.getElementById(btn.dataset.closeDialog).close();
+        });
+      });
+
+      window.addEventListener("resize", layoutFrame);
+      window.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeScopeDrawer();
+      });
+
+      gestureHint.textContent = isMobileViewport()
+        ? "Drag to pan · Tap illuminated markers"
+        : "Select any illuminated threshold to explore";
+      enterRoom("arrival");
+    })();
+  </script>
+</body>
+</html>
