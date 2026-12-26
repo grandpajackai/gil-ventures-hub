@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>The Belvedere by Soleste — Downtown West Palm Beach Residences</title>
+  <meta name="description" content="Explore The Belvedere by Soleste at 508 N Rosemary Ave in downtown West Palm Beach. Brand-new luxury studio, one-, two-, and three-bedroom residences now leasing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="stage" data-scene="arrival">
+    <div id="camera">
+      <div id="frame">
+        <div id="screen" aria-hidden="true">
+          <img id="poster" src="assets/media/arrival.jpg" alt="" />
+        </div>
+        <div id="layer" aria-label="Interactive residence spaces"></div>
+      </div>
+    </div>
+
+    <div class="vignette-bottom" aria-hidden="true"></div>
+    <div class="vignette-top" aria-hidden="true"></div>
+
+    <button id="back" type="button" hidden>← Back to Arrival</button>
+
+    <div id="top-actions">
+      <button id="open-floorplans" type="button" hidden>Floorplans &amp; Finishes</button>
+      <button id="open-tour-top" type="button">Private Tour</button>
+    </div>
+
+    <section id="caption" aria-live="polite"></section>
+
+    <div id="guide" aria-hidden="true">Select any doorway to enter · Drag to pan</div>
+
+    <button id="mark" type="button" aria-label="Open residence directory" title="Residence Directory">BS</button>
+
+    <dialog id="directory" aria-label="Residence Directory">
+      <div class="dialog-inner">
+        <div class="dialog-head">
+          <span class="dialog-eyebrow">508 N ROSEMARY AVE · WEST PALM BEACH</span>
+          <button type="button" class="dialog-close" data-close-dialog="directory" aria-label="Close directory">Close</button>
+        </div>
+        <h2 class="dialog-title">The Belvedere by Soleste</h2>
+        <nav class="directory-list" aria-label="Rooms">
+          <button type="button" class="dir-item" data-goto="arrival">
+            <span class="dir-num">01</span>
+            <span class="dir-name">Coastal Arrival &amp; Porte-Cochère</span>
+            <span class="dir-meta">Entrance Court</span>
+          </button>
+          <button type="button" class="dir-item" data-goto="pool">
+            <span class="dir-num">02</span>
+            <span class="dir-name">Resort Courtyard Pool &amp; Cabana Club</span>
+            <span class="dir-meta">Pool, Cabanas &amp; Summer Kitchen</span>
+          </button>
+          <button type="button" class="dir-item" data-goto="wellness">
+            <span class="dir-num">03</span>
+            <span class="dir-name">Co-Working Salon &amp; Wellness Club</span>
+            <span class="dir-meta">Coffee Bar, Fitness &amp; Zen Suite</span>
+          </button>
+          <button type="button" class="dir-item" data-goto="residence">
+            <span class="dir-num">04</span>
+            <span class="dir-name">Sunlit Corner Residence Suite</span>
+            <span class="dir-meta">Floorplans &amp; Finishes</span>
+          </button>
+        </nav>
+        <div class="dialog-foot">
+          <div class="dialog-contact">
+            <span>Leasing Gallery · <a href="tel:5618611107">(561) 861-1107</a></span>
+            <span>Mon–Fri 10 AM–2 PM · Sat 10 AM–5 PM</span>
+          </div>
+          <div class="dialog-links">
+            <button type="button" class="text-link" id="dir-book-tour">Schedule Private Tour</button>
+            <a class="text-link subtle-link" href="walkthrough/">Executive Walkthrough →</a>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <aside id="residence-drawer" aria-label="Floorplans and Interior Finishes" aria-hidden="true">
+      <div class="drawer-head">
+        <div>
+          <p class="drawer-eyebrow">NOW LEASING · ONE MONTH FREE</p>
+          <h2 class="drawer-title">Residences &amp; Finishes</h2>
+        </div>
+        <button type="button" class="dialog-close" id="close-drawer" aria-label="Close floorplans">Close</button>
+      </div>
+
+      <div class="drawer-section">
+        <p class="drawer-label">INTERIOR PALETTE PREVIEW</p>
+        <div class="palette-row" role="radiogroup" aria-label="Interior finish palette">
+          <button type="button" class="palette-opt active" data-palette="coastal" aria-checked="true">
+            <span class="swatch swatch-coastal"></span>
+            <span>Coastal Alabaster &amp; Oak</span>
+          </button>
+          <button type="button" class="palette-opt" data-palette="champagne" aria-checked="false">
+            <span class="swatch swatch-champagne"></span>
+            <span>Champagne &amp; Travertine</span>
+          </button>
+          <button type="button" class="palette-opt" data-palette="twilight" aria-checked="false">
+            <span class="swatch swatch-twilight"></span>
+            <span>Twilight Intracoastal</span>
+          </button>
+        </div>
+        <p id="palette-desc" class="palette-desc">Veined white quartz countertops, fluted natural oak cabinetry, stainless steel appliance package, and floor-to-ceiling impact glass.</p>
+      </div>
+
+      <div class="drawer-section">
+        <div class="tier-tabs" role="tablist" aria-label="Floorplan bedroom count">
+          <button type="button" class="tier-tab active" data-tier="studio" role="tab" aria-selected="true">Studio</button>
+          <button type="button" class="tier-tab" data-tier="1br" role="tab" aria-selected="false">1 Bed</button>
+          <button type="button" class="tier-tab" data-tier="2br" role="tab" aria-selected="false">2 Bed</button>
+          <button type="button" class="tier-tab" data-tier="3br" role="tab" aria-selected="false">3 Bed</button>
+        </div>
+        <div id="floorplan-list" class="floorplan-list"></div>
+        <p class="drawer-footnote">Base rents and availability reflect published residences at 508 N Rosemary Ave. Contact the leasing gallery for current move-in dates and 1-month-free concession terms.</p>
+      </div>
+    </aside>
+
+    <dialog id="tour-modal" aria-label="Schedule a Private Tour">
+      <div class="dialog-inner tour-inner">
+        <div class="dialog-head">
+          <span class="dialog-eyebrow">THE BELVEDERE BY SOLESTE · LEASING GALLERY</span>
+          <button type="button" class="dialog-close" data-close-dialog="tour-modal" aria-label="Close tour modal">Close</button>
+        </div>
+        <h2 class="dialog-title">Schedule a Private Tour</h2>
+        <p class="tour-sub">508 N Rosemary Ave, West Palm Beach, FL 33401 · Mon–Fri 10 AM–2 PM, Sat 10 AM–5 PM</p>
+
+        <form id="tour-form" class="tour-form">
+          <div class="form-row">
+            <label for="tour-name">Full Name</label>
+            <input id="tour-name" name="name" type="text" required placeholder="Your name" autocomplete="name" />
+          </div>
+          <div class="form-grid">
+            <div class="form-row">
+              <label for="tour-email">Email</label>
+              <input id="tour-email" name="email" type="email" required placeholder="you@example.com" autocomplete="email" />
+            </div>
+            <div class="form-row">
+              <label for="tour-phone">Mobile Phone</label>
+              <input id="tour-phone" name="phone" type="tel" required placeholder="(561) 555-0190" autocomplete="tel" />
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-row">
+              <label for="tour-plan">Preferred Residence</label>
+              <select id="tour-plan" name="plan">
+                <option value="Studio (from $2,417)">Studio — from $2,417</option>
+                <option value="1 Bedroom (from $2,793)">1 Bedroom — from $2,793</option>
+                <option value="2 Bedroom (from $3,884)">2 Bedroom — from $3,884</option>
+                <option value="3 Bedroom (from $5,687)">3 Bedroom — from $5,687</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="tour-window">Preferred Visit</label>
+              <select id="tour-window" name="window">
+                <option value="Weekday (10:00 AM – 2:00 PM)">Weekday (10 AM – 2 PM)</option>
+                <option value="Saturday (10:00 AM – 5:00 PM)">Saturday (10 AM – 5 PM)</option>
+                <option value="Private Virtual Walkthrough">Private Virtual Walkthrough</option>
+              </select>
+            </div>
+          </div>
+          <div class="tour-actions">
+            <button type="submit" class="tour-submit">Request Private Tour</button>
+            <a href="tel:5618611107" class="text-link">Or call (561) 861-1107</a>
+          </div>
+        </form>
+
+        <div id="tour-confirm" class="tour-confirm" hidden>
+          <p class="drawer-eyebrow">TOUR REQUEST PREPARED</p>
+          <h3 class="confirm-title">We look forward to welcoming you to Rosemary Ave.</h3>
+          <p id="tour-confirm-detail" class="confirm-copy"></p>
+          <div class="tour-actions">
+            <a href="tel:5618611107" class="text-link">Call Leasing Gallery · (561) 861-1107</a>
+            <button type="button" class="text-link" id="tour-reset">Edit Request</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
