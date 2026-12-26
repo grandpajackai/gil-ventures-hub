@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>LUX MedSpa Brickell — 9th Floor Sanctuary at SLS LUX Miami</title>
+  <meta name="description" content="Step inside LUX MedSpa Brickell on the 9th floor of SLS LUX Hotel in Miami. Barrier-first clinical facials, LED light therapy, lymphatic massage, and private Brickell spa rituals.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main id="stage" data-scene="arrival" aria-label="LUX MedSpa Brickell Interactive 3D Sanctuary">
+    <div id="camera">
+      <div id="frame">
+        <div id="screen" aria-hidden="true">
+          <img id="poster" src="./assets/room-01-arrival.jpg" alt="" decoding="async">
+        </div>
+        <div id="layer" aria-label="Interactive architectural destinations"></div>
+      </div>
+    </div>
+
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header id="topbar">
+      <div class="topbar-left">
+        <button id="back" type="button" hidden aria-label="Return to Brickell Arrival Lounge">
+          <span class="arrow" aria-hidden="true">←</span>
+          <span>Arrival Lounge</span>
+        </button>
+        <div id="brand-stamp">
+          <span class="brand-name">LUX MEDSPA</span>
+          <span class="brand-sep" aria-hidden="true">·</span>
+          <span class="brand-loc">SLS LUX · 9TH FLOOR BRICKELL</span>
+        </div>
+      </div>
+
+      <nav class="topbar-right" aria-label="Sanctuary tools">
+        <button id="drawer-trigger" type="button" class="text-link" hidden>Treatment Menu</button>
+        <a class="text-link book-direct" href="https://booking.mangomint.com/222913" target="_blank" rel="noopener noreferrer">Reserve</a>
+      </nav>
+    </header>
+
+    <section id="caption" aria-live="polite">
+      <p class="cap-eyebrow" id="cap-eyebrow"></p>
+      <h1 class="cap-title" id="cap-title"></h1>
+      <p class="cap-body" id="cap-body"></p>
+      <div class="cap-links" id="cap-links"></div>
+    </section>
+
+    <div id="guide" aria-hidden="true">Drag to look around · Select a doorway</div>
+
+    <footer id="bottom-chrome">
+      <nav class="room-rail" aria-label="Sanctuary rooms">
+        <button type="button" class="rail-item is-active" data-room="arrival">Arrival</button>
+        <button type="button" class="rail-item" data-room="suite">Aesthetic Suite</button>
+        <button type="button" class="rail-item" data-room="glow">Glow Lounge</button>
+        <button type="button" class="rail-item" data-room="vip">VIP Bar</button>
+      </nav>
+
+      <div class="corner-actions">
+        <a class="quiet-link" href="./walkthrough/">Executive Walkthrough</a>
+        <button id="mark" type="button" aria-haspopup="dialog" aria-controls="directory-dialog" title="Sanctuary Directory">LUX</button>
+      </div>
+    </footer>
+
+    <aside id="drawer" aria-hidden="true" aria-labelledby="drawer-title">
+      <div class="drawer-backdrop" id="drawer-backdrop"></div>
+      <div class="drawer-panel" role="dialog" aria-modal="true">
+        <div class="drawer-head">
+          <div>
+            <p class="drawer-eyebrow" id="drawer-eyebrow">CURATED MENU</p>
+            <h2 class="drawer-title" id="drawer-title">Treatments &amp; Rituals</h2>
+          </div>
+          <button type="button" class="drawer-close" id="drawer-close" aria-label="Close panel">Close</button>
+        </div>
+        <div class="drawer-body" id="drawer-body"></div>
+      </div>
+    </aside>
+
+    <dialog id="directory-dialog" aria-labelledby="dir-heading">
+      <div class="dir-inner">
+        <div class="dir-top">
+          <p class="dir-eyebrow">805 S MIAMI AVE · 9TH FLOOR · SLS LUX</p>
+          <button type="button" class="drawer-close" id="dir-close" aria-label="Close directory">Close</button>
+        </div>
+        <h2 id="dir-heading">Sanctuary Directory</h2>
+        <ul class="dir-list">
+          <li>
+            <button type="button" data-room="arrival">
+              <span class="dir-num">01</span>
+              <span class="dir-name">Brickell Avenue Arrival &amp; Concierge Lounge</span>
+              <span class="dir-meta">Reception · Welcome Espresso &amp; Champagne</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-room="suite">
+              <span class="dir-num">02</span>
+              <span class="dir-name">Aesthetic Treatment &amp; Injectable Suite</span>
+              <span class="dir-meta">AI Skin Analysis · Barrier-First Clinical Care</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-room="glow">
+              <span class="dir-num">03</span>
+              <span class="dir-name">Skin, Laser &amp; Glow Lounge</span>
+              <span class="dir-meta">Red-Amber LED · Botanical Steam · Lymphatic Rituals</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-room="vip">
+              <span class="dir-num">04</span>
+              <span class="dir-name">Private VIP Membership &amp; Booking Bar</span>
+              <span class="dir-meta">Skyline Consultation · Monthly Sanctuary Access</span>
+            </button>
+          </li>
+        </ul>
+        <div class="dir-footer">
+          <p>Mon–Fri 11 AM – 7 PM · Sat 9 AM – 8 PM · Sun 11 AM – 7 PM · No hotel stay required</p>
+          <div class="dir-links">
+            <a href="https://booking.mangomint.com/222913" target="_blank" rel="noopener noreferrer">Reserve via Mangomint</a>
+            <a href="mailto:info@luxmedspabrickell.com">info@luxmedspabrickell.com</a>
+            <a href="./walkthrough/">Executive Walkthrough</a>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
