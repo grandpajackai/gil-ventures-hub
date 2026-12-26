@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BRĒZ — Botanical Social Tonic World · West Palm Beach</title>
+  <meta name="description" content="Explore the BRĒZ Miami & West Palm Beach twilight botanical world — discover Flow, Elevate, Dream, and the Functional Trio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --obsidian: #0b0b0d;
+      --alabaster: #f4f1ea;
+      --champagne: #ddc091;
+      --champagne-soft: rgba(221, 192, 145, 0.42);
+      --cream: #e7dbcb;
+      --hairline: rgba(244, 241, 234, 0.18);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--obsidian);
+      color: var(--alabaster);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      touch-action: none;
+    }
+
+    /* Scene Camera & Plate-Registered Frame */
+    #camera {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--obsidian);
+      cursor: grab;
+    }
+    #camera.dragging { cursor: grabbing; }
+
+    #frame {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate3d(calc(-50% + var(--pan-x, 0px)), -50%, 0);
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      overflow: hidden;
+      background: var(--obsidian);
+    }
+    #camera.dragging #frame {
+      transition: none;
+    }
+
+    .plate-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.48s ease;
+      pointer-events: none;
+    }
+    .plate-video.visible { opacity: 1; }
+
+    /* Soft cinematic edge legibility scrim — no boxes */
+    #vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      background:
+        linear-gradient(to top, rgba(8, 7, 6, 0.72) 0%, rgba(8, 7, 6, 0.24) 28%, rgba(8, 7, 6, 0) 56%),
+        linear-gradient(to bottom, rgba(8, 7, 6, 0.44) 0%, rgba(8, 7, 6, 0) 20%);
+    }
+
+    /* Plate-Registered Interactive Hotspots */
+    #hotspots {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    .hotspot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      background: transparent;
+      border: none;
+      padding: 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--alabaster);
+      outline: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .hotspot-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgba(244, 241, 234, 0.92);
+      box-shadow:
+        0 0 0 1px rgba(221, 192, 145, 0.7),
+        0 0 0 6px rgba(221, 192, 145, 0.16),
+        0 2px 12px rgba(0, 0, 0, 0.85);
+      transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .hotspot-dot::after {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: 50%;
+      border: 1px solid rgba(221, 192, 145, 0.55);
+      animation: pulseRing 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.78); opacity: 0.78; }
+      70% { transform: scale(1.65); opacity: 0; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+
+    .hotspot-label {
+      font-family: var(--sans);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--alabaster);
+      white-space: nowrap;
+      text-shadow: 0 1px 4px #000, 0 2px 12px #000, 0 0 22px rgba(0, 0, 0, 0.95);
+      opacity: 0.88;
+      transition: opacity 0.28s ease, color 0.28s ease;
+    }
+
+    .hotspot:hover .hotspot-dot,
+    .hotspot:focus-visible .hotspot-dot,
+    .hotspot.active .hotspot-dot {
+      transform: scale(1.32);
+      background: var(--champagne);
+      box-shadow:
+        0 0 0 1px var(--champagne),
+        0 0 0 9px rgba(221, 192, 145, 0.24),
+        0 2px 16px rgba(0, 0, 0, 0.95);
+    }
+
+    .hotspot:hover .hotspot-label,
+    .hotspot:focus-visible .hotspot-label,
+    .hotspot.active .hotspot-label {
+      color: var(--champagne);
+      opacity: 1;
+    }
+
+    /* Quiet Top Chrome */
+    #top-chrome {
+      position: fixed;
+      top: max(22px, env(safe-area-inset-top));
+      left: 7vw;
+      right: 7vw;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .chrome-link {
+      pointer-events: auto;
+      background: none;
+      border: none;
+      padding: 4px 0;
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--alabaster);
+      text-decoration: none;
+      cursor: pointer;
+      text-shadow: 0 2px 8px #000, 0 1px 16px rgba(5, 3, 1, 0.95);
+      border-bottom: 1px solid transparent;
+      transition: color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+    }
+
+    .chrome-link:hover,
+    .chrome-link:focus-visible {
+      color: var(--champagne);
+      border-bottom-color: var(--champagne);
+      outline: none;
+    }
+
+    .chrome-static {
+      pointer-events: none;
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      text-shadow: 0 2px 8px #000, 0 1px 18px rgba(5, 3, 1, 0.95);
+    }
+
+    .top-right-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      pointer-events: auto;
+    }
+
+    /* Unboxed Lower-Left Editorial Caption */
+    #caption {
+      position: fixed;
+      left: 7vw;
+      bottom: max(8%, calc(env(safe-area-inset-bottom) + 46px));
+      max-width: min(80vw, 560px);
+      z-index: 18;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      pointer-events: none;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #caption.entering {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .cap-eyebrow {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin: 0 0 8px 0;
+      text-shadow: 0 2px 7px #000, 0 1px 21px #050301;
+    }
+
+    .cap-title {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(32px, 4.2vw, 54px);
+      line-height: 1.04;
+      letter-spacing: -0.01em;
+      color: var(--alabaster);
+      margin: 0 0 10px 0;
+      text-shadow: 0 2px 7px #000, 0 1px 21px #050301;
+    }
+
+    .cap-body {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.58;
+      color: var(--cream);
+      margin: 0 0 16px 0;
+      text-shadow: 0 2px 7px #000, 0 1px 21px #050301;
+    }
+
+    .cap-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .cap-link {
+      pointer-events: auto;
+      background: none;
+      border: none;
+      border-bottom: 1px solid rgba(221, 192, 145, 0.72);
+      padding: 0 0 3px 0;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--alabaster);
+      text-decoration: none;
+      cursor: pointer;
+      text-shadow: 0 2px 7px #000, 0 1px 21px #050301;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .cap-link:hover,
+    .cap-link:focus-visible {
+      color: var(--champagne);
+      border-bottom-color: var(--champagne);
+      outline: none;
+    }
+
+    /* One-Time Bottom-Center Gesture Hint */
+    #gesture-hint {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, calc(env(safe-area-inset-bottom) + 14px));
+      transform: translateX(-50%);
+      z-index: 16;
+      font-family: var(--sans);
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.76);
+      text-shadow: 0 2px 8px #000;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.6s ease;
+    }
+    #gesture-hint.hidden { opacity: 0; }
+
+    /* Quiet Bottom-Right Brand Monogram */
+    #monogram-btn {
+      position: fixed;
+      right: 7vw;
+      bottom: max(22px, calc(env(safe-area-inset-bottom) + 16px));
+      z-index: 22;
+      background: transparent;
+      border: 1px solid rgba(221, 192, 145, 0.45);
+      color: var(--champagne);
+      font-family: var(--serif);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      padding: 8px 13px 8px 15px;
+      cursor: pointer;
+      text-shadow: 0 2px 8px #000;
+      transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+    }
+    #monogram-btn:hover,
+    #monogram-btn:focus-visible {
+      border-color: var(--champagne);
+      color: var(--alabaster);
+      background: rgba(11, 11, 13, 0.55);
+      outline: none;
+    }
+
+    /* Clean Hairline Room Directory Dialog */
+    dialog#directory-dialog {
+      margin: auto;
+      padding: 36px 38px;
+      width: min(92vw, 440px);
+      background: rgba(11, 11, 13, 0.96);
+      color: var(--alabaster);
+      border: 1px solid var(--hairline);
+      border-radius: 0;
+    }
+    dialog#directory-dialog::backdrop {
+      background: rgba(5, 5, 7, 0.72);
+      backdrop-filter: blur(4px);
+    }
+
+    .dir-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 18px;
+    }
+    .dir-eyebrow {
+      font-size: 10.5px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin: 0;
+    }
+    .dir-close {
+      background: none;
+      border: none;
+      color: var(--cream);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+    .dir-close:hover { color: var(--champagne); }
+
+    .dir-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .dir-item {
+      border-bottom: 1px solid rgba(244, 241, 234, 0.1);
+    }
+    .dir-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 15px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      color: var(--alabaster);
+      text-decoration: none;
+      cursor: pointer;
+      text-align: left;
+      transition: color 0.2s ease;
+    }
+    .dir-btn:hover { color: var(--champagne); }
+    .dir-btn.current .dir-name { color: var(--champagne); }
+    .dir-name {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 500;
+    }
+    .dir-num {
+      font-family: var(--sans);
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      color: rgba(244, 241, 234, 0.52);
+    }
+
+    .dir-footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 11.5px;
+      color: rgba(244, 241, 234, 0.58);
+    }
+    .dir-footer a {
+      color: var(--champagne);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(221, 192, 145, 0.5);
+      padding-bottom: 2px;
+      letter-spacing: 0.08em;
+    }
+    .dir-footer a:hover { color: var(--alabaster); border-bottom-color: var(--alabaster); }
+
+    /* Slide-in Tonic Finder & Ritual Selector Drawer (Room 4) */
+    #ritual-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(500px, 100vw);
+      background: rgba(11, 11, 13, 0.96);
+      border-left: 1px solid var(--hairline);
+      z-index: 30;
+      transform: translateX(100%);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: max(28px, env(safe-area-inset-top)) 32px max(28px, env(safe-area-inset-bottom));
+      touch-action: pan-y;
+      user-select: text;
+    }
+    #ritual-drawer.open { transform: translateX(0); }
+
+    .drawer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 24px;
+    }
+    .drawer-title {
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 500;
+      margin: 4px 0 0 0;
+      color: var(--alabaster);
+    }
+
+    .selector-label {
+      font-size: 10.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin: 0 0 12px 0;
+    }
+
+    .vibe-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .vibe-opt {
+      background: transparent;
+      border: 1px solid var(--hairline);
+      padding: 14px 14px;
+      text-align: left;
+      color: var(--alabaster);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .vibe-opt:hover { border-color: rgba(221, 192, 145, 0.65); }
+    .vibe-opt.selected {
+      border-color: var(--champagne);
+      background: rgba(221, 192, 145, 0.09);
+    }
+    .vibe-name {
+      display: block;
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+    .vibe-sub {
+      display: block;
+      font-size: 11.5px;
+      color: rgba(244, 241, 234, 0.68);
+      line-height: 1.35;
+    }
+
+    .pack-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .pack-opt {
+      background: transparent;
+      border: 1px solid var(--hairline);
+      padding: 9px 14px;
+      color: var(--alabaster);
+      font-family: var(--sans);
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+    .pack-opt.selected {
+      border-color: var(--champagne);
+      color: var(--champagne);
+      background: rgba(221, 192, 145, 0.09);
+    }
+
+    .ritual-summary {
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      padding: 18px 0;
+      margin-bottom: 22px;
+    }
+    .summary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .summary-product {
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 500;
+    }
+    .summary-price {
+      font-family: var(--serif);
+      font-size: 25px;
+      color: var(--champagne);
+    }
+    .summary-meta {
+      font-size: 12.5px;
+      color: var(--cream);
+      line-height: 1.55;
+      margin: 0 0 10px 0;
+    }
+    .summary-perk {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin: 0;
+    }
+
+    .drawer-cta {
+      width: 100%;
+      background: var(--alabaster);
+      color: var(--obsidian);
+      border: 1px solid var(--alabaster);
+      padding: 15px 18px;
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .drawer-cta:hover {
+      background: var(--champagne);
+      border-color: var(--champagne);
+    }
+    .drawer-note {
+      margin: 14px 0 0 0;
+      font-size: 11.5px;
+      color: rgba(244, 241, 234, 0.56);
+      line-height: 1.5;
+    }
+
+    /* Reserve / Shop Confirmation Modal */
+    dialog#reserve-modal {
+      margin: auto;
+      padding: 36px 38px;
+      width: min(92vw, 460px);
+      background: rgba(11, 11, 13, 0.98);
+      color: var(--alabaster);
+      border: 1px solid var(--champagne-soft);
+      border-radius: 0;
+    }
+    dialog#reserve-modal::backdrop {
+      background: rgba(5, 5, 7, 0.78);
+      backdrop-filter: blur(4px);
+    }
+    .modal-field {
+      margin-bottom: 14px;
+    }
+    .modal-field label {
+      display: block;
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 6px;
+    }
+    .modal-field input {
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--hairline);
+      padding: 11px 12px;
+      color: var(--alabaster);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      outline: none;
+    }
+    .modal-field input:focus { border-color: var(--champagne); }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .modal-secondary {
+      display: block;
+      text-align: center;
+      color: var(--champagne);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 10px 0 4px;
+      border-bottom: 1px solid rgba(221, 192, 145, 0.4);
+      align-self: center;
+    }
+
+    #reserve-confirm {
+      display: none;
+      padding-top: 8px;
+    }
+    #reserve-confirm.visible { display: block; }
+
+    @media (max-width: 680px) {
+      #top-chrome {
+        left: 6vw;
+        right: 6vw;
+      }
+      #caption {
+        left: 6vw;
+        max-width: 86vw;
+        bottom: max(9%, calc(env(safe-area-inset-bottom) + 52px));
+      }
+      .cap-body { font-size: 13px; }
+      #monogram-btn {
+        right: 6vw;
+        bottom: max(18px, calc(env(safe-area-inset-bottom) + 14px));
+      }
+      #gesture-hint {
+        left: 6vw;
+        transform: none;
+        bottom: max(24px, calc(env(safe-area-inset-bottom) + 20px));
+        font-size: 9.5px;
+      }
+      .vibe-grid { grid-template-columns: 1fr; }
+      .hotspot-label { font-size: 9.5px; letter-spacing: 0.18em; }
+    }
+  </style>
+</head>
+<body>
+  <div id="camera" aria-label="BRĒZ interactive botanical world">
+    <div id="frame">
+      <div id="video-layer"></div>
+      <div id="hotspots"></div>
+    </div>
+  </div>
+
+  <div id="vignette" aria-hidden="true"></div>
+
+  <header id="top-chrome">
+    <div id="top-left-slot"></div>
+    <div class="top-right-actions" id="top-right-slot"></div>
+  </header>
+
+  <section id="caption" aria-live="polite">
+    <p class="cap-eyebrow" id="cap-eyebrow"></p>
+    <h1 class="cap-title" id="cap-title"></h1>
+    <p class="cap-body" id="cap-body"></p>
+    <div class="cap-links" id="cap-links"></div>
+  </section>
+
+  <div id="gesture-hint" aria-hidden="true"></div>
+
+  <button id="monogram-btn" type="button" aria-label="Open room directory">BRZ</button>
+
+  <dialog id="directory-dialog" aria-label="BRĒZ Room Directory">
+    <div class="dir-header">
+      <p class="dir-eyebrow">BRĒZ · West Palm Beach</p>
+      <button class="dir-close" type="button" id="dir-close-btn">Close</button>
+    </div>
+    <ul class="dir-list" id="dir-list"></ul>
+    <div class="dir-footer">
+      <span>319 Clematis St, West Palm Beach, FL</span>
+      <a href="walkthrough/index.html">Executive Walkthrough →</a>
+    </div>
+  </dialog>
+
+  <aside id="ritual-drawer" aria-label="Tonic Finder and Ritual Selector">
+    <div class="drawer-top">
+      <div>
+        <p class="dir-eyebrow">Dry January Ritual</p>
+        <h2 class="drawer-title">Tonic Finder</h2>
+      </div>
+      <button class="dir-close" type="button" id="drawer-close-btn">Close</button>
+    </div>
+
+    <p class="selector-label">1 · Choose Your Moment</p>
+    <div class="vibe-grid" id="vibe-grid"></div>
+
+    <p class="selector-label">2 · Choose Pack Size (12 fl. oz / 355 ml)</p>
+    <div class="pack-row" id="pack-row"></div>
+
+    <div class="ritual-summary" id="ritual-summary"></div>
+
+    <button class="drawer-cta" type="button" id="open-reserve-btn">Reserve Tasting Pack</button>
+    <p class="drawer-note">
+      Non-infused functional mushroom &amp; botanical blends legal in all 50 states. Vegan friendly, no artificial sweeteners or colors, third-party lab tested.
+    </p>
+  </aside>
+
+  <dialog id="reserve-modal" aria-label="Reserve BRĒZ Tasting Pack">
+    <div class="dir-header">
+      <p class="dir-eyebrow">BRĒZ Tasting Reservation</p>
+      <button class="dir-close" type="button" id="modal-close-btn">Close</button>
+    </div>
+    <div id="reserve-form-wrap">
+      <p class="summary-meta" id="modal-pack-summary"></p>
+      <form id="reserve-form">
+        <div class="modal-field">
+          <label for="guest-name">Name</label>
+          <input id="guest-name" type="text" required placeholder="Your name" />
+        </div>
+        <div class="modal-field">
+          <label for="guest-email">Email</label>
+          <input id="guest-email" type="email" required placeholder="you@example.com" />
+        </div>
+        <div class="modal-actions">
+          <button class="drawer-cta" type="submit">Lock In Ritual Pack</button>
+          <a class="modal-secondary" id="direct-shop-link" href="https://www.drinkbrez.com/products/flow" target="_blank" rel="noopener">
+            Or Shop Direct on drinkbrez.com →
+          </a>
+        </div>
+      </form>
+    </div>
+    <div id="reserve-confirm">
+      <p class="cap-eyebrow" style="text-shadow:none;">Ritual Selection Saved</p>
+      <h3 class="drawer-title" style="margin-bottom:10px;" id="confirm-heading"></h3>
+      <p class="summary-meta" id="confirm-copy"></p>
+      <div class="modal-actions">
+        <a class="drawer-cta" style="text-align:center;text-decoration:none;" id="confirm-shop-link" href="https://www.drinkbrez.com" target="_blank" rel="noopener">
+          Continue to drinkbrez.com
+        </a>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const PRODUCTS = {
+        flow: {
+          key: "flow",
+          name: "Flow",
+          flavor: "Lemon Elderflower",
+          moment: "Social Confidence",
+          tagline: "Social ease without the hangover.",
+          reviews: "4.9★ · 820 Reviews",
+          stack: "2200mg Lion's Mane fruiting bodies, Cacao extract, L-Theanine, Black Seed Oil, Italian lemons & Elderflower.",
+          packs: [4, 8, 12, 24, 48],
+          url: "https://www.drinkbrez.com/products/flow"
+        },
+        elevate: {
+          key: "elevate",
+          name: "Elevate",
+          flavor: "Strawberry Mango",
+          moment: "Functional Energy",
+          tagline: "Energy without the crash.",
+          reviews: "939 Reviews",
+          stack: "80mg natural caffeine from Guayusa, Cordyceps, Maca, Ginseng, Mango leaf, Taurine & organic strawberry-mango.",
+          packs: [4, 8, 12, 24, 48],
+          url: "https://www.drinkbrez.com/products/elevate"
+        },
+        dream: {
+          key: "dream",
+          name: "Dream",
+          flavor: "Cherry Chamomile",
+          moment: "Restful Sleep",
+          tagline: "Calm nights, clear mornings.",
+          reviews: "939 Reviews",
+          stack: "Reishi extract, Tart Cherry, Chamomile, Passionflower, Lavender, L-Tryptophan, L-Theanine, Glycine & Magnesium.",
+          packs: [4, 8, 12, 24, 48],
+          url: "https://www.drinkbrez.com/products/dream"
+        },
+        trio: {
+          key: "trio",
+          name: "Functional Trio",
+          flavor: "Elevate · Flow · Dream",
+          moment: "All-Day Dry January",
+          tagline: "Turn up, tap in, or tune out.",
+          reviews: "Complete 3-Tonic Ritual",
+          stack: "The full non-infused botanical lineup: Elevate for daytime clarity, Flow for twilight connection, Dream for deep rest.",
+          packs: [12, 24, 48],
+          url: "https://www.drinkbrez.com/products/adaptogen-trio"
+        }
+      };
+
+      const ROOMS = {
+        arrival: {
+          id: "arrival",
+          num: "01",
+          shortName: "Botanical Courtyard",
+          video: "assets/arrival.mp4",
+          poster: "assets/arrival-poster.jpg",
+          eyebrow: "Miami & West Palm Beach · Twilight Arrival",
+          title: "Feel-Good Tonics for Every Moment",
+          body: "Step inside the BRĒZ botanical courtyard. Functional mushrooms and craft-extracted botanicals designed to help you turn up, tap in, or tune out — without the hangover.",
+          links: [
+            { label: "Enter Tasting Bar", action: () => enterRoom("bar") },
+            { label: "Explore Ingredient Lab", action: () => enterRoom("conservatory") },
+            { label: "Visit Ritual Lounge", action: () => enterRoom("lounge") }
+          ],
+          hotspots: [
+            { id: "door-bar", x: 31, y: 47, label: "Tasting Bar", action: () => enterRoom("bar") },
+            { id: "door-lab", x: 49, y: 46, label: "Conservatory Lab", action: () => enterRoom("conservatory") },
+            { id: "door-lounge", x: 65, y: 47, label: "Dry January Lounge", action: () => enterRoom("lounge") }
+          ]
+        },
+        bar: {
+          id: "bar",
+          num: "02",
+          shortName: "Social Tonic Tasting Bar",
+          video: "assets/bar.mp4",
+          poster: "assets/bar-poster.jpg",
+          eyebrow: "Room 02 · The Social Tonic Tasting Bar",
+          title: "Poured Cold Over Crystal Ice",
+          body: "Select any illuminated tasting pour along the backlit marble bar to explore the flavor profile and active botanical stack.",
+          links: [
+            { label: "Step Into Conservatory Lab", action: () => enterRoom("conservatory") },
+            { label: "Build Your Ritual Pack", action: () => enterRoom("lounge", { openDrawer: true }) }
+          ],
+          hotspots: [
+            {
+              id: "bar-flow",
+              x: 34,
+              y: 56,
+              label: "Flow · Lemon Elderflower",
+              inspect: {
+                eyebrow: "Social Confidence · 4.9★ (820 Reviews)",
+                title: "Flow — Lemon Elderflower",
+                body: "2200mg Lion's Mane fruiting bodies, Cacao extract, L-Theanine, Black Seed Oil, Italian lemons, and Elderflower. Crisp botanical effervescence for social ease without the hangover.",
+                links: [
+                  { label: "Select Flow in Tonic Finder", action: () => enterRoom("lounge", { openDrawer: true, product: "flow" }) },
+                  { label: "Inspect Lion's Mane in Lab", action: () => enterRoom("conservatory") }
+                ]
+              }
+            },
+            {
+              id: "bar-elevate",
+              x: 50,
+              y: 54,
+              label: "Elevate · Strawberry Mango",
+              inspect: {
+                eyebrow: "Functional Energy · 939 Reviews",
+                title: "Elevate — Strawberry Mango",
+                body: "80mg natural caffeine from Guayusa paired with Cordyceps, Maca, Ginseng, Mango leaf extract, and organic strawberry-mango juice for clean clarity without the crash.",
+                links: [
+                  { label: "Select Elevate in Tonic Finder", action: () => enterRoom("lounge", { openDrawer: true, product: "elevate" }) },
+                  { label: "Explore Micronization Lab", action: () => enterRoom("conservatory") }
+                ]
+              }
+            },
+            {
+              id: "bar-dream",
+              x: 69,
+              y: 52,
+              label: "Dream · Cherry Chamomile",
+              inspect: {
+                eyebrow: "Restful Sleep · 939 Reviews",
+                title: "Dream — Cherry Chamomile",
+                body: "Reishi extract, organic tart cherry, Chamomile, Passionflower, Lavender, L-Tryptophan, L-Theanine, Glycine, and Magnesium — a soothing evening ritual for calm nights and clear mornings.",
+                links: [
+                  { label: "Select Dream in Tonic Finder", action: () => enterRoom("lounge", { openDrawer: true, product: "dream" }) },
+                  { label: "Visit Dry January Lounge", action: () => enterRoom("lounge") }
+                ]
+              }
+            }
+          ]
+        },
+        conservatory: {
+          id: "conservatory",
+          num: "03",
+          shortName: "Botanical Conservatory",
+          video: "assets/conservatory.mp4",
+          poster: "assets/conservatory-poster.jpg",
+          eyebrow: "Room 03 · Botanical Conservatory & Ingredient Lab",
+          title: "Pure Fun, Formulated",
+          body: "Craft-extracted fruiting bodies and whole botanicals made fast-acting through proprietary ultra-sonic acoustic micronization. Select any station to inspect the ingredients.",
+          links: [
+            { label: "Taste at the Social Bar", action: () => enterRoom("bar") },
+            { label: "Open Dry January Tonic Finder", action: () => enterRoom("lounge", { openDrawer: true }) }
+          ],
+          hotspots: [
+            {
+              id: "lab-lionsmane",
+              x: 14,
+              y: 41,
+              label: "Lion's Mane & Cacao",
+              inspect: {
+                eyebrow: "Fruiting Body Extract · 2200mg in Flow",
+                title: "Lion's Mane & Raw Cacao",
+                body: "We extract exclusively from Lion's Mane fruiting bodies — the most potent part of the mushroom — paired with Cacao and L-Theanine to support sustained cognitive focus and mood lift.",
+                links: [
+                  { label: "Try Flow (Lemon Elderflower)", action: () => enterRoom("lounge", { openDrawer: true, product: "flow" }) },
+                  { label: "Taste at the Bar", action: () => enterRoom("bar") }
+                ]
+              }
+            },
+            {
+              id: "lab-citrus",
+              x: 45,
+              y: 46,
+              label: "Micronized Citrus & Guayusa",
+              inspect: {
+                eyebrow: "Ultra-Sonic Acoustic Micronization",
+                title: "Fast-Acting Bioavailability",
+                body: "Italian lemons, elderflower blossoms, Guayusa (80mg natural caffeine), and Cordyceps are purified and micronized so active compounds absorb cleanly — with zero artificial sweeteners or colors.",
+                links: [
+                  { label: "Try Elevate (Strawberry Mango)", action: () => enterRoom("lounge", { openDrawer: true, product: "elevate" }) },
+                  { label: "Explore Functional Trio", action: () => enterRoom("lounge", { openDrawer: true, product: "trio" }) }
+                ]
+              }
+            },
+            {
+              id: "lab-reishi",
+              x: 77,
+              y: 54,
+              label: "Reishi & Evening Botanicals",
+              inspect: {
+                eyebrow: "Evening Recovery Stack · Dream",
+                title: "Reishi, Tart Cherry & Chamomile",
+                body: "Rich Reishi mushroom extract harmonized with organic tart cherry, Chamomile, Passionflower, Lavender, and a Magnesium blend — third-party lab tested and legal in all 50 states.",
+                links: [
+                  { label: "Try Dream (Cherry Chamomile)", action: () => enterRoom("lounge", { openDrawer: true, product: "dream" }) },
+                  { label: "Step Into Ritual Lounge", action: () => enterRoom("lounge") }
+                ]
+              }
+            }
+          ]
+        },
+        lounge: {
+          id: "lounge",
+          num: "04",
+          shortName: "Dry January Ritual Lounge",
+          video: "assets/lounge.mp4",
+          poster: "assets/lounge-poster.jpg",
+          eyebrow: "Room 04 · The Dry January Lounge & Ritual Table",
+          title: "Turn Up, Tap In, or Tune Out",
+          body: "Choose your chilled pour at the travertine table or open the Tonic Finder to build your custom Dry January ritual pack.",
+          links: [
+            { label: "Open Tonic Finder & Pack Builder", action: () => openDrawer() },
+            { label: "Return to Tasting Bar", action: () => enterRoom("bar") }
+          ],
+          hotspots: [
+            {
+              id: "lounge-flow",
+              x: 54,
+              y: 58,
+              label: "Flow · Social",
+              inspect: {
+                eyebrow: "Evening Connection · $20 (4-Pack) to $240 (48-Pack)",
+                title: "Flow — Your Twilight Pour",
+                body: "Replace the cocktail without losing the social spark. Bright Italian lemon and elderflower over crystal ice with 2200mg Lion's Mane.",
+                links: [
+                  { label: "Configure Flow Pack", action: () => openDrawer("flow") },
+                  { label: "Explore Functional Trio", action: () => openDrawer("trio") }
+                ]
+              }
+            },
+            {
+              id: "lounge-elevate",
+              x: 64,
+              y: 58,
+              label: "Elevate · Focus",
+              inspect: {
+                eyebrow: "Daytime Momentum · $20 (4-Pack) to $240 (48-Pack)",
+                title: "Elevate — Clean Clarity",
+                body: "Replace the second coffee with 80mg Guayusa caffeine, Cordyceps, Maca, and Ginseng in crisp organic strawberry-mango.",
+                links: [
+                  { label: "Configure Elevate Pack", action: () => openDrawer("elevate") },
+                  { label: "Explore Functional Trio", action: () => openDrawer("trio") }
+                ]
+              }
+            },
+            {
+              id: "lounge-dream",
+              x: 74,
+              y: 58,
+              label: "Dream · Unwind",
+              inspect: {
+                eyebrow: "Restorative Nightcap · $20 (4-Pack) to $240 (48-Pack)",
+                title: "Dream — Calm Nights",
+                body: "Wind down effortlessly with Reishi, Tart Cherry, Chamomile, Lavender, and Magnesium. Zero grogginess the next morning.",
+                links: [
+                  { label: "Configure Dream Pack", action: () => openDrawer("dream") },
+                  { label: "Explore Functional Trio", action: () => openDrawer("trio") }
+                ]
+              }
+            }
+          ]
+        }
+      };
+
+      const camera = document.getElementById("camera");
+      const frame = document.getElementById("frame");
+      const videoLayer = document.getElementById("video-layer");
+      const hotspotsEl = document.getElementById("hotspots");
+      const topLeftSlot = document.getElementById("top-left-slot");
+      const topRightSlot = document.getElementById("top-right-slot");
+      const captionEl = document.getElementById("caption");
+      const capEyebrow = document.getElementById("cap-eyebrow");
+      const capTitle = document.getElementById("cap-title");
+      const capBody = document.getElementById("cap-body");
+      const capLinks = document.getElementById("cap-links");
+      const gestureHint = document.getElementById("gesture-hint");
+      const monogramBtn = document.getElementById("monogram-btn");
+      const dirDialog = document.getElementById("directory-dialog");
+      const dirList = document.getElementById("dir-list");
+      const ritualDrawer = document.getElementById("ritual-drawer");
+      const vibeGrid = document.getElementById("vibe-grid");
+      const packRow = document.getElementById("pack-row");
+      const ritualSummary = document.getElementById("ritual-summary");
+      const reserveModal = document.getElementById("reserve-modal");
+
+      let currentRoomId = null;
+      let activeVideo = null;
+      let selectedProduct = "flow";
+      let selectedPack = 12;
+      let hasInteracted = false;
+
+      // Wide-on-mobile horizontal drag-to-pan state
+      let panX = 0;
+      let maxPan = 0;
+      let isDragging = false;
+      let dragStartX = 0;
+      let panStartX = 0;
+
+      function sizeFrame() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const aspect = 16 / 9;
+        let fw, fh;
+
+        if (vw < 768) {
+          // wideOnMobile: maintain full 16:9 plate height so mobile users can drag horizontally
+          fh = vh;
+          fw = Math.max(vw * 1.45, Math.round(vh * aspect));
+        } else {
+          if (vw / vh >= aspect) {
+            fw = vw;
+            fh = Math.ceil(vw / aspect);
+          } else {
+            fh = vh;
+            fw = Math.ceil(vh * aspect);
+          }
+        }
+
+        frame.style.width = fw + "px";
+        frame.style.height = fh + "px";
+        maxPan = Math.max(0, (fw - vw) / 2);
+        panX = Math.max(-maxPan, Math.min(maxPan, panX));
+        frame.style.setProperty("--pan-x", panX + "px");
+      }
+
+      function panToPlateX(percentX) {
+        if (maxPan <= 4) return;
+        const fw = frame.offsetWidth;
+        const targetOffset = (0.5 - percentX / 100) * fw;
+        panX = Math.max(-maxPan, Math.min(maxPan, targetOffset));
+        frame.style.setProperty("--pan-x", panX + "px");
+      }
+
+      function dismissHint() {
+        if (!hasInteracted) {
+          hasInteracted = true;
+          gestureHint.classList.add("hidden");
+        }
+      }
+
+      // Pointer drag-to-pan for mobile & wide scenes
+      camera.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button, a, dialog, #ritual-drawer")) return;
+        if (maxPan <= 4) return;
+        isDragging = true;
+        dragStartX = e.clientX;
+        panStartX = panX;
+        camera.classList.add("dragging");
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - dragStartX;
+        if (Math.abs(dx) > 6) dismissHint();
+        panX = Math.max(-maxPan, Math.min(maxPan, panStartX + dx));
+        frame.style.setProperty("--pan-x", panX + "px");
+      });
+
+      window.addEventListener("pointerup", () => {
+        if (!isDragging) return;
+        isDragging = false;
+        camera.classList.remove("dragging");
+      });
+
+      function setCaption(data) {
+        captionEl.classList.add("entering");
+        window.setTimeout(() => {
+          capEyebrow.textContent = data.eyebrow || "";
+          capTitle.textContent = data.title || "";
+          capBody.textContent = data.body || "";
+          capLinks.innerHTML = "";
+          (data.links || []).forEach((item) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "cap-link";
+            btn.textContent = item.label;
+            btn.addEventListener("click", () => {
+              dismissHint();
+              item.action();
+            });
+            capLinks.appendChild(btn);
+          });
+          captionEl.classList.remove("entering");
+        }, 120);
+      }
+
+      function swapVideo(src, poster) {
+        const incoming = document.createElement("video");
+        incoming.className = "plate-video";
+        incoming.src = src;
+        incoming.poster = poster;
+        incoming.autoplay = true;
+        incoming.muted = true;
+        incoming.loop = true;
+        incoming.playsInline = true;
+        incoming.setAttribute("muted", "");
+        incoming.setAttribute("playsinline", "");
+        incoming.setAttribute("autoplay", "");
+        incoming.setAttribute("loop", "");
+        incoming.preload = "auto";
+        videoLayer.appendChild(incoming);
+
+        const outgoing = activeVideo;
+        let revealed = false;
+
+        function reveal() {
+          if (revealed) return;
+          revealed = true;
+          incoming.classList.add("visible");
+          activeVideo = incoming;
+          if (outgoing && outgoing !== incoming) {
+            window.setTimeout(() => {
+              if (outgoing.parentNode) outgoing.parentNode.removeChild(outgoing);
+            }, 520);
+          }
+        }
+
+        const playPromise = incoming.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {});
+        }
+
+        // Zero-black-frame handoff via requestVideoFrameCallback with rAF fallback
+        if (typeof incoming.requestVideoFrameCallback === "function") {
+          incoming.requestVideoFrameCallback(() => reveal());
+        } else {
+          incoming.addEventListener("loadeddata", () => requestAnimationFrame(reveal), { once: true });
+        }
+        // Safety fallback so poster/video never stalls
+        window.setTimeout(reveal, 650);
+      }
+
+      function renderChrome(roomId) {
+        topLeftSlot.innerHTML = "";
+        topRightSlot.innerHTML = "";
+
+        if (roomId === "arrival") {
+          const mark = document.createElement("span");
+          mark.className = "chrome-static";
+          mark.textContent = "BRĒZ · West Palm Beach";
+          topLeftSlot.appendChild(mark);
+        } else {
+          const backBtn = document.createElement("button");
+          backBtn.type = "button";
+          backBtn.className = "chrome-link";
+          backBtn.textContent = "← Back to Arrival";
+          backBtn.addEventListener("click", () => enterRoom("arrival"));
+          topLeftSlot.appendChild(backBtn);
+        }
+
+        const finderBtn = document.createElement("button");
+        finderBtn.type = "button";
+        finderBtn.className = "chrome-link";
+        finderBtn.textContent = roomId === "lounge" ? "Tonic Finder" : "Ritual Pack";
+        finderBtn.addEventListener("click", () => {
+          dismissHint();
+          if (currentRoomId !== "lounge") {
+            enterRoom("lounge", { openDrawer: true });
+          } else {
+            openDrawer();
+          }
+        });
+        topRightSlot.appendChild(finderBtn);
+      }
+
+      function renderHotspots(room) {
+        hotspotsEl.innerHTML = "";
+        room.hotspots.forEach((hs) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "hotspot";
+          btn.style.left = hs.x + "%";
+          btn.style.top = hs.y + "%";
+          btn.dataset.id = hs.id;
+          btn.innerHTML = '<span class="hotspot-dot"></span><span class="hotspot-label">' + hs.label + "</span>";
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            dismissHint();
+            if (hs.action) {
+              hs.action();
+            } else if (hs.inspect) {
+              hotspotsEl.querySelectorAll(".hotspot").forEach((el) => el.classList.remove("active"));
+              btn.classList.add("active");
+              panToPlateX(hs.x);
+              setCaption(hs.inspect);
+            }
+          });
+          hotspotsEl.appendChild(btn);
+        });
+      }
+
+      function renderDirectory() {
+        dirList.innerHTML = "";
+        Object.values(ROOMS).forEach((room) => {
+          const li = document.createElement("li");
+          li.className = "dir-item";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "dir-btn" + (room.id === currentRoomId ? " current" : "");
+          btn.innerHTML = '<span class="dir-name">' + room.shortName + '</span><span class="dir-num">' + room.num + "</span>";
+          btn.addEventListener("click", () => {
+            dirDialog.close();
+            enterRoom(room.id);
+          });
+          li.appendChild(btn);
+          dirList.appendChild(li);
+        });
+      }
+
+      function enterRoom(roomId, opts = {}) {
+        const room = ROOMS[roomId];
+        if (!room) return;
+        const changing = currentRoomId !== roomId;
+        currentRoomId = roomId;
+        panX = 0;
+        sizeFrame();
+        if (changing) swapVideo(room.video, room.poster);
+        renderChrome(roomId);
+        renderHotspots(room);
+        setCaption(room);
+        renderDirectory();
+
+        if (opts.product && PRODUCTS[opts.product]) {
+          selectedProduct = opts.product;
+          if (!PRODUCTS[selectedProduct].packs.includes(selectedPack)) {
+            selectedPack = PRODUCTS[selectedProduct].packs[0];
+          }
+        }
+        if (opts.openDrawer) {
+          openDrawer(selectedProduct);
+        } else {
+          ritualDrawer.classList.remove("open");
+        }
+      }
+
+      // Tonic Finder & Ritual Selector
+      function renderRitualDrawer() {
+        vibeGrid.innerHTML = "";
+        Object.values(PRODUCTS).forEach((p) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "vibe-opt" + (p.key === selectedProduct ? " selected" : "");
+          btn.innerHTML = '<span class="vibe-name">' + p.name + '</span><span class="vibe-sub">' + p.moment + " · " + p.flavor + "</span>";
+          btn.addEventListener("click", () => {
+            selectedProduct = p.key;
+            if (!p.packs.includes(selectedPack)) selectedPack = p.packs[0];
+            renderRitualDrawer();
+          });
+          vibeGrid.appendChild(btn);
+        });
+
+        const prod = PRODUCTS[selectedProduct];
+        packRow.innerHTML = "";
+        prod.packs.forEach((count) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pack-opt" + (count === selectedPack ? " selected" : "");
+          btn.textContent = count + "-Pack · $" + (count * 5);
+          btn.addEventListener("click", () => {
+            selectedPack = count;
+            renderRitualDrawer();
+          });
+          packRow.appendChild(btn);
+        });
+
+        const basePrice = selectedPack * 5;
+        let savingsNote = "Verified drinkbrez.com pricing · $5.00 per 12 fl. oz can";
+        if (basePrice >= 125) {
+          savingsNote = "Qualifies for $10 tiered savings + Free US Shipping ($125+)";
+        } else if (basePrice >= 100) {
+          savingsNote = "Qualifies for $10 tiered cart savings ($100+)";
+        } else if (basePrice >= 50) {
+          savingsNote = "Qualifies for $5 tiered cart savings ($50+)";
+        }
+
+        ritualSummary.innerHTML =
+          '<div class="summary-head"><span class="summary-product">' + prod.name + " (" + selectedPack + "-Pack)</span>" +
+          '<span class="summary-price">$' + basePrice + "</span></div>" +
+          '<p class="summary-meta"><strong>' + prod.flavor + "</strong> · " + prod.reviews + "<br>" + prod.stack + "</p>" +
+          '<p class="summary-perk">' + savingsNote + "</p>";
+      }
+
+      function openDrawer(productKey) {
+        if (productKey && PRODUCTS[productKey]) {
+          selectedProduct = productKey;
+          if (!PRODUCTS[selectedProduct].packs.includes(selectedPack)) {
+            selectedPack = PRODUCTS[selectedProduct].packs[0];
+          }
+        }
+        renderRitualDrawer();
+        ritualDrawer.classList.add("open");
+      }
+
+      // Wire Dialogs & Controls
+      monogramBtn.addEventListener("click", () => {
+        dismissHint();
+        renderDirectory();
+        dirDialog.showModal();
+      });
+      document.getElementById("dir-close-btn").addEventListener("click", () => dirDialog.close());
+      document.getElementById("drawer-close-btn").addEventListener("click", () => ritualDrawer.classList.remove("open"));
+      document.getElementById("modal-close-btn").addEventListener("click", () => reserveModal.close());
+
+      document.getElementById("open-reserve-btn").addEventListener("click", () => {
+        const prod = PRODUCTS[selectedProduct];
+        const total = selectedPack * 5;
+        document.getElementById("modal-pack-summary").textContent =
+          prod.name + " (" + prod.flavor + ") — " + selectedPack + "-Pack · $" + total + " ($5.00/can). " + prod.tagline;
+        document.getElementById("direct-shop-link").href = prod.url;
+        document.getElementById("reserve-form-wrap").style.display = "block";
+        document.getElementById("reserve-confirm").classList.remove("visible");
+        reserveModal.showModal();
+      });
+
+      document.getElementById("reserve-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const prod = PRODUCTS[selectedProduct];
+        const guest = document.getElementById("guest-name").value.trim() || "Guest";
+        document.getElementById("confirm-heading").textContent = prod.name + " · " + selectedPack + "-Pack";
+        document.getElementById("confirm-copy").textContent =
+          "Thank you, " + guest + ". Your " + prod.name + " (" + prod.flavor + ") " + selectedPack +
+          "-Pack ($" + (selectedPack * 5) + ") tasting selection is ready. Complete checkout directly on drinkbrez.com.";
+        document.getElementById("confirm-shop-link").href = prod.url;
+        document.getElementById("reserve-form-wrap").style.display = "none";
+        document.getElementById("reserve-confirm").classList.add("visible");
+      });
+
+      window.addEventListener("resize", sizeFrame);
+
+      // Expose clean room switcher for deep links / QA
+      window.__brezWorld = { enterRoom, openDrawer };
+
+      // Initialize
+      const isMobile = window.innerWidth < 768;
+      gestureHint.textContent = isMobile
+        ? "Drag to pan · Tap a doorway"
+        : "Select a doorway to enter";
+
+      const hashRoom = (window.location.hash || "").replace("#", "");
+      enterRoom(ROOMS[hashRoom] ? hashRoom : "arrival");
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRĒZ — Dry January Acquisition & Retention Walkthrough | Gil Marketing</title>
+  <meta name="description" content="Executive paid acquisition, restricted-category Meta resilience, and Klaviyo LTV retention walkthrough prepared for BRĒZ (drinkbrez.com) by Gil Marketing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --obsidian: #0b0b0d;
+      --obsidian-soft: #121216;
+      --alabaster: #f4f1ea;
+      --champagne: #c6a972;
+      --muted: rgba(244, 241, 234, 0.68);
+      --hairline: rgba(244, 241, 234, 0.14);
+      --hairline-gold: rgba(198, 169, 114, 0.36);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--obsidian);
+      color: var(--alabaster);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1160px, 88vw);
+      margin: 0 auto;
+    }
+
+    /* Top Editorial Header */
+    .topbar {
+      border-bottom: 1px solid var(--hairline);
+      padding: 22px 0;
+    }
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .brand-mark {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--alabaster);
+      text-decoration: none;
+    }
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      border-bottom: 1px solid transparent;
+      padding-bottom: 3px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .nav-link:hover {
+      color: var(--champagne);
+      border-bottom-color: var(--champagne);
+    }
+
+    /* Editorial Hero — Zero floating cards over media, zero pill badges */
+    .hero {
+      padding: clamp(64px, 9vw, 112px) 0 clamp(52px, 7vw, 84px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin: 0 0 18px 0;
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(40px, 5.6vw, 74px);
+      line-height: 1.02;
+      letter-spacing: -0.015em;
+      margin: 0 0 24px 0;
+      max-width: 18ch;
+    }
+    .hero-lead {
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 64ch;
+      margin: 0 0 36px 0;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--alabaster);
+      color: var(--obsidian);
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 15px 28px;
+      border: 1px solid var(--alabaster);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .btn-primary:hover {
+      background: var(--champagne);
+      border-color: var(--champagne);
+    }
+    .link-underline {
+      font-size: 12.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--alabaster);
+      border-bottom: 1px solid var(--hairline-gold);
+      padding-bottom: 4px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .link-underline:hover {
+      color: var(--champagne);
+      border-bottom-color: var(--champagne);
+    }
+
+    /* Hairline Audit Ledger Strip */
+    .ledger {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--hairline);
+    }
+    .ledger-cell {
+      padding: 28px 24px 28px 0;
+      border-right: 1px solid var(--hairline);
+    }
+    .ledger-cell:not(:first-child) { padding-left: 24px; }
+    .ledger-cell:last-child { border-right: none; padding-right: 0; }
+    .ledger-k {
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin: 0 0 10px 0;
+    }
+    .ledger-v {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.1;
+      margin: 0 0 6px 0;
+    }
+    .ledger-note {
+      font-size: 12.5px;
+      font-weight: 300;
+      line-height: 1.5;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Editorial Sections */
+    .section {
+      padding: clamp(56px, 7vw, 88px) 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+      gap: 40px;
+      margin-bottom: 44px;
+      align-items: baseline;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(32px, 3.6vw, 48px);
+      font-weight: 500;
+      line-height: 1.08;
+      margin: 0;
+    }
+    .section-intro {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Editorial Findings Rows */
+    .finding {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1.1fr) minmax(0, 1.3fr);
+      gap: 32px;
+      padding: 32px 0;
+      border-top: 1px solid var(--hairline);
+    }
+    .finding-num {
+      font-family: var(--serif);
+      font-size: 28px;
+      color: var(--champagne);
+      line-height: 1;
+    }
+    .finding-title {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.16;
+      margin: 0 0 10px 0;
+    }
+    .finding-tag {
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin: 0;
+    }
+    .finding-body p {
+      font-size: 14.5px;
+      font-weight: 300;
+      line-height: 1.68;
+      color: var(--muted);
+      margin: 0 0 14px 0;
+    }
+    .finding-body p:last-child { margin-bottom: 0; }
+    .finding-body strong {
+      color: var(--alabaster);
+      font-weight: 500;
+    }
+
+    /* Two-Column Stack Verification Table */
+    .stack-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .stack-table th,
+    .stack-table td {
+      text-align: left;
+      padding: 16px 14px 16px 0;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 13.5px;
+      vertical-align: top;
+    }
+    .stack-table th {
+      font-size: 10.5px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+    .stack-table td {
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.55;
+    }
+    .stack-table td:first-child {
+      color: var(--alabaster);
+      font-weight: 400;
+      width: 28%;
+    }
+    .status-ok { color: var(--alabaster); }
+    .status-gap { color: var(--champagne); }
+
+    /* 90-Day Architecture Columns */
+    .phases {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 36px;
+    }
+    .phase {
+      border-top: 1px solid var(--hairline-gold);
+      padding-top: 22px;
+    }
+    .phase h3 {
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 500;
+      margin: 6px 0 14px 0;
+    }
+    .phase ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.68;
+    }
+    .phase li { margin-bottom: 8px; }
+
+    /* Closing CTA Band */
+    .closing {
+      padding: clamp(64px, 8vw, 96px) 0;
+    }
+    .closing-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 48px;
+      align-items: end;
+    }
+    .closing-meta {
+      border-left: 1px solid var(--hairline);
+      padding-left: 32px;
+      font-size: 13.5px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--hairline);
+      padding: 28px 0 42px;
+      font-size: 12px;
+      color: rgba(244, 241, 234, 0.48);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ledger-cell:nth-child(2) { border-right: none; padding-right: 0; }
+      .ledger-cell:nth-child(3) { padding-left: 0; border-top: 1px solid var(--hairline); }
+      .ledger-cell:nth-child(4) { border-top: 1px solid var(--hairline); }
+      .section-head,
+      .finding,
+      .phases,
+      .closing-grid { grid-template-columns: 1fr; gap: 20px; }
+      .closing-meta { border-left: none; border-top: 1px solid var(--hairline); padding-left: 0; padding-top: 24px; }
+    }
+
+    @media (max-width: 560px) {
+      .ledger { grid-template-columns: 1fr; }
+      .ledger-cell { border-right: none; padding: 22px 0 !important; border-bottom: 1px solid var(--hairline); }
+      .ledger-cell:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand-mark" href="../index.html">Gil Marketing × BRĒZ</a>
+      <nav class="topbar-nav" aria-label="Walkthrough navigation">
+        <a class="nav-link" href="../index.html">← Return to 3D Brand World</a>
+        <a class="nav-link" href="#findings">Verified Audit</a>
+        <a class="nav-link" href="#plan">Dry January Plan</a>
+        <a class="nav-link" href="https://cal.com/brandongil/15min" target="_blank" rel="noopener">Book 15-Min Call</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Executive Growth Walkthrough · Prepared Dec 25, 2026 for drinkbrez.com</p>
+        <h1 class="hero-title">Compounding Dry January Acquisition &amp; Retention for BRĒZ</h1>
+        <p class="hero-lead">
+          Dry January is peak seasonal demand for a Florida functional botanical social tonic. Our live technical scan of <strong>drinkbrez.com</strong> (Dec 25, 2026) uncovered four concrete attribution, lead-capture, and repeat-purchase levers that determine whether paid Dry January clicks stay one-off trials or compound into year-round LTV.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://cal.com/brandongil/15min" target="_blank" rel="noopener">Book 15-Min Dry January Review</a>
+          <a class="link-underline" href="mailto:brandon@gil.marketing?subject=BR%C4%92Z%20Dry%20January%20Acquisition%20%26%20Retention%20Walkthrough&body=Hi%20Brandon%2C%0A%0AI%20just%20walked%20through%20the%20BR%C4%92Z%203D%20botanical%20world%20and%20technical%20audit.%20Let%27s%20connect%20for%2015%20minutes%20on%20Meta%20pixel%20attribution%2C%20restricted-category%20creative%2C%20and%20Klaviyo%20retention%20for%20Dry%20January.">Email Brandon Directly →</a>
+          <a class="link-underline" href="../index.html">Explore 3D Brand World →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-label="Verified technical snapshot">
+      <div class="ledger">
+        <div class="ledger-cell">
+          <p class="ledger-k">Storefront &amp; HQ</p>
+          <p class="ledger-v">Shopify</p>
+          <p class="ledger-note">drinkbrez.com · West Palm Beach, FL · Flow, Elevate, Dream &amp; Functional Trio</p>
+        </div>
+        <div class="ledger-cell">
+          <p class="ledger-k">Meta Pixel Signal</p>
+          <p class="ledger-v">Not Detected</p>
+          <p class="ledger-note">Meta domain verification is live, but fbevents.js / Web Pixel was not detected</p>
+        </div>
+        <div class="ledger-cell">
+          <p class="ledger-k">HTML Lead Capture</p>
+          <p class="ledger-v">0 Email Inputs</p>
+          <p class="ledger-note">Klaviyo is installed, yet 0 email/phone inputs appeared in raw homepage/contact HTML</p>
+        </div>
+        <div class="ledger-cell">
+          <p class="ledger-k">Retention Stack</p>
+          <p class="ledger-v">Klaviyo + Gorgias</p>
+          <p class="ledger-note">Yotpo &amp; Okendo active; no Attentive, Postscript, or Recharge script detected</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="findings">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Live Technical Audit · Dec 25, 2026</p>
+            <h2 class="section-title">Four Verified Levers Before Dry January Peaks</h2>
+          </div>
+          <p class="section-intro">
+            Every finding below is grounded strictly in our live scan of <code>https://www.drinkbrez.com</code> and <code>/pages/contact</code>. Where internal account data (such as inside Klaviyo or a manual Meta Ad Library review) is private or pending, we state that transparently.
+          </p>
+        </div>
+
+        <article class="finding">
+          <div class="finding-num">01</div>
+          <div>
+            <p class="finding-tag">Paid Attribution &amp; Signal Loss</p>
+            <h3 class="finding-title">Meta Domain Is Verified — But Meta Pixel Was Not Detected</h3>
+          </div>
+          <div class="finding-body">
+            <p><strong>What we observed live:</strong> Meta domain verification (<code>ch7n82za7sdtlbd6u48sermbp612fm</code>) and GA4 (<code>G-MBP5J6BJJR</code>) are active on <code>drinkbrez.com</code>, while <code>Meta Pixel / fbevents.js</code> (and Shopify Web Pixel, GTM, Google Ads <code>AW-</code>, and TikTok Pixel) were not detected in the storefront scan.</p>
+            <p><strong>Why it matters for Dry January:</strong> Scaling paid acquisition during the highest-intent 31 days of the year without verified browser + CAPI purchase signals degrades Meta bidding efficiency and hides which hooks (Flow vs. Elevate vs. Dream vs. Functional Trio) drive profitable first orders.</p>
+          </div>
+        </article>
+
+        <article class="finding">
+          <div class="finding-num">02</div>
+          <div>
+            <p class="finding-tag">Restricted-Category Acquisition Resilience</p>
+            <h3 class="finding-title">Story-First Creative &amp; Educational Bridge Pages Beat Claim-Heavy Ads</h3>
+          </div>
+          <div class="finding-body">
+            <p><strong>Audit transparency:</strong> Our manual Meta Ad Library creative review is queued as Step 1 of a 15-minute working session so we audit your live active hooks together without guessing.</p>
+            <p><strong>Brandon's 10+ year specialty:</strong> Having scaled DTC brands across heavily restricted hemp, CBD, and functional wellness categories for over a decade, the durable Meta path is framing creative around ritual, craft, and social lifestyle — sending cold clicks into an immersive educational bridge experience (like the 3D Botanical World linked above) rather than claim-heavy product pages that risk ad rejections or account pauses.</p>
+          </div>
+        </article>
+
+        <article class="finding">
+          <div class="finding-num">03</div>
+          <div>
+            <p class="finding-tag">Owned List Capture Gap</p>
+            <h3 class="finding-title">Klaviyo Is Live, Yet Zero Raw Email/SMS Inputs Capture Non-Buyers</h3>
+          </div>
+          <div class="finding-body">
+            <p><strong>What we observed live:</strong> <code>static.klaviyo</code> is installed across Shopify, alongside 6 HTML forms (cart, search, and placeholder forms), but <code>email_input_count: 0</code> and <code>phone_input_count: 0</code> in the raw homepage and contact HTML — and no dedicated SMS provider (Attentive/Postscript) was detected.</p>
+            <p><strong>The Dry January upside:</strong> In restricted categories where ad accounts can fluctuate with little warning, capturing 8–12% of cold Dry January visitors into an owned Klaviyo email + SMS ritual quiz (matching Flow, Elevate, or Dream) turns every paid click into an owned revenue asset.</p>
+          </div>
+        </article>
+
+        <article class="finding">
+          <div class="finding-num">04</div>
+          <div>
+            <p class="finding-tag">Post-Click LTV Compounding</p>
+            <h3 class="finding-title">Turning One-Time 4-Packs &amp; 12-Packs Into Scheduled Repeat Rituals</h3>
+          </div>
+          <div class="finding-body">
+            <p><strong>What we observed live:</strong> BRĒZ already has strong product-market proof (Flow 4.9★ across 820 reviews; Elevate 939 reviews; Dream 939 reviews), tiered cart savings (<code>$50 Save $5</code>, <code>$100 Save $10</code>, <code>$125 Free Shipping</code>), and subscribe-and-save/bundles.</p>
+            <p><strong>The compounding fix:</strong> Connect paid acquisition directly to usage-timed Klaviyo flows — Day-3 ritual education (how ultra-sonic micronization works), Day-14 reorder nudges timed to 4-pack/12-pack depletion, Functional Trio cross-sell (turning Flow buyers into Elevate + Dream buyers), and 45-day winback around seasonal drops.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Verified Stack Ledger</p>
+            <h2 class="section-title">What Our Dec 25 Scan Confirmed</h2>
+          </div>
+          <p class="section-intro">
+            Exact signals returned by the live HTTP scan of <code>drinkbrez.com</code> and <code>drinkbrez.com/pages/contact</code>.
+          </p>
+        </div>
+
+        <table class="stack-table">
+          <thead>
+            <tr>
+              <th>Signal Category</th>
+              <th>Detected Status</th>
+              <th>Verified Evidence &amp; Actionable Context</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ecommerce Platform</td>
+              <td class="status-ok">Shopify (Verified)</td>
+              <td>200 OK on homepage (1.07 MB) and contact page; Flow, Elevate, Dream ($20–$480 packs) &amp; Functional Trio ($60–$480).</td>
+            </tr>
+            <tr>
+              <td>Analytics &amp; Verification</td>
+              <td class="status-ok">GA4 + Meta Domain</td>
+              <td>GA4 <code>G-MBP5J6BJJR</code> and Meta domain verification <code>ch7n82za7sdtlbd6u48sermbp612fm</code> present.</td>
+            </tr>
+            <tr>
+              <td>Paid Ad Pixels</td>
+              <td class="status-gap">Not Detected</td>
+              <td>Meta Pixel / <code>fbevents.js</code>, Shopify Web Pixel, GTM, Google Ads <code>AW-</code>, and TikTok Pixel not detected.</td>
+            </tr>
+            <tr>
+              <td>Email, SMS &amp; Reviews</td>
+              <td class="status-ok">Klaviyo · Yotpo · Okendo · Gorgias</td>
+              <td>Klaviyo installed; no Attentive, Postscript, Omnisend, or Recharge script detected.</td>
+            </tr>
+            <tr>
+              <td>On-Page Lead Forms</td>
+              <td class="status-gap">0 Email / 0 Phone Inputs</td>
+              <td>6 HTML forms found (cart/search), 0 server-rendered email or phone capture fields.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="plan">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Execution Architecture</p>
+            <h2 class="section-title">90-Day Dry January &amp; Q1 Compounding Roadmap</h2>
+          </div>
+          <p class="section-intro">
+            Built to protect ad-account longevity while lifting first-order AOV toward the <code>$125</code> free-shipping threshold and compounding repeat orders on Klaviyo.
+          </p>
+        </div>
+
+        <div class="phases">
+          <div class="phase">
+            <p class="eyebrow">Days 1–14 · Foundation</p>
+            <h3>Signal &amp; Capture Lock-In</h3>
+            <ul>
+              <li>Verify Meta Pixel + Conversions API server events and reconcile with GA4 <code>G-MBP5J6BJJR</code>.</li>
+              <li>Complete live Meta Ad Library creative compliance audit across active Dry January hooks.</li>
+              <li>Deploy interactive Tonic Finder / Ritual Quiz lead capture feeding directly into Klaviyo email + SMS.</li>
+            </ul>
+          </div>
+          <div class="phase">
+            <p class="eyebrow">Days 15–45 · Compliant Scale</p>
+            <h3>Story-First Paid Acquisition</h3>
+            <ul>
+              <li>Launch restricted-category-safe Meta creative centered on social ritual, twilight hospitality, and alcohol-free mornings.</li>
+              <li>Route cold traffic into educational bridge experiences (such as the BRĒZ 3D Botanical World) that lift conversion before checkout.</li>
+              <li>Anchor bundles around the 12-Pack ($60) and 24-Pack ($120) / $125 Free Shipping tier.</li>
+            </ul>
+          </div>
+          <div class="phase">
+            <p class="eyebrow">Days 46–90 · LTV Engine</p>
+            <h3>Klaviyo Repeat Compounding</h3>
+            <ul>
+              <li>Usage-timed replenishment flows keyed to 4-pack, 12-pack, and 24-pack consumption windows.</li>
+              <li>Cross-sell Flow buyers into Elevate (daytime) and Dream (evening) via the Functional Trio.</li>
+              <li>Post-Dry-January retention &amp; 45-day winback sequences so January cohorts compound all year.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap closing-grid">
+        <div>
+          <p class="eyebrow">Next Step · 15-Minute Working Session</p>
+          <h2 class="section-title" style="margin-bottom:20px;">Walk Through Your Live Pixel, Creative &amp; Klaviyo Map</h2>
+          <div class="cta-row">
+            <a class="btn-primary" href="https://cal.com/brandongil/15min" target="_blank" rel="noopener">Book 15-Min Call with Brandon</a>
+            <a class="link-underline" href="mailto:brandon@gil.marketing?subject=BR%C4%92Z%20Dry%20January%20Acquisition%20%26%20Retention%20Walkthrough&body=Hi%20Brandon%2C%0A%0ALet%27s%20review%20the%20BR%C4%92Z%20Meta%20attribution%2C%20restricted-category%20creative%2C%20and%20Klaviyo%20retention%20plan%20for%20Dry%20January.">brandon@gil.marketing →</a>
+          </div>
+        </div>
+        <div class="closing-meta">
+          <strong style="color:var(--alabaster);font-weight:500;">Brandon Gil · Gil Marketing</strong><br />
+          10+ years scaling restricted-category DTC acquisition and post-click email/SMS retention engines for high-velocity wellness, hemp, and functional beverage brands.<br /><br />
+          <a class="link-underline" href="../index.html">← Back to BRĒZ 3D Brand World</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Prepared for BRĒZ (DrinkBrez LLC · West Palm Beach, FL) by Gil Marketing</span>
+      <span>Verified Public Audit · Dec 25, 2026</span>
+    </div>
+  </footer>
+</body>
+</html>
