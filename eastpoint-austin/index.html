@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Eastpoint · East Austin Residences</title>
+  <meta name="description" content="Explore Eastpoint at 760 Airport Boulevard, Austin, TX 78702. Interactive residence experience featuring our resort courtyard pools, coffee lounge, and skyline corner homes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/world.css" />
+</head>
+<body>
+  <main id="stage" data-scene="arrival">
+    <div id="camera">
+      <div id="frame">
+        <div id="screen" aria-hidden="true"></div>
+        <div id="layer" aria-label="Interactive spaces"></div>
+      </div>
+    </div>
+
+    <div class="vignette" aria-hidden="true"></div>
+
+    <button id="back" type="button" hidden aria-label="Back to Arrival">
+      <span class="back-arrow" aria-hidden="true">&larr;</span>
+      <span>Back to Arrival</span>
+    </button>
+
+    <div id="top-actions">
+      <button id="open-tour-top" type="button" class="text-link">Private Tour</button>
+    </div>
+
+    <section id="caption" aria-live="polite"></section>
+
+    <div id="guide" role="status">Click a doorway to enter</div>
+
+    <button id="mark" type="button" aria-label="Open room directory" aria-haspopup="dialog">EP</button>
+
+    <dialog id="directory-dialog" aria-labelledby="directory-title">
+      <div class="dialog-inner">
+        <header class="dialog-head">
+          <div>
+            <p class="eyebrow">760 Airport Boulevard · Austin, TX 78702</p>
+            <h2 id="directory-title">Eastpoint</h2>
+          </div>
+          <button type="button" class="dialog-close" data-close-dialog aria-label="Close directory">&times;</button>
+        </header>
+
+        <nav class="directory-list" aria-label="Residence spaces">
+          <button type="button" class="directory-item" data-goto="arrival">
+            <span class="dir-num">01</span>
+            <span class="dir-name">East Austin Architectural Arrival</span>
+            <span class="dir-meta">Main Entry</span>
+          </button>
+          <button type="button" class="directory-item" data-goto="pool">
+            <span class="dir-num">02</span>
+            <span class="dir-name">Resort Courtyard Pool &amp; Cabana Deck</span>
+            <span class="dir-meta">Two Pools · Fire Pit</span>
+          </button>
+          <button type="button" class="directory-item" data-goto="lounge">
+            <span class="dir-num">03</span>
+            <span class="dir-name">Coffee Lounge &amp; Co-Working Club</span>
+            <span class="dir-meta">Espresso Bar · Work Studios</span>
+          </button>
+          <button type="button" class="directory-item" data-goto="residence">
+            <span class="dir-num">04</span>
+            <span class="dir-name">Skyline Corner Residence Suite</span>
+            <span class="dir-meta">Studio · 1 &amp; 2 Bed · Live-Work</span>
+          </button>
+        </nav>
+
+        <footer class="directory-foot">
+          <div class="dir-contact">
+            <a href="tel:+17373014909" class="text-link">(737) 301-4909</a>
+            <span class="sep">&middot;</span>
+            <button type="button" class="text-link" id="open-tour-dir">Schedule a Private Tour</button>
+          </div>
+          <a href="walkthrough/" class="text-link dir-subtle">Executive Walkthrough &rarr;</a>
+        </footer>
+      </div>
+    </dialog>
+
+    <dialog id="tour-dialog" aria-labelledby="tour-title">
+      <div class="dialog-inner tour-inner">
+        <header class="dialog-head">
+          <div>
+            <p class="eyebrow">Private Leasing Appointment</p>
+            <h2 id="tour-title">Schedule a Tour</h2>
+          </div>
+          <button type="button" class="dialog-close" data-close-dialog aria-label="Close booking form">&times;</button>
+        </header>
+
+        <p class="tour-address">
+          760 Airport Boulevard, Austin, TX 78702 &middot; <a href="tel:+17373014909" class="text-link">(737) 301-4909</a><br />
+          Mon&ndash;Fri 9 AM&ndash;6 PM &middot; Sat 10 AM&ndash;5 PM &middot; Sun 1 PM&ndash;5 PM
+        </p>
+
+        <form id="tour-form" class="tour-form">
+          <div class="field-row">
+            <label for="tour-name">Full Name</label>
+            <input id="tour-name" name="name" type="text" required placeholder="Alex Rivera" autocomplete="name" />
+          </div>
+          <div class="field-grid">
+            <div class="field-row">
+              <label for="tour-email">Email</label>
+              <input id="tour-email" name="email" type="email" required placeholder="alex@example.com" autocomplete="email" />
+            </div>
+            <div class="field-row">
+              <label for="tour-phone">Phone</label>
+              <input id="tour-phone" name="phone" type="tel" required placeholder="(512) 555-0194" autocomplete="tel" />
+            </div>
+          </div>
+          <div class="field-grid">
+            <div class="field-row">
+              <label for="tour-plan">Residence Type</label>
+              <select id="tour-plan" name="plan">
+                <option value="Studio">Studio Residence</option>
+                <option value="One-Bedroom" selected>One-Bedroom Residence</option>
+                <option value="Two-Bedroom">Two-Bedroom Residence</option>
+                <option value="Live-Work">Live-Work Residence</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <label for="tour-date">Preferred Date</label>
+              <input id="tour-date" name="date" type="date" required />
+            </div>
+          </div>
+          <div class="tour-submit-row">
+            <button type="submit" class="tour-submit">Request Private Tour</button>
+            <a href="https://eastpointatx.com/schedule-a-tour/" target="_blank" rel="noopener noreferrer" class="text-link">Official Leasing Desk &rarr;</a>
+          </div>
+        </form>
+
+        <div id="tour-confirm" class="tour-confirm" hidden>
+          <p class="eyebrow">Request Noted</p>
+          <h3>We look forward to welcoming you at Eastpoint.</h3>
+          <p id="tour-confirm-detail"></p>
+          <p class="tour-confirm-note">For immediate assistance, call the leasing office directly at <a href="tel:+17373014909" class="text-link">(737) 301-4909</a>.</p>
+          <button type="button" class="text-link" id="tour-reset">Book another time</button>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <script src="assets/js/world.js" defer></script>
+</body>
+</html>
