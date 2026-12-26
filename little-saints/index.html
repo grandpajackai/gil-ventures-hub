@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Little Saints — Botanical Tasting House</title>
+  <meta name="description" content="Step inside the Little Saints Botanical Tasting House. Non-alcoholic craft cocktails and functional botanical spirits crafted with organic Reishi, Lion's Mane, Damiana, and terpenes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="stage" data-scene="arrival">
+    <div id="camera">
+      <div id="frame">
+        <div id="screen" aria-hidden="true">
+          <img id="poster" src="assets/posters/arrival.jpg" alt="" />
+        </div>
+        <div id="layer"></div>
+      </div>
+    </div>
+
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header id="chrome-top">
+      <div class="chrome-left">
+        <button id="back" type="button" hidden>←&nbsp;&nbsp;Arrival Lounge</button>
+        <div id="brand-title">
+          <span class="brand-wordmark">LITTLE SAINTS</span>
+          <span class="brand-sub">Botanical Tasting House</span>
+        </div>
+      </div>
+      <div class="chrome-right">
+        <button id="ritual-trigger" type="button" hidden>Dry January Ritual Pack (<span id="pack-count">0</span>)</button>
+        <button id="rooms-trigger" type="button" aria-label="Open room directory">Rooms</button>
+      </div>
+    </header>
+
+    <section id="caption" aria-live="polite"></section>
+
+    <div id="guide" aria-hidden="true">Select a doorway or drag to look around</div>
+
+    <footer id="chrome-bottom">
+      <a class="walkthrough-link" href="walkthrough/">Executive Walkthrough</a>
+      <button id="mark" type="button" aria-label="Open Little Saints directory">LS</button>
+    </footer>
+
+    <!-- Hairline Room Directory Dialog -->
+    <dialog id="room-dialog" aria-label="Tasting House Rooms">
+      <div class="dialog-inner">
+        <div class="dialog-head">
+          <span class="dialog-eyebrow">BOTANICAL TASTING HOUSE</span>
+          <button id="close-room-dialog" type="button" aria-label="Close directory">Close</button>
+        </div>
+        <nav class="room-list" aria-label="Rooms">
+          <button type="button" class="room-item" data-goto="arrival">
+            <span class="room-num">01</span>
+            <span class="room-meta">
+              <strong>Candlelit Botanical Lounge</strong>
+              <span>Evening arrival foyer &amp; thresholds</span>
+            </span>
+          </button>
+          <button type="button" class="room-item" data-goto="bar">
+            <span class="room-num">02</span>
+            <span class="room-meta">
+              <strong>Mixology &amp; Tasting Bar</strong>
+              <span>Negroni Spritz, Paloma &amp; Ginger Mule pours</span>
+            </span>
+          </button>
+          <button type="button" class="room-item" data-goto="conservatory">
+            <span class="room-num">03</span>
+            <span class="room-meta">
+              <strong>Reishi &amp; Botanical Conservatory</strong>
+              <span>70% beta-glucan mushrooms, Damiana &amp; terpenes</span>
+            </span>
+          </button>
+          <button type="button" class="room-item" data-goto="vault">
+            <span class="room-num">04</span>
+            <span class="room-meta">
+              <strong>Dry January Bottle Vault</strong>
+              <span>St. Ember, St. Juniper, St. Oak &amp; Ritual Pack</span>
+            </span>
+          </button>
+        </nav>
+        <div class="dialog-foot">
+          <a href="walkthrough/" class="dialog-link">Executive Walkthrough →</a>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Slide-in Right Drawer: Dry January Ritual Pack Builder -->
+    <aside id="ritual-drawer" class="drawer" aria-hidden="true" aria-label="Dry January Ritual Pack Builder">
+      <div class="drawer-backdrop" id="drawer-backdrop"></div>
+      <div class="drawer-panel">
+        <div class="drawer-head">
+          <div>
+            <div class="dialog-eyebrow">DRY JANUARY RITUAL PACK</div>
+            <h2>Build Your Evening Ritual</h2>
+          </div>
+          <button id="close-drawer" type="button" aria-label="Close Ritual Pack">Close</button>
+        </div>
+        <p class="drawer-intro">Pair botanical spirits with chilled spritz 4-packs. Zero alcohol, zero sugar, zero hangovers — crafted with California organic Reishi, Lion’s Mane, and Damiana.</p>
+        <div id="drawer-items" class="drawer-items"></div>
+        <div class="drawer-summary">
+          <div class="summary-row">
+            <span>Selected Rituals</span>
+            <strong id="summary-count">0 items</strong>
+          </div>
+          <div class="summary-row">
+            <span>Estimated Evenings</span>
+            <strong id="summary-serves">0 pours</strong>
+          </div>
+          <div class="summary-row summary-total">
+            <span>Pack Subtotal</span>
+            <strong id="summary-price">$0.00</strong>
+          </div>
+          <p class="summary-note" id="summary-tier">Add 3+ selections to unlock the Dry January Ritual Bundle cadence.</p>
+          <div class="drawer-actions">
+            <a class="drawer-cta" href="https://littlesaints.com/collections/all" target="_blank" rel="noopener noreferrer">Shop Collection at littlesaints.com →</a>
+            <button id="clear-pack" type="button" class="drawer-clear">Reset Selection</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="world.js"></script>
+</body>
+</html>
