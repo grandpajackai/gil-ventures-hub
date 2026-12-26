@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Madan Wash &amp; Detail — Private Automotive Detailing Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0908'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23ddc091' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23ddc091'%3EMW%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Madan Wash &amp; Detail — Private luxury automotive detailing studio and mobile concierge serving Hialeah, Doral, and Greater Miami-Dade. Paint correction, 9H ceramic protection, stealth PPF, and bespoke fleet care." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./world.css" />
+</head>
+<body>
+  <main id="stage" data-scene="exterior" data-arriving>
+    <div id="camera">
+      <div id="frame">
+        <div id="screen" aria-hidden="true"></div>
+        <div id="layer"></div>
+      </div>
+    </div>
+
+    <div id="titles">
+      <p>Miami-Dade · Studio &amp; Mobile Concierge</p>
+      <h1>Madan Wash &amp; Detail</h1>
+    </div>
+
+    <div id="caption" hidden aria-live="polite"></div>
+
+    <button id="back" hidden type="button" aria-label="Go back">← Outside</button>
+    <button id="view-all" hidden type="button">View all 5</button>
+    <button id="skip" hidden type="button">Skip</button>
+    <div id="guide" hidden></div>
+    <button id="mark" type="button" aria-label="Open studio directory">MW</button>
+
+    <dialog id="directory" aria-label="Studio Directory">
+      <button id="close-dir" type="button" aria-label="Close directory">×</button>
+      <p class="dir-eyebrow">Madan Wash &amp; Detail · Miami-Dade</p>
+      <h2 class="dir-title">Studio Tour</h2>
+      <nav class="dir-nav" id="dir-nav">
+        <button type="button" data-goto="exterior"><span>01</span>Exterior Arrival</button>
+        <button type="button" data-goto="bay"><span>02</span>The Detailing Bay</button>
+        <button type="button" data-goto="folio"><span>03</span>Finish &amp; Protection Folio</button>
+      </nav>
+      <div class="dir-tour">
+        <p class="dir-eyebrow">Concierge Desk</p>
+        <p class="dir-note">Studio &amp; mobile service across Hialeah, Doral, and Greater Miami-Dade. Direct line: <a href="tel:+13059045114" class="dir-phone">(305) 904-5114</a> · <a href="https://www.instagram.com/madan_wash_n_detail/" target="_blank" rel="noopener noreferrer" class="dir-phone">@madan_wash_n_detail</a></p>
+        <button type="button" class="dir-cta" id="open-booking-btn">Request a private estimate</button>
+      </div>
+      <footer class="dir-foot">
+        <a href="./walkthrough/">Growth Architecture Walkthrough →</a>
+      </footer>
+    </dialog>
+
+    <dialog id="drawer" aria-label="All 5 Finish & Protection Programs">
+      <button id="close-drawer" type="button" aria-label="Close finish index">×</button>
+      <p class="dir-eyebrow">Finish &amp; Protection Folio</p>
+      <h2 class="dir-title">Programs</h2>
+      <div id="drawer-grid" class="drawer-grid"></div>
+    </dialog>
+
+    <dialog id="booking-modal" aria-label="Concierge Booking & Estimate Request">
+      <button id="close-booking" type="button" aria-label="Close estimate sheet">×</button>
+      <p class="dir-eyebrow">Madan Wash &amp; Detail · Miami-Dade</p>
+      <h2 class="dir-title">Private Estimate</h2>
+      <form id="booking-form" class="tour-form">
+        <label><span>Full Name</span><input type="text" name="name" required placeholder="Carlos Mendez" autocomplete="name" /></label>
+        <label><span>Phone or Email</span><input type="text" name="contact" required placeholder="(305) 555-0192 or name@email.com" /></label>
+        <label><span>Vehicle (Year, Make &amp; Model)</span><input type="text" name="vehicle" required placeholder="2024 Porsche 911 GT3 RS" /></label>
+        <label><span>Selected Program</span>
+          <select name="program" id="booking-program">
+            <option value="Signature Maintenance Detail">Signature Maintenance Detail</option>
+            <option value="Multi-Stage Paint Correction">Multi-Stage Paint Correction</option>
+            <option value="9H Ceramic Shield">9H Ceramic Shield</option>
+            <option value="Full-Body Stealth PPF">Full-Body Stealth PPF</option>
+            <option value="Concierge Fleet Care">Concierge Fleet Care</option>
+          </select>
+        </label>
+        <label><span>Service Preference</span>
+          <select name="location_pref">
+            <option value="Studio Drop-Off">Private Studio Drop-Off</option>
+            <option value="Mobile Concierge (Hialeah / Doral / Miami-Dade)">Mobile Concierge (Hialeah / Doral / Miami-Dade)</option>
+          </select>
+        </label>
+        <button type="submit" class="tour-submit">Request Concierge Estimate</button>
+      </form>
+      <div id="booking-confirm" class="tour-confirm" hidden>
+        <p class="dir-eyebrow">Inquiry Prepared</p>
+        <h3>Your Estimate Brief Is Ready</h3>
+        <p id="booking-confirm-copy">A specialist from Madan Wash &amp; Detail will confirm bay availability or mobile concierge scheduling.</p>
+        <p class="confirm-direct">Prefer to speak directly? Call or text <a href="tel:+13059045114">(305) 904-5114</a>.</p>
+      </div>
+    </dialog>
+  </main>
+
+  <script src="./world.js"></script>
+</body>
+</html>
