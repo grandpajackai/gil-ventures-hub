@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Odyssey Functional Energy — Q1 Clean-Energy Acquisition &amp; Retention Walkthrough | Gil Marketing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --surface: #121215;
+      --ink: #f4f1ea;
+      --muted: #b8b1a5;
+      --champagne: #c6a972;
+      --hairline: rgba(244, 241, 234, 0.14);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Top Editorial Masthead */
+    header.masthead {
+      border-bottom: 1px solid var(--hairline);
+      padding: 22px 0;
+    }
+
+    .masthead-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand-mark {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand-mark span {
+      color: var(--champagne);
+    }
+
+    .masthead-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .nav-item {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-item:hover,
+    .nav-item.accent {
+      color: var(--champagne);
+      border-bottom-color: var(--champagne);
+    }
+
+    /* Editorial Hero */
+    .hero {
+      padding: 88px 0 64px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(40px, 5.4vw, 68px);
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      max-width: 860px;
+      margin-bottom: 24px;
+    }
+
+    .hero-lead {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 36px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px 32px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--champagne);
+      color: var(--bg);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 15px 28px;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-primary:hover { opacity: 0.88; }
+
+    .link-underline {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid rgba(244, 241, 234, 0.55);
+      padding-bottom: 3px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .link-underline:hover {
+      color: var(--champagne);
+      border-bottom-color: var(--champagne);
+    }
+
+    /* Editorial Metrics Strip */
+    .ledger {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .ledger-cell {
+      padding: 32px 24px 32px 0;
+      border-right: 1px solid var(--hairline);
+    }
+
+    .ledger-cell:not(:first-child) {
+      padding-left: 24px;
+    }
+
+    .ledger-cell:last-child {
+      border-right: none;
+    }
+
+    .ledger-num {
+      font-family: var(--serif);
+      font-size: 38px;
+      font-weight: 500;
+      color: var(--champagne);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .ledger-label {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Sections */
+    section.band {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(28px, 3.2vw, 40px);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Telemetry Table */
+    .audit-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .audit-table th,
+    .audit-table td {
+      text-align: left;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--hairline);
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    .audit-table th {
+      width: 34%;
+      font-weight: 400;
+      color: var(--champagne);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding-right: 20px;
+    }
+
+    .audit-table td {
+      color: var(--ink);
+    }
+
+    .audit-table td span.muted {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    /* Editorial Numbered Rows */
+    .finding-row {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .finding-row:first-child {
+      padding-top: 0;
+    }
+
+    .finding-num {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 8px;
+    }
+
+    .finding-title {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .finding-copy {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      max-width: 720px;
+    }
+
+    .finding-copy strong {
+      color: var(--ink);
+      font-weight: 400;
+    }
+
+    /* 90-Day Roadmap Columns */
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 36px;
+    }
+
+    .phase {
+      border-top: 1px solid var(--champagne);
+      padding-top: 20px;
+    }
+
+    .phase-kicker {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 8px;
+    }
+
+    .phase-title {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .phase ul {
+      list-style: none;
+    }
+
+    .phase li {
+      font-size: 13.5px;
+      color: var(--muted);
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(244, 241, 234, 0.08);
+    }
+
+    /* World Preview Strip */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .preview-fig img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      border: 1px solid var(--hairline);
+    }
+
+    .preview-fig figcaption {
+      margin-top: 10px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Closing Band */
+    .closing {
+      padding: 80px 0 96px;
+    }
+
+    .closing-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+
+    footer {
+      border-top: 1px solid var(--hairline);
+      padding: 28px 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .container { padding: 0 20px; }
+      .hero { padding: 56px 0 44px; }
+      .ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ledger-cell { border-right: none; border-bottom: 1px solid var(--hairline); padding: 22px 0; }
+      .ledger-cell:not(:first-child) { padding-left: 0; }
+      .section-grid { grid-template-columns: 1fr; gap: 24px; }
+      .roadmap { grid-template-columns: 1fr; gap: 28px; }
+      .preview-grid { grid-template-columns: 1fr; }
+      .audit-table th { width: 40%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="brand-mark" href="../">GIL <span>MARKETING</span></a>
+      <nav class="masthead-nav" aria-label="Walkthrough Navigation">
+        <a class="nav-item" href="../">← Return to 3D Brand World</a>
+        <a class="nav-item" href="#audit">Verified Audit</a>
+        <a class="nav-item" href="#roadmap">Q1 Plan</a>
+        <a class="nav-item accent" href="https://cal.com/brandongil/15min" target="_blank" rel="noopener">Book 15-Min Call</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Executive Q1 New Year Walkthrough · Prepared for Odyssey Functional Energy</div>
+        <h1>Compounding Q1 Clean-Energy Acquisition into Repeat Case &amp; Subscription LTV</h1>
+        <p class="hero-lead">
+          Odyssey Functional Energy enters New Year resolution season with a clear product moat—1500MG organic Lion's Mane, 1250MG organic Cordyceps, and clean green tea caffeine across 85MG Everyday and 222MG Elevated lines. Our December 25, 2026 technical audit of <strong>odysseyfunctionalenergy.com</strong> scored <strong>79 / 100</strong> ("Solid base, leaks"): tracking and multi-pack merchandising are live, while dedicated lifecycle email/SMS retention and compliant Q1 paid acquisition architecture represent the highest-leverage Q1 revenue unlock.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://cal.com/brandongil/15min" target="_blank" rel="noopener">Schedule 15-Min Walkthrough</a>
+          <a class="link-underline" href="mailto:brandon@gil.marketing?subject=Odyssey%20Functional%20Energy%20%E2%80%94%20Q1%20Growth%20Walkthrough&amp;body=Hi%20Brandon%2C%0A%0AI%20reviewed%20the%20Odyssey%20Functional%20Energy%203D%20brand%20world%20and%20Q1%20acquisition%20%2F%20retention%20walkthrough.%20Let%E2%80%99s%20connect%20to%20walk%20through%20the%20Q1%20email%2FSMS%20and%20paid%20acquisition%20plan.%0A%0ABest%2C">Email brandon@gil.marketing →</a>
+          <a class="link-underline" href="../">Explore Interactive 3D World →</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="ledger" aria-label="Verified Audit Summary">
+        <div class="ledger-cell">
+          <div class="ledger-num">79 / 100</div>
+          <div class="ledger-label">Verified public audit score (Dec 25, 2026) — strong foundation with specific retention &amp; ad-compliance leaks</div>
+        </div>
+        <div class="ledger-cell">
+          <div class="ledger-num">12 SKUs</div>
+          <div class="ledger-label">Live Shopify catalog: 85MG Everyday &amp; 222MG Elevated lines ($35.99 12-pk · $64.78 24-pk · $91.77 36-pk · $12.99 4ct sample)</div>
+        </div>
+        <div class="ledger-cell">
+          <div class="ledger-num">$425M+</div>
+          <div class="ledger-label">Shopify DTC revenue across 100+ Gil Marketing brands, including $40M+ tracked directly through email &amp; SMS flows</div>
+        </div>
+        <div class="ledger-cell">
+          <div class="ledger-num">6 Channels</div>
+          <div class="ledger-label">Active brand footprint detected across Facebook, Instagram, LinkedIn, TikTok, YouTube &amp; wholesale retail</div>
+        </div>
+      </div>
+    </div>
+
+    <section class="band" id="audit">
+      <div class="container section-grid">
+        <div>
+          <div class="eyebrow">Public Technical Telemetry</div>
+          <h2>Verified Stack Scan</h2>
+          <p class="section-sub">Captured directly from <code>odysseyfunctionalenergy.com</code> and <code>/pages/contact</code> on Dec 25, 2026. Zero guessed metrics.</p>
+        </div>
+        <div>
+          <table class="audit-table">
+            <tbody>
+              <tr>
+                <th>Commerce Platform</th>
+                <td>Shopify <span class="muted">Subscribe-and-save and 12 / 24 / 36-pack tiered pricing live across core flavors plus $12.99 4-can 222 Sample Box.</span></td>
+              </tr>
+              <tr>
+                <th>Pixels &amp; Measurement</th>
+                <td>Meta Pixel <code>590201292960081</code> (Shopify Web Pixel) · Meta Domain Verified · GA4 <code>G-W22RLJSKCF</code> · Google Tag <code>GT-WRHS9RW</code> <span class="muted">Not detected in public HTML: GTM, Google Ads <code>AW-</code> conversion tag, TikTok Pixel.</span></td>
+              </tr>
+              <tr>
+                <th>Email / SMS / Retention</th>
+                <td>Shopify Forms / Shopify Email detected (5 forms across homepage &amp; contact) <span class="muted">Not detected in public HTML: Klaviyo, Omnisend, Attentive, Postscript, Recharge, Judge.me, Yotpo, Okendo, or Gorgias.</span></td>
+              </tr>
+              <tr>
+                <th>Meta Ad Library</th>
+                <td>Pending Manual Verification <span class="muted">Middle rubric score (13/25) held until manual Meta Ad Library review is logged before live Q1 creative launch.</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container section-grid">
+        <div>
+          <div class="eyebrow">Priority Growth Levers</div>
+          <h2>Where Q1 Revenue Compounds</h2>
+          <p class="section-sub">In functional wellness &amp; restricted-adjacent DTC, what happens after the ad click determines profitability.</p>
+        </div>
+        <div>
+          <article class="finding-row">
+            <div class="finding-num">Finding 01 · Paid Acquisition + Owned Email / SMS LTV</div>
+            <h3 class="finding-title">Turn First-Time 4-Can &amp; 12-Pack Buyers into Recurring 24/36-Pack Subscribers</h3>
+            <p class="finding-copy"><strong>What we verified:</strong> Odyssey runs Shopify Forms/Email alongside multi-pack tiers and subscribe-and-save, with no dedicated lifecycle engine (Klaviyo / Attentive / Postscript) detected in public storefront code.</p>
+            <p class="finding-copy"><strong>The Q1 unlock:</strong> Connect every paid click to a high-converting flavor-finder capture flow, a 5-part New Year Welcome sequence educating on 85MG vs. 222MG usage moments, and automated Day-14 / Day-24 replenishment reminders timed to 12-pack consumption.</p>
+          </article>
+
+          <article class="finding-row">
+            <div class="finding-num">Finding 02 · Compliant Q1 Paid Acquisition Architecture</div>
+            <h3 class="finding-title">Story, Craft &amp; Clean-Energy Bridge Pages Instead of Claim-Heavy Ads</h3>
+            <p class="finding-copy"><strong>Why it matters:</strong> Functional mushroom and high-caffeine creative that leans on aggressive health or medical claims triggers Meta rejections and slows Q1 resolution testing.</p>
+            <p class="finding-copy"><strong>The Q1 unlock:</strong> Frame Meta and Google creative around flavor craft, zero-crash afternoon rituals, and the $12.99 222 Sample Box / 4-Flavor Variety Boxes—routing cold traffic to an interactive bridge experience (like the 3D Botanical House) before checkout.</p>
+          </article>
+
+          <article class="finding-row">
+            <div class="finding-num">Finding 03 · Scheduled Repeat-Buyer Cadence</div>
+            <h3 class="finding-title">Upgrade One-Time Case Buyers &amp; Recover Lapsed Drinkers Automatically</h3>
+            <p class="finding-copy"><strong>The Q1 unlock:</strong> Trigger post-purchase education after delivery (morning 222MG training ritual vs. 2 PM 85MG focus ritual), offer a one-click 12-pack → 24-pack ($64.78, save 10%) or subscribe-and-save upgrade on Order #2, and run 45-day flavor-rotation winback flows.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="roadmap">
+      <div class="container">
+        <div class="eyebrow">90-Day Execution Blueprint</div>
+        <h2>Q1 New Year Clean-Energy Sprint</h2>
+        <div class="roadmap" style="margin-top: 32px;">
+          <div class="phase">
+            <div class="phase-kicker">Days 01 – 30 · Foundation</div>
+            <h3 class="phase-title">Retention Spine &amp; Tracking</h3>
+            <ul>
+              <li>Audit live Meta Ad Library creative &amp; add Google Ads <code>AW-</code> + TikTok conversion tracking</li>
+              <li>Deploy segmented list capture (85MG Everyday vs. 222MG Elevated intent)</li>
+              <li>Launch Welcome, Cart/Browse Abandonment &amp; Post-Purchase Ritual flows</li>
+              <li>Position $12.99 4-Can Sample Box &amp; 4-Flavor Variety Boxes as Q1 entry offers</li>
+            </ul>
+          </div>
+          <div class="phase">
+            <div class="phase-kicker">Days 31 – 60 · Scale</div>
+            <h3 class="phase-title">Compliant Q1 Paid Acquisition</h3>
+            <ul>
+              <li>Launch 3 compliant creative pillars: Clean-Energy Swap, Flavor Pour Craft, and Focus Ritual</li>
+              <li>Route cold Meta/Google clicks through interactive flavor-finder &amp; 3D brand bridge pages</li>
+              <li>Activate Day-14 &amp; Day-24 replenishment flows timed to 12-pack depletion</li>
+              <li>Test SMS reorder nudges &amp; subscribe-and-save upgrade incentives</li>
+            </ul>
+          </div>
+          <div class="phase">
+            <div class="phase-kicker">Days 61 – 90 · Compound</div>
+            <h3 class="phase-title">Case Size &amp; LTV Expansion</h3>
+            <ul>
+              <li>Migrate repeat 12-pack ($35.99) buyers into 24-pack ($64.78) &amp; 36-pack ($91.77) tiers</li>
+              <li>Build VIP flavor-drop &amp; retail store-locator cross-channel campaigns</li>
+              <li>Deploy 45-day winback &amp; seasonal Q2 energy-bundle sequences</li>
+              <li>Weekly CAC-to-90-day-LTV cohort reporting across paid + owned channels</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <div class="eyebrow">Consumer Experience Prototype</div>
+        <h2>Inside the Odyssey 3D Botanical House</h2>
+        <p class="section-sub" style="max-width: 640px;">Built as a 100% consumer-facing interactive flagship demonstrating how cold Q1 resolution traffic can explore Odyssey's 85MG &amp; 222MG lines, functional mushrooms, and variety packs before clicking to Shopify.</p>
+        <div class="preview-grid">
+          <figure class="preview-fig">
+            <img src="../assets/arrival-poster.jpg" alt="Odyssey Fort Lauderdale Coastal Botanical House Arrival Courtyard" loading="lazy" />
+            <figcaption>01 · Fort Lauderdale Coastal Botanical House Arrival</figcaption>
+          </figure>
+          <figure class="preview-fig">
+            <img src="../assets/bar-poster.jpg" alt="Odyssey Functional Energy Tasting Bar" loading="lazy" />
+            <figcaption>02 · The Functional Energy Tasting Bar</figcaption>
+          </figure>
+          <figure class="preview-fig">
+            <img src="../assets/lab-poster.jpg" alt="Odyssey Mycology and Clean-Energy Lab" loading="lazy" />
+            <figcaption>03 · Mycology &amp; Clean-Energy Lab (1500MG Lion's Mane · 1250MG Cordyceps)</figcaption>
+          </figure>
+          <figure class="preview-fig">
+            <img src="../assets/lounge-poster.jpg" alt="Odyssey Performance and Focus Lounge" loading="lazy" />
+            <figcaption>04 · Performance &amp; Focus Lounge + Interactive Variety Pack Builder</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="container closing-box">
+        <div>
+          <div class="eyebrow">Next Step</div>
+          <h2>Review Your Q1 Retention &amp; Paid Growth Plan</h2>
+          <p class="section-sub" style="max-width: 540px;">15 minutes with Brandon Gil to walk through your verified audit findings, Meta Ad Library review, and Q1 email/SMS + paid acquisition roadmap.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://cal.com/brandongil/15min" target="_blank" rel="noopener">Book 15-Min Call</a>
+          <a class="link-underline" href="mailto:brandon@gil.marketing?subject=Odyssey%20Functional%20Energy%20%E2%80%94%20Q1%20Growth%20Walkthrough&amp;body=Hi%20Brandon%2C%0A%0ALet%E2%80%99s%20walk%20through%20the%20Q1%20acquisition%20and%20retention%20plan%20for%20Odyssey%20Functional%20Energy.%0A%0ABest%2C">Email Brandon Directly →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Gil Marketing · Gil Ventures LLC · 66 W Flagler St #900, Miami, FL</span>
+      <span><a class="link-underline" href="../">← Return to Odyssey 3D Brand World</a></span>
+    </div>
+  </footer>
+</body>
+</html>

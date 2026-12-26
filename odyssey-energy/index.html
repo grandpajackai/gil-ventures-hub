@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Odyssey Functional Energy — Fort Lauderdale Botanical House</title>
+  <meta name="description" content="Explore the sunlit Fort Lauderdale Coastal Botanical House of Odyssey Functional Energy — sparkling organic Lion's Mane and Cordyceps functional energy in 85MG Everyday and 222MG Elevated lines." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --obsidian: #0b0b0d;
+      --alabaster: #f4f1ea;
+      --champagne: #ddc091;
+      --muted: #e7dbcb;
+      --hairline: rgba(244, 241, 234, 0.22);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--obsidian);
+      color: var(--alabaster);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    /* Camera & 16:9 Plate Coordinate System */
+    #camera {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      background: var(--obsidian);
+    }
+
+    #frame {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: center center;
+      will-change: transform;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #frame.dragging {
+      transition: none;
+    }
+
+    #stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #141210;
+    }
+
+    .room-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* Soft cinematic bottom-left vignette for unboxed type legibility */
+    #vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      background:
+        radial-gradient(ellipse 68% 58% at 14% 92%, rgba(8, 7, 5, 0.62) 0%, rgba(8, 7, 5, 0.24) 48%, rgba(8, 7, 5, 0) 78%),
+        linear-gradient(to bottom, rgba(8, 7, 5, 0.34) 0%, rgba(8, 7, 5, 0) 18%, rgba(8, 7, 5, 0) 72%, rgba(8, 7, 5, 0.44) 100%);
+    }
+
+    /* Interactive hotspots registered to #frame plate coordinates */
+    #hotspots {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+    }
+
+    .hotspot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--alabaster);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 14px;
+      font-family: var(--sans);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .hotspot:focus-visible {
+      outline: 1px solid var(--champagne);
+      outline-offset: 4px;
+    }
+
+    .hotspot-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(244, 241, 234, 0.92);
+      box-shadow: 0 0 0 1px rgba(11, 11, 13, 0.35), 0 0 0 7px rgba(221, 192, 145, 0.22), 0 2px 12px rgba(0, 0, 0, 0.6);
+      transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .hotspot-dot::after {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: 50%;
+      border: 1px solid rgba(221, 192, 145, 0.55);
+      animation: pulseRing 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.75; }
+      75% { transform: scale(1.65); opacity: 0; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+
+    .hotspot:hover .hotspot-dot,
+    .hotspot.active .hotspot-dot {
+      transform: scale(1.22);
+      background: var(--champagne);
+      box-shadow: 0 0 0 1px rgba(11, 11, 13, 0.4), 0 0 0 9px rgba(221, 192, 145, 0.34), 0 4px 18px rgba(0, 0, 0, 0.7);
+    }
+
+    .hotspot-label {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 400;
+      color: var(--alabaster);
+      white-space: nowrap;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95), 0 2px 16px rgba(0, 0, 0, 0.88);
+      opacity: 0.9;
+      transition: opacity 0.25s ease, color 0.25s ease;
+    }
+
+    .hotspot:hover .hotspot-label,
+    .hotspot.active .hotspot-label {
+      opacity: 1;
+      color: var(--champagne);
+    }
+
+    /* Quiet Top-Left Navigation Chrome */
+    #top-nav {
+      position: fixed;
+      top: max(22px, env(safe-area-inset-top) + 14px);
+      left: 7vw;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-link {
+      background: none;
+      border: none;
+      color: var(--alabaster);
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 6px 0;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.92), 0 2px 18px rgba(0, 0, 0, 0.82);
+      transition: color 0.25s ease, opacity 0.25s ease;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .nav-link:hover {
+      color: var(--champagne);
+      border-bottom-color: rgba(221, 192, 145, 0.65);
+    }
+
+    .nav-location {
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.92), 0 2px 18px rgba(0, 0, 0, 0.82);
+    }
+
+    /* Unboxed Lower-Left Editorial Caption (Zero Box, Zero Border, Zero Blur) */
+    #caption {
+      position: fixed;
+      left: 7vw;
+      bottom: max(8%, env(safe-area-inset-bottom) + 46px);
+      max-width: min(80vw, 560px);
+      z-index: 10;
+      pointer-events: auto;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #caption.changing {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .caption-eyebrow {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 8px;
+      text-shadow: 0 2px 7px #000, 0 1px 21px #050301;
+    }
+
+    .caption-title {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(32px, 4.2vw, 54px);
+      line-height: 1.04;
+      letter-spacing: -0.01em;
+      color: var(--alabaster);
+      margin-bottom: 10px;
+      text-shadow: 0 2px 7px #000, 0 1px 21px #050301;
+    }
+
+    .caption-body {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 16px;
+      text-shadow: 0 2px 7px #000, 0 1px 21px #050301;
+    }
+
+    .caption-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      align-items: center;
+    }
+
+    .editorial-link {
+      background: none;
+      border: none;
+      border-bottom: 1px solid rgba(244, 241, 234, 0.68);
+      padding: 0 0 3px 0;
+      color: var(--alabaster);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      cursor: pointer;
+      text-shadow: 0 2px 7px #000, 0 1px 21px #050301;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .editorial-link:hover {
+      color: var(--champagne);
+      border-bottom-color: var(--champagne);
+    }
+
+    .editorial-link.gold {
+      color: var(--champagne);
+      border-bottom-color: rgba(221, 192, 145, 0.72);
+    }
+
+    /* Bottom-Right Quiet ODY Monogram */
+    #monogram-btn {
+      position: fixed;
+      right: 7vw;
+      bottom: max(8%, env(safe-area-inset-bottom) + 46px);
+      z-index: 12;
+      background: none;
+      border: none;
+      border-bottom: 1px solid rgba(221, 192, 145, 0.55);
+      padding: 4px 2px;
+      color: var(--champagne);
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      cursor: pointer;
+      text-shadow: 0 2px 7px #000, 0 1px 21px #050301;
+      transition: opacity 0.25s ease, color 0.25s ease;
+    }
+
+    #monogram-btn:hover {
+      color: var(--alabaster);
+      border-bottom-color: var(--alabaster);
+    }
+
+    /* One-Time Bottom-Center Gesture Hint */
+    #gesture-hint {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom) + 14px);
+      transform: translateX(-50%);
+      z-index: 9;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.78);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.95);
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.8s ease;
+    }
+
+    #gesture-hint.hidden {
+      opacity: 0;
+    }
+
+    /* Clean Hairline Dialogs (Room Directory + Energy & Flavor Selector + Variety Builder) */
+    dialog.hairline-dialog {
+      margin: auto;
+      background: rgba(11, 11, 13, 0.96);
+      color: var(--alabaster);
+      border: 1px solid var(--hairline);
+      padding: 36px 36px 32px;
+      width: min(560px, 92vw);
+      max-height: 86vh;
+      overflow-y: auto;
+      font-family: var(--sans);
+    }
+
+    dialog.hairline-dialog.wide {
+      width: min(860px, 94vw);
+    }
+
+    dialog.hairline-dialog::backdrop {
+      background: rgba(6, 6, 8, 0.72);
+    }
+
+    .dialog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      gap: 16px;
+    }
+
+    .dialog-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 6px;
+    }
+
+    .dialog-title {
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 500;
+      color: var(--alabaster);
+      line-height: 1.1;
+    }
+
+    .dialog-close {
+      background: none;
+      border: none;
+      border-bottom: 1px solid rgba(244, 241, 234, 0.45);
+      color: var(--alabaster);
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+
+    .dialog-close:hover {
+      color: var(--champagne);
+      border-bottom-color: var(--champagne);
+    }
+
+    .directory-list {
+      list-style: none;
+    }
+
+    .directory-item {
+      border-bottom: 1px solid rgba(244, 241, 234, 0.12);
+    }
+
+    .directory-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--alabaster);
+      text-align: left;
+      padding: 16px 0;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .directory-btn:hover {
+      color: var(--champagne);
+    }
+
+    .directory-name {
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 500;
+    }
+
+    .directory-meta {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.58);
+    }
+
+    .directory-btn.current .directory-meta {
+      color: var(--champagne);
+    }
+
+    .directory-foot {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: rgba(244, 241, 234, 0.65);
+    }
+
+    /* Selector & Variety Pack Builder Controls */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(244, 241, 234, 0.12);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .filter-tab {
+      background: none;
+      border: none;
+      border-bottom: 1px solid transparent;
+      color: rgba(244, 241, 234, 0.62);
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 4px 0;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .filter-tab.active,
+    .filter-tab:hover {
+      color: var(--champagne);
+      border-bottom-color: var(--champagne);
+    }
+
+    .sku-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 32px;
+    }
+
+    .sku-row {
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(244, 241, 234, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sku-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .sku-name {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 500;
+      color: var(--alabaster);
+    }
+
+    .sku-price {
+      font-size: 14px;
+      color: var(--champagne);
+      white-space: nowrap;
+    }
+
+    .sku-price del {
+      color: rgba(244, 241, 234, 0.42);
+      font-size: 12px;
+      margin-right: 6px;
+    }
+
+    .sku-meta {
+      font-size: 12px;
+      color: rgba(244, 241, 234, 0.66);
+      line-height: 1.45;
+    }
+
+    .sku-actions {
+      margin-top: 4px;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    /* Variety Pack Builder */
+    .builder-slots {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .slot-box {
+      border: 1px solid var(--hairline);
+      padding: 14px 12px;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slot-box.filled {
+      border-color: rgba(221, 192, 145, 0.65);
+    }
+
+    .slot-num {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .slot-val {
+      font-family: var(--serif);
+      font-size: 17px;
+      color: var(--alabaster);
+      margin-top: 6px;
+    }
+
+    .builder-summary {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .summary-price {
+      font-family: var(--serif);
+      font-size: 26px;
+      color: var(--alabaster);
+    }
+
+    .summary-sub {
+      font-size: 12px;
+      color: rgba(244, 241, 234, 0.65);
+    }
+
+    @media (max-width: 680px) {
+      #top-nav { left: 6vw; top: max(16px, env(safe-area-inset-top) + 10px); }
+      #caption {
+        left: 6vw;
+        bottom: max(7%, env(safe-area-inset-bottom) + 46px);
+        max-width: min(76vw, 440px);
+      }
+      .caption-title { font-size: clamp(28px, 8vw, 38px); }
+      .caption-body { font-size: 13px; margin-bottom: 12px; }
+      #monogram-btn { right: 6vw; bottom: max(7%, env(safe-area-inset-bottom) + 46px); font-size: 15px; }
+      #gesture-hint { font-size: 10px; letter-spacing: 0.14em; max-width: 88vw; white-space: normal; text-align: center; }
+      #top-nav { gap: 12px; }
+      .nav-link { white-space: nowrap; }
+      #back-btn:not([hidden]) + #location-tag { display: none; }
+      dialog.hairline-dialog { padding: 24px 20px; }
+      .sku-list { grid-template-columns: 1fr; }
+      .builder-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <main id="camera" aria-label="Odyssey Functional Energy Interactive World">
+    <div id="frame">
+      <div id="stage"></div>
+      <div id="hotspots"></div>
+    </div>
+  </main>
+
+  <div id="vignette" aria-hidden="true"></div>
+
+  <header id="top-nav">
+    <button id="back-btn" class="nav-link" type="button" hidden>← Back to Arrival</button>
+    <span id="location-tag" class="nav-location">Fort Lauderdale · Botanical House</span>
+  </header>
+
+  <section id="caption" aria-live="polite">
+    <div class="caption-eyebrow" id="cap-eyebrow"></div>
+    <h1 class="caption-title" id="cap-title"></h1>
+    <p class="caption-body" id="cap-body"></p>
+    <div class="caption-links" id="cap-links"></div>
+  </section>
+
+  <button id="monogram-btn" type="button" aria-label="Open Odyssey Room Directory">ODY</button>
+  <div id="gesture-hint">Select a doorway or station · Drag to pan on mobile</div>
+
+  <!-- Room Directory Dialog -->
+  <dialog id="dir-dialog" class="hairline-dialog" aria-labelledby="dir-title">
+    <div class="dialog-head">
+      <div>
+        <div class="dialog-eyebrow">Fort Lauderdale · Coastal Botanical House</div>
+        <h2 class="dialog-title" id="dir-title">House Directory</h2>
+      </div>
+      <button class="dialog-close" type="button" data-close="dir-dialog">Close</button>
+    </div>
+    <ul class="directory-list" id="dir-list"></ul>
+    <div class="directory-foot">
+      <span>Odyssey Functional Energy · 85MG &amp; 222MG Sparkling Lines</span>
+      <a class="editorial-link gold" href="walkthrough/">Executive Q1 Walkthrough →</a>
+    </div>
+  </dialog>
+
+  <!-- Energy & Flavor Selector Dialog -->
+  <dialog id="selector-dialog" class="hairline-dialog wide" aria-labelledby="sel-title">
+    <div class="dialog-head">
+      <div>
+        <div class="dialog-eyebrow">Performance &amp; Focus Lounge · Verified Catalog</div>
+        <h2 class="dialog-title" id="sel-title">Energy &amp; Flavor Selector</h2>
+      </div>
+      <button class="dialog-close" type="button" data-close="selector-dialog">Close</button>
+    </div>
+    <div class="filter-bar">
+      <div class="filter-group" id="line-filters">
+        <button class="filter-tab active" type="button" data-line="all">All Lines (12)</button>
+        <button class="filter-tab" type="button" data-line="85">85MG Everyday Energy</button>
+        <button class="filter-tab" type="button" data-line="222">222MG Elevated Energy</button>
+      </div>
+      <div class="filter-group" id="pack-filters">
+        <button class="filter-tab active" type="button" data-pack="12">12 Pack · $35.99</button>
+        <button class="filter-tab" type="button" data-pack="24">24 Pack · $64.78</button>
+        <button class="filter-tab" type="button" data-pack="36">36 Pack · $91.77</button>
+      </div>
+    </div>
+    <div class="sku-list" id="sku-list"></div>
+  </dialog>
+
+  <!-- Build Variety Pack Dialog -->
+  <dialog id="builder-dialog" class="hairline-dialog wide" aria-labelledby="bld-title">
+    <div class="dialog-head">
+      <div>
+        <div class="dialog-eyebrow">Custom 4-Flavor Lineup · 1500MG Lion's Mane · 1250MG Cordyceps</div>
+        <h2 class="dialog-title" id="bld-title">Build Your Variety Pack</h2>
+      </div>
+      <button class="dialog-close" type="button" data-close="builder-dialog">Close</button>
+    </div>
+    <div class="filter-bar">
+      <div class="filter-group" id="builder-line-tabs">
+        <button class="filter-tab active" type="button" data-bline="222">222MG Elevated Line</button>
+        <button class="filter-tab" type="button" data-bline="85">85MG Everyday Line</button>
+      </div>
+      <div class="filter-group" id="builder-pack-tabs">
+        <button class="filter-tab active" type="button" data-bpack="12">12 Pack ($35.99)</button>
+        <button class="filter-tab" type="button" data-bpack="24">24 Pack ($64.78)</button>
+        <button class="filter-tab" type="button" data-bpack="36">36 Pack ($91.77)</button>
+      </div>
+    </div>
+    <div class="builder-slots" id="builder-slots"></div>
+    <div class="sku-list" id="builder-flavors"></div>
+    <div class="builder-summary">
+      <div>
+        <div class="summary-price" id="builder-total">$35.99</div>
+        <div class="summary-sub" id="builder-note">Select 4 flavors to preview your official Odyssey 4-Flavor Variety Pack.</div>
+      </div>
+      <div class="caption-links">
+        <button class="editorial-link" type="button" id="builder-reset">Reset Selection</button>
+        <a class="editorial-link gold" id="builder-checkout" href="https://www.odysseyfunctionalenergy.com/products/222-variety-pack" target="_blank" rel="noopener">Order Official Variety Pack →</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const SHOP_BASE = "https://www.odysseyfunctionalenergy.com/products/";
+
+      const CATALOG = [
+        { handle: "pineapple-mango-222-mushroom-energy-drink", name: "Pineapple Mango", line: "222", tag: "Trending · 222MG Green Tea Caffeine", note: "Juicy mango and golden pineapple built for full-throttle focus without jitters or crash.", packs: { 12: [35.99, null], 24: [64.78, 71.98], 36: [91.77, 107.97] }, flavorOnly: true },
+        { handle: "pink-lemonade-odyssey-functional-energy-222mg-caffeine-12-pack", name: "Pink Lemonade", line: "222", tag: "Trending · 222MG Green Tea Caffeine", note: "Bright, crisp sparkling pink lemonade paired with 1500MG Lion's Mane and 1250MG Cordyceps.", packs: { 12: [35.99, null], 24: null, 36: null }, flavorOnly: true },
+        { handle: "blueberry-222-mushroom-energy-drink", name: "Blue Raspberry", line: "222", tag: "222MG Elevated Energy", note: "Bold berry refreshment engineered for sustained drive, clarity, and clean alertness.", packs: { 12: [35.99, null], 24: [64.78, 71.98], 36: [91.77, 107.97] }, flavorOnly: true },
+        { handle: "strawberry-watermelon-222-mushroom-energy-drink", name: "Strawberry Watermelon", line: "222", tag: "222MG Elevated Energy", note: "Sun-ripened strawberry and crisp watermelon with 100MG Panax Ginseng and zero sucralose.", packs: { 12: [35.99, null], 24: [64.78, 71.98], 36: [91.77, 107.97] }, flavorOnly: true },
+        { handle: "222-variety-pack", name: "222MG 4-Flavor Variety Box", line: "222", tag: "4-Flavor Box · 222MG Caffeine", note: "Odyssey's top-performing 222MG flavors curated in one clean-energy case.", packs: { 12: [35.99, null], 24: [64.78, 71.98], 36: [91.77, 107.97] }, flavorOnly: false },
+        { handle: "222-sample-box-4ct", name: "222 Sample Box (4-Count)", line: "222", tag: "Trial Flight · $12.99 (was $13.99)", note: "Four-can introduction to the 222MG Elevated Energy line before committing to a full case.", packs: { 12: [12.99, 13.99], 24: null, 36: null }, fixedLabel: "4ct", flavorOnly: false },
+        { handle: "dragon-fruit-lemonade", name: "Dragon Fruit Lemonade", line: "85", tag: "85MG Everyday Energy", note: "Exotic dragon fruit and zesty lemonade for smooth, balanced all-day mental clarity.", packs: { 12: [35.99, null], 24: [64.78, 71.98], 36: [91.77, 107.97] }, flavorOnly: true },
+        { handle: "tropical-odyssey-functional-energy-85mg-caffeine-12-pack", name: "Tropical Breeze", line: "85", tag: "85MG Everyday Energy", note: "Sunlit tropical citrus and fruit notes calibrated for calm, steady afternoon momentum.", packs: { 12: [35.99, null], 24: [64.78, 71.98], 36: [91.77, 107.97] }, flavorOnly: true },
+        { handle: "passion-fruit-orange-guava", name: "Passion Fruit Guava", line: "85", tag: "85MG Everyday Energy", note: "Lush passion fruit and guava with 85MG green tea caffeine and 85MG L-Theanine calm.", packs: { 12: [35.99, null], 24: [64.78, 71.98], 36: [91.77, 107.97] }, flavorOnly: true },
+        { handle: "orange-ginger", name: "Mandarin Orange", line: "85", tag: "85MG Everyday Energy", note: "Vibrant mandarin citrus brightness with organic mushroom extracts and zero synthetics.", packs: { 12: [35.99, null], 24: [64.78, 71.98], 36: [91.77, 107.97] }, flavorOnly: true },
+        { handle: "blackberry-lemon-twist", name: "Blackberry Lemonade", line: "85", tag: "85MG Everyday Energy", note: "Rich blackberry meets zesty lemon in a tart, focus-enhancing everyday blend.", packs: { 12: [35.99, null], 24: [64.78, 71.98], 36: [91.77, 107.97] }, flavorOnly: true },
+        { handle: "variety-pack", name: "85MG 4-Flavor Variety Pack", line: "85", tag: "4-Flavor Box · 85MG Caffeine", note: "Four signature 85MG Everyday Energy flavors for smooth focus without the crash.", packs: { 12: [35.99, null], 24: [64.78, 71.98], 36: [91.77, 107.97] }, flavorOnly: false }
+      ];
+
+      const ROOMS = {
+        arrival: {
+          id: "arrival",
+          name: "Botanical House Arrival",
+          shortMeta: "Courtyard · 3 Doorways",
+          video: "assets/arrival.mp4",
+          poster: "assets/arrival-poster.jpg",
+          eyebrow: "Odyssey Functional Energy · Fort Lauderdale",
+          title: "The Future of Clean Energy",
+          body: "Step inside our sunlit coastal botanical house. Organic Lion's Mane, Cordyceps, and green tea caffeine—crafted in 85MG Everyday and 222MG Elevated sparkling lines with no sucralose, no taurine, and no crash.",
+          links: [
+            { label: "Enter Tasting Bar", action: () => enterRoom("bar") },
+            { label: "Explore Mycology Lab", action: () => enterRoom("lab") },
+            { label: "Performance Lounge", action: () => enterRoom("lounge") }
+          ],
+          hotspots: [
+            { id: "door-bar", x: 24, y: 54, label: "Tasting Bar", action: () => enterRoom("bar") },
+            { id: "door-lab", x: 54, y: 52, label: "Mycology Lab", action: () => enterRoom("lab") },
+            { id: "door-lounge", x: 82, y: 54, label: "Focus Lounge", action: () => enterRoom("lounge") }
+          ]
+        },
+        bar: {
+          id: "bar",
+          name: "Functional Energy Tasting Bar",
+          shortMeta: "Sparkling Pours · 85MG & 222MG",
+          video: "assets/bar.mp4",
+          poster: "assets/bar-poster.jpg",
+          eyebrow: "Room I · Functional Energy Tasting Bar",
+          title: "Chilled, Sparkling, Zero Crash",
+          body: "Poured over crystal ice with fresh citrus and berries. Select any station along the marble bar to sample our trending 222MG Elevated and 85MG Everyday sparkling pours.",
+          links: [
+            { label: "Open Flavor Selector", action: () => openSelector("all"), gold: true },
+            { label: "Build Variety Pack", action: () => openBuilder("222") },
+            { label: "Visit Mycology Lab →", action: () => enterRoom("lab") }
+          ],
+          hotspots: [
+            {
+              id: "pour-pineapple",
+              x: 27,
+              y: 44,
+              label: "Pineapple Mango 222",
+              station: {
+                eyebrow: "Trending Pour · 222MG Elevated Energy",
+                title: "Pineapple Mango 222",
+                body: "Juicy mango and golden pineapple paired with 222MG organic green tea caffeine, 1500MG Lion's Mane, and 1250MG Cordyceps. $35.99 per 12-pack ($64.78 / 24-pk · $91.77 / 36-pk).",
+                links: [
+                  { label: "Shop Pineapple Mango 222 →", href: SHOP_BASE + "pineapple-mango-222-mushroom-energy-drink", gold: true },
+                  { label: "Try 4-Can Sample ($12.99)", href: SHOP_BASE + "222-sample-box-4ct" },
+                  { label: "Build Variety Pack", action: () => openBuilder("222") }
+                ]
+              }
+            },
+            {
+              id: "pour-dragon",
+              x: 50,
+              y: 52,
+              label: "Dragon Fruit 85",
+              station: {
+                eyebrow: "Everyday Energy · 85MG Green Tea Caffeine",
+                title: "Dragon Fruit Lemonade 85",
+                body: "Crisp dragon fruit and bright lemonade balanced with 85MG green tea caffeine and 85MG L-Theanine for calm, sustained focus all afternoon. $35.99 per 12-pack.",
+                links: [
+                  { label: "Shop Dragon Fruit 85 →", href: SHOP_BASE + "dragon-fruit-lemonade", gold: true },
+                  { label: "Explore 85MG Line", action: () => openSelector("85") },
+                  { label: "Build 85MG Variety Pack", action: () => openBuilder("85") }
+                ]
+              }
+            },
+            {
+              id: "pour-social",
+              x: 74,
+              y: 54,
+              label: "Berry & Citrus Flight",
+              station: {
+                eyebrow: "Guest Favorites · 85MG & 222MG",
+                title: "Blackberry & Pink Lemonade",
+                body: "Rich Blackberry Lemonade (85MG) and trending Pink Lemonade (222MG)—bright, tart, zero-synthetic sparkling pours designed for mental sharpness and lifted mood. $35.99 per 12-pack.",
+                links: [
+                  { label: "Shop Pink Lemonade 222 →", href: SHOP_BASE + "pink-lemonade-odyssey-functional-energy-222mg-caffeine-12-pack", gold: true },
+                  { label: "Shop Blackberry 85 →", href: SHOP_BASE + "blackberry-lemon-twist" },
+                  { label: "All 12 SKUs", action: () => openSelector("all") }
+                ]
+              }
+            }
+          ]
+        },
+        lab: {
+          id: "lab",
+          name: "Mycology & Clean-Energy Lab",
+          shortMeta: "Lion's Mane · Cordyceps · Green Tea",
+          video: "assets/lab.mp4",
+          poster: "assets/lab-poster.jpg",
+          eyebrow: "Room II · Mycology & Clean-Energy Lab",
+          title: "Designed for Function",
+          body: "Every can combines clinically meaningful botanical extracts—1500MG organic Lion's Mane, 1250MG organic Cordyceps, 85–222MG green tea caffeine, 85MG L-Theanine, and 100MG Panax Ginseng. Select a glass cloche to inspect each active.",
+          links: [
+            { label: "Compare 85MG vs 222MG", action: () => openSelector("all"), gold: true },
+            { label: "Enter Performance Lounge →", action: () => enterRoom("lounge") }
+          ],
+          hotspots: [
+            {
+              id: "cloche-lions-mane",
+              x: 21,
+              y: 50,
+              label: "Lion's Mane · 1500MG",
+              station: {
+                eyebrow: "Specimen 01 · Focus + Clarity",
+                title: "Organic Lion's Mane — 1500MG",
+                body: "Fruiting-body organic Lion's Mane mushroom extract formulated to support mental sharpness, clear focus, and lifted mood throughout deep work and creative sessions.",
+                links: [
+                  { label: "Shop 85MG Everyday Line", action: () => openSelector("85"), gold: true },
+                  { label: "Inspect Cordyceps", action: () => selectStation("lab", "cloche-cordyceps") }
+                ]
+              }
+            },
+            {
+              id: "cloche-cordyceps",
+              x: 47,
+              y: 47,
+              label: "Cordyceps · 1250MG",
+              station: {
+                eyebrow: "Specimen 02 · Endurance + Stamina",
+                title: "Organic Cordyceps — 1250MG",
+                body: "Organic Cordyceps mushroom extract paired with clean green tea caffeine to sustain physical stamina, training output, and afternoon momentum without synthetic stimulants.",
+                links: [
+                  { label: "Shop 222MG Elevated Line", action: () => openSelector("222"), gold: true },
+                  { label: "Inspect Green Tea & Ginseng", action: () => selectStation("lab", "cloche-greentea") }
+                ]
+              }
+            },
+            {
+              id: "cloche-greentea",
+              x: 78,
+              y: 54,
+              label: "Green Tea · L-Theanine · Ginseng",
+              station: {
+                eyebrow: "Specimen 03 · Clean Alertness + Calm Balance",
+                title: "85–222MG Caffeine · 85MG Calm · 100MG Ginseng",
+                body: "Natural green tea caffeine (85MG Everyday or 222MG Elevated) smoothed by 85MG L-Theanine and 100MG Panax Ginseng for drive and vitality. No sucralose, no taurine, no synthetics, no crash.",
+                links: [
+                  { label: "Open Energy Selector", action: () => openSelector("all"), gold: true },
+                  { label: "Enter Performance Lounge →", action: () => enterRoom("lounge") }
+                ]
+              }
+            }
+          ]
+        },
+        lounge: {
+          id: "lounge",
+          name: "Performance & Focus Lounge",
+          shortMeta: "Flavor Selector · Variety Builder",
+          video: "assets/lounge.mp4",
+          poster: "assets/lounge-poster.jpg",
+          eyebrow: "Room III · Performance & Focus Lounge",
+          title: "Find Your Daily Ritual",
+          body: "Whether you reach for 85MG smooth everyday clarity or 222MG full-throttle output, curate your exact case size—12-pack ($35.99), 24-pack ($64.78, save 10%), or 36-pack ($91.77, save 15%).",
+          links: [
+            { label: "Open Energy & Flavor Selector", action: () => openSelector("all"), gold: true },
+            { label: "Build Variety Pack", action: () => openBuilder("222") },
+            { label: "222 Sample Box ($12.99) →", href: SHOP_BASE + "222-sample-box-4ct" }
+          ],
+          hotspots: [
+            {
+              id: "lounge-table",
+              x: 66,
+              y: 64,
+              label: "Build Variety Pack",
+              action: () => openBuilder("222")
+            },
+            {
+              id: "lounge-selector",
+              x: 68,
+              y: 42,
+              label: "Energy & Flavor Selector",
+              action: () => openSelector("all")
+            }
+          ]
+        }
+      };
+
+      const frameEl = document.getElementById("frame");
+      const stageEl = document.getElementById("stage");
+      const hotspotsEl = document.getElementById("hotspots");
+      const backBtn = document.getElementById("back-btn");
+      const locTag = document.getElementById("location-tag");
+      const captionEl = document.getElementById("caption");
+      const capEyebrow = document.getElementById("cap-eyebrow");
+      const capTitle = document.getElementById("cap-title");
+      const capBody = document.getElementById("cap-body");
+      const capLinks = document.getElementById("cap-links");
+      const hintEl = document.getElementById("gesture-hint");
+
+      const dirDialog = document.getElementById("dir-dialog");
+      const dirList = document.getElementById("dir-list");
+      const selectorDialog = document.getElementById("selector-dialog");
+      const skuListEl = document.getElementById("sku-list");
+      const builderDialog = document.getElementById("builder-dialog");
+      const builderSlotsEl = document.getElementById("builder-slots");
+      const builderFlavorsEl = document.getElementById("builder-flavors");
+      const builderTotalEl = document.getElementById("builder-total");
+      const builderNoteEl = document.getElementById("builder-note");
+      const builderCheckoutEl = document.getElementById("builder-checkout");
+
+      let currentRoom = "arrival";
+      let currentVideo = null;
+      let panX = 0;
+      let maxPanX = 0;
+      let frameW = 1280;
+      let frameH = 720;
+      let hasInteracted = false;
+
+      function dismissHint() {
+        if (!hasInteracted) {
+          hasInteracted = true;
+          hintEl.classList.add("hidden");
+        }
+      }
+
+      /* Plate-locked 16:9 sizing with wideOnMobile horizontal pan */
+      function layoutFrame() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const aspect = 16 / 9;
+
+        if (vw / vh >= aspect) {
+          frameW = vw;
+          frameH = vw / aspect;
+        } else {
+          frameH = vh;
+          frameW = vh * aspect;
+        }
+
+        frameEl.style.width = frameW + "px";
+        frameEl.style.height = frameH + "px";
+        maxPanX = Math.max(0, (frameW - vw) / 2);
+        panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
+        applyTransform();
+      }
+
+      function applyTransform() {
+        frameEl.style.transform = "translate(calc(-50% + " + panX.toFixed(1) + "px), -50%)";
+      }
+
+      function centerOnX(pctX) {
+        if (maxPanX <= 1) return;
+        const targetOffset = (0.5 - pctX / 100) * frameW;
+        panX = Math.max(-maxPanX, Math.min(maxPanX, targetOffset));
+        applyTransform();
+      }
+
+      /* Zero-black-frame video swap using requestVideoFrameCallback */
+      function swapVideo(room) {
+        const incoming = document.createElement("video");
+        incoming.className = "room-video";
+        incoming.src = room.video;
+        incoming.poster = room.poster;
+        incoming.autoplay = true;
+        incoming.muted = true;
+        incoming.loop = true;
+        incoming.playsInline = true;
+        incoming.setAttribute("muted", "");
+        incoming.setAttribute("playsinline", "");
+        incoming.preload = "auto";
+        incoming.style.zIndex = "2";
+
+        const outgoing = currentVideo;
+        if (outgoing) outgoing.style.zIndex = "1";
+        stageEl.appendChild(incoming);
+
+        let cleaned = false;
+        function finishSwap() {
+          if (cleaned) return;
+          cleaned = true;
+          if (outgoing && outgoing.parentNode) {
+            outgoing.pause();
+            outgoing.remove();
+          }
+          incoming.style.zIndex = "1";
+        }
+
+        const playPromise = incoming.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {});
+        }
+
+        if (typeof incoming.requestVideoFrameCallback === "function") {
+          incoming.requestVideoFrameCallback(() => finishSwap());
+        } else {
+          incoming.addEventListener("playing", () => requestAnimationFrame(finishSwap), { once: true });
+        }
+        setTimeout(finishSwap, 900);
+        currentVideo = incoming;
+      }
+
+      function renderCaption(data) {
+        captionEl.classList.add("changing");
+        setTimeout(() => {
+          capEyebrow.textContent = data.eyebrow || "";
+          capTitle.textContent = data.title || "";
+          capBody.textContent = data.body || "";
+          capLinks.innerHTML = "";
+          (data.links || []).forEach((lnk) => {
+            if (lnk.href) {
+              const a = document.createElement("a");
+              a.className = "editorial-link" + (lnk.gold ? " gold" : "");
+              a.href = lnk.href;
+              a.target = "_blank";
+              a.rel = "noopener";
+              a.textContent = lnk.label;
+              capLinks.appendChild(a);
+            } else {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "editorial-link" + (lnk.gold ? " gold" : "");
+              btn.textContent = lnk.label;
+              btn.addEventListener("click", () => {
+                dismissHint();
+                lnk.action();
+              });
+              capLinks.appendChild(btn);
+            }
+          });
+          captionEl.classList.remove("changing");
+        }, 120);
+      }
+
+      function renderHotspots(room) {
+        hotspotsEl.innerHTML = "";
+        (room.hotspots || []).forEach((hs) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "hotspot";
+          btn.dataset.id = hs.id;
+          btn.style.left = hs.x + "%";
+          btn.style.top = hs.y + "%";
+          btn.innerHTML = '<span class="hotspot-dot"></span><span class="hotspot-label"></span>';
+          btn.querySelector(".hotspot-label").textContent = hs.label;
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            dismissHint();
+            if (hs.station) {
+              selectStation(room.id, hs.id);
+            } else if (hs.action) {
+              hs.action();
+            }
+          });
+          hotspotsEl.appendChild(btn);
+        });
+      }
+
+      function selectStation(roomId, hotspotId) {
+        const room = ROOMS[roomId];
+        if (!room) return;
+        const hs = (room.hotspots || []).find((h) => h.id === hotspotId);
+        if (!hs || !hs.station) return;
+        hotspotsEl.querySelectorAll(".hotspot").forEach((el) => {
+          el.classList.toggle("active", el.dataset.id === hotspotId);
+        });
+        centerOnX(hs.x);
+        renderCaption(hs.station);
+      }
+
+      function enterRoom(roomId) {
+        const room = ROOMS[roomId];
+        if (!room) return;
+        currentRoom = roomId;
+        const mobileFocus = { arrival: 53.5, bar: 34, lab: 47, lounge: 65 };
+        if (maxPanX > 1 && mobileFocus[roomId] !== undefined) {
+          centerOnX(mobileFocus[roomId]);
+        } else {
+          panX = 0;
+          applyTransform();
+        }
+        swapVideo(room);
+        renderHotspots(room);
+        renderCaption(room);
+        backBtn.hidden = roomId === "arrival";
+        locTag.textContent = roomId === "arrival"
+          ? "Fort Lauderdale · Botanical House"
+          : room.name;
+        renderDirectory();
+      }
+
+      /* Directory Dialog */
+      function renderDirectory() {
+        dirList.innerHTML = "";
+        Object.values(ROOMS).forEach((r) => {
+          const li = document.createElement("li");
+          li.className = "directory-item";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "directory-btn" + (r.id === currentRoom ? " current" : "");
+          btn.innerHTML = '<span class="directory-name"></span><span class="directory-meta"></span>';
+          btn.querySelector(".directory-name").textContent = r.name;
+          btn.querySelector(".directory-meta").textContent = r.id === currentRoom ? "Current Room" : r.shortMeta;
+          btn.addEventListener("click", () => {
+            dismissHint();
+            dirDialog.close();
+            if (r.id !== currentRoom) enterRoom(r.id);
+          });
+          li.appendChild(btn);
+          dirList.appendChild(li);
+        });
+      }
+
+      /* Energy & Flavor Selector Dialog */
+      let selLine = "all";
+      let selPack = "12";
+
+      function renderSelector() {
+        skuListEl.innerHTML = "";
+        const items = CATALOG.filter((item) => selLine === "all" || item.line === selLine);
+        items.forEach((item) => {
+          const pInfo = item.packs[selPack] || item.packs[12];
+          const usedPack = item.packs[selPack] ? selPack : (item.fixedLabel || "12");
+          const price = pInfo[0];
+          const was = pInfo[1];
+          const canCount = usedPack === "4ct" ? 4 : Number(usedPack);
+          const perCan = (price / canCount).toFixed(2);
+
+          const row = document.createElement("div");
+          row.className = "sku-row";
+          row.innerHTML =
+            '<div class="sku-top">' +
+              '<span class="sku-name"></span>' +
+              '<span class="sku-price"></span>' +
+            '</div>' +
+            '<div class="sku-meta"></div>' +
+            '<div class="sku-actions">' +
+              '<a class="editorial-link gold" target="_blank" rel="noopener">Shop on Odyssey →</a>' +
+            '</div>';
+          row.querySelector(".sku-name").textContent = item.name;
+          const priceEl = row.querySelector(".sku-price");
+          if (was) {
+            priceEl.innerHTML = "<del>$" + was.toFixed(2) + "</del>$" + price.toFixed(2);
+          } else {
+            priceEl.textContent = "$" + price.toFixed(2);
+          }
+          row.querySelector(".sku-meta").textContent =
+            item.tag + " · " + (usedPack === "4ct" ? "4-Can Box" : usedPack + "-Pack") + " ($" + perCan + "/can) — " + item.note;
+          row.querySelector("a").href = SHOP_BASE + item.handle;
+          skuListEl.appendChild(row);
+        });
+      }
+
+      function openSelector(line) {
+        selLine = line || "all";
+        document.querySelectorAll("#line-filters .filter-tab").forEach((t) => {
+          t.classList.toggle("active", t.dataset.line === selLine);
+        });
+        renderSelector();
+        selectorDialog.showModal();
+      }
+
+      /* Variety Pack Builder */
+      let bLine = "222";
+      let bPack = "12";
+      let bPicks = ["Pineapple Mango", "Pink Lemonade", "Blue Raspberry", "Strawberry Watermelon"];
+
+      function defaultPicksFor(line) {
+        return line === "222"
+          ? ["Pineapple Mango", "Pink Lemonade", "Blue Raspberry", "Strawberry Watermelon"]
+          : ["Dragon Fruit Lemonade", "Tropical Breeze", "Passion Fruit Guava", "Blackberry Lemonade"];
+      }
+
+      function renderBuilder() {
+        builderSlotsEl.innerHTML = "";
+        for (let i = 0; i < 4; i++) {
+          const val = bPicks[i] || "Empty Slot";
+          const box = document.createElement("div");
+          box.className = "slot-box" + (bPicks[i] ? " filled" : "");
+          box.innerHTML = '<div class="slot-num">Flavor 0' + (i + 1) + '</div><div class="slot-val"></div>';
+          box.querySelector(".slot-val").textContent = val;
+          builderSlotsEl.appendChild(box);
+        }
+
+        builderFlavorsEl.innerHTML = "";
+        const flavors = CATALOG.filter((c) => c.flavorOnly && c.line === bLine);
+        flavors.forEach((f) => {
+          const count = bPicks.filter((p) => p === f.name).length;
+          const row = document.createElement("div");
+          row.className = "sku-row";
+          row.innerHTML =
+            '<div class="sku-top">' +
+              '<span class="sku-name"></span>' +
+              '<span class="sku-price"></span>' +
+            '</div>' +
+            '<div class="sku-meta"></div>' +
+            '<div class="sku-actions"></div>';
+          row.querySelector(".sku-name").textContent = f.name;
+          row.querySelector(".sku-price").textContent = count > 0 ? "In Pack ×" + count : f.line + "MG";
+          row.querySelector(".sku-meta").textContent = f.note;
+          const actions = row.querySelector(".sku-actions");
+
+          const addBtn = document.createElement("button");
+          addBtn.type = "button";
+          addBtn.className = "editorial-link gold";
+          addBtn.textContent = bPicks.length < 4 ? "+ Add to Pack" : "Replace Slot 4";
+          addBtn.addEventListener("click", () => {
+            if (bPicks.length < 4) bPicks.push(f.name);
+            else bPicks[3] = f.name;
+            renderBuilder();
+          });
+          actions.appendChild(addBtn);
+
+          if (count > 0) {
+            const remBtn = document.createElement("button");
+            remBtn.type = "button";
+            remBtn.className = "editorial-link";
+            remBtn.textContent = "Remove";
+            remBtn.addEventListener("click", () => {
+              const idx = bPicks.lastIndexOf(f.name);
+              if (idx >= 0) bPicks.splice(idx, 1);
+              renderBuilder();
+            });
+            actions.appendChild(remBtn);
+          }
+
+          builderFlavorsEl.appendChild(row);
+        });
+
+        const priceMap = { 12: ["$35.99", "$3.00/can · Standard 12-Pack"], 24: ["$64.78", "$2.70/can · Save 10% (was $71.98)"], 36: ["$91.77", "$2.55/can · Save 15% (was $107.97)"] };
+        builderTotalEl.textContent = priceMap[bPack][0];
+        builderNoteEl.textContent = bLine + "MG Line · " + priceMap[bPack][1] + " · " + bPicks.length + "/4 flavors selected";
+        builderCheckoutEl.href = SHOP_BASE + (bLine === "222" ? "222-variety-pack" : "variety-pack");
+      }
+
+      function openBuilder(line) {
+        bLine = line || "222";
+        bPicks = defaultPicksFor(bLine);
+        document.querySelectorAll("#builder-line-tabs .filter-tab").forEach((t) => {
+          t.classList.toggle("active", t.dataset.bline === bLine);
+        });
+        renderBuilder();
+        builderDialog.showModal();
+      }
+
+      /* Horizontal Drag-to-Pan on Mobile / Narrow Viewports */
+      let dragging = false;
+      let startX = 0;
+      let startPan = 0;
+
+      const cameraEl = document.getElementById("camera");
+      cameraEl.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button, a, dialog")) return;
+        if (maxPanX <= 1) return;
+        dragging = true;
+        startX = e.clientX;
+        startPan = panX;
+        frameEl.classList.add("dragging");
+        cameraEl.setPointerCapture(e.pointerId);
+      });
+
+      cameraEl.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 6) dismissHint();
+        panX = Math.max(-maxPanX, Math.min(maxPanX, startPan + dx));
+        applyTransform();
+      });
+
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        frameEl.classList.remove("dragging");
+      }
+      cameraEl.addEventListener("pointerup", endDrag);
+      cameraEl.addEventListener("pointercancel", endDrag);
+
+      /* Wire UI Controls */
+      backBtn.addEventListener("click", () => {
+        dismissHint();
+        enterRoom("arrival");
+      });
+
+      document.getElementById("monogram-btn").addEventListener("click", () => {
+        dismissHint();
+        renderDirectory();
+        dirDialog.showModal();
+      });
+
+      document.querySelectorAll("[data-close]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const dlg = document.getElementById(btn.dataset.close);
+          if (dlg) dlg.close();
+        });
+      });
+
+      document.querySelectorAll("#line-filters .filter-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          selLine = tab.dataset.line;
+          document.querySelectorAll("#line-filters .filter-tab").forEach((t) => t.classList.toggle("active", t === tab));
+          renderSelector();
+        });
+      });
+
+      document.querySelectorAll("#pack-filters .filter-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          selPack = tab.dataset.pack;
+          document.querySelectorAll("#pack-filters .filter-tab").forEach((t) => t.classList.toggle("active", t === tab));
+          renderSelector();
+        });
+      });
+
+      document.querySelectorAll("#builder-line-tabs .filter-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          bLine = tab.dataset.bline;
+          bPicks = defaultPicksFor(bLine);
+          document.querySelectorAll("#builder-line-tabs .filter-tab").forEach((t) => t.classList.toggle("active", t === tab));
+          renderBuilder();
+        });
+      });
+
+      document.querySelectorAll("#builder-pack-tabs .filter-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          bPack = tab.dataset.bpack;
+          document.querySelectorAll("#builder-pack-tabs .filter-tab").forEach((t) => t.classList.toggle("active", t === tab));
+          renderBuilder();
+        });
+      });
+
+      document.getElementById("builder-reset").addEventListener("click", () => {
+        bPicks = [];
+        renderBuilder();
+      });
+
+      window.addEventListener("resize", layoutFrame);
+      window.__odysseyWorld = { enterRoom, openSelector, openBuilder, selectStation };
+
+      layoutFrame();
+      enterRoom("arrival");
+    })();
+  </script>
+</body>
+</html>
