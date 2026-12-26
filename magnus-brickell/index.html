@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Magnus Brickell — Luxury Residences · 201 SW 10th St, Miami</title>
+  <meta name="description" content="Explore Magnus Brickell in Miami: brand-new studios and one- to three-bedroom luxury residences at 201 SW 10th St with rooftop pool, Biscayne Bay views, and limited-time one month free on select residences." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0B0D;
+      --ink: #F4F1EA;
+      --ink-soft: #E7DBCB;
+      --gold: #DDC091;
+      --champagne: #C6A972;
+      --hairline: rgba(244, 241, 234, 0.2);
+      --hairline-strong: rgba(221, 192, 145, 0.45);
+      --panel-bg: rgba(11, 11, 13, 0.94);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    #camera {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      background: var(--bg);
+      cursor: default;
+    }
+
+    #camera.pannable {
+      cursor: grab;
+    }
+
+    #camera.pannable.dragging {
+      cursor: grabbing;
+    }
+
+    #frame {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: top left;
+      will-change: transform;
+      background: #0B0B0D;
+    }
+
+    .stage-media {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .room-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .room-layer.active {
+      opacity: 1;
+    }
+
+    .room-poster {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .room-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: transparent;
+    }
+
+    .cinema-scrim {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      background:
+        linear-gradient(to top, rgba(8, 8, 10, 0.72) 0%, rgba(8, 8, 10, 0.24) 28%, rgba(8, 8, 10, 0) 52%),
+        linear-gradient(to bottom, rgba(8, 8, 10, 0.48) 0%, rgba(8, 8, 10, 0) 20%),
+        radial-gradient(ellipse at 18% 88%, rgba(8, 8, 10, 0.52) 0%, rgba(8, 8, 10, 0) 52%);
+    }
+
+    #hotspots {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .hotspot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      color: var(--ink);
+      font-family: var(--sans);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .hotspot:focus-visible {
+      outline: 1px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .hotspot-node {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+    }
+
+    .hotspot-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(221, 192, 145, 0.72);
+      background: rgba(11, 11, 13, 0.28);
+      transition: transform 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+    }
+
+    .hotspot-ring::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1px solid rgba(221, 192, 145, 0.28);
+      animation: hotspotPulse 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .hotspot-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 14px rgba(221, 192, 145, 0.9);
+      transition: transform 0.3s ease;
+    }
+
+    .hotspot:hover .hotspot-ring,
+    .hotspot.is-selected .hotspot-ring {
+      transform: scale(1.16);
+      border-color: var(--ink);
+      background: rgba(221, 192, 145, 0.22);
+    }
+
+    .hotspot:hover .hotspot-dot,
+    .hotspot.is-selected .hotspot-dot {
+      transform: scale(1.25);
+      background: var(--ink);
+    }
+
+    .hotspot-label {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 400;
+      color: var(--ink);
+      white-space: nowrap;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 1px 18px rgba(0, 0, 0, 0.9);
+      opacity: 0.92;
+      transition: color 0.25s ease, opacity 0.25s ease;
+    }
+
+    .hotspot:hover .hotspot-label,
+    .hotspot.is-selected .hotspot-label {
+      color: var(--gold);
+      opacity: 1;
+    }
+
+    @keyframes hotspotPulse {
+      0% { transform: scale(0.92); opacity: 0.55; }
+      70% { transform: scale(1.38); opacity: 0; }
+      100% { transform: scale(1.38); opacity: 0; }
+    }
+
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 12;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: max(22px, env(safe-area-inset-top)) 7vw 0;
+      pointer-events: none;
+    }
+
+    .top-bar > * {
+      pointer-events: auto;
+    }
+
+    .back-link {
+      white-space: nowrap;
+      background: none;
+      border: none;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.92);
+      transition: color 0.25s ease, opacity 0.3s ease;
+      padding: 6px 0;
+    }
+
+    .back-link:hover {
+      color: var(--gold);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .top-link {
+      white-space: nowrap;
+      background: none;
+      border: none;
+      border-bottom: 1px solid rgba(244, 241, 234, 0.4);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 4px 0;
+      cursor: pointer;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.92);
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .top-link:hover {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    #caption {
+      position: fixed;
+      left: 7vw;
+      bottom: max(8%, calc(env(safe-area-inset-bottom) + 46px));
+      max-width: min(80vw, 560px);
+      z-index: 10;
+      background: none;
+      border: none;
+      border-radius: 0;
+      backdrop-filter: none;
+      padding: 0;
+      text-shadow: 0 2px 7px #000, 0 1px 21px #050301;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: auto;
+    }
+
+    #caption.is-updating {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .caption-eyebrow {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .caption-title {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(32px, 4.2vw, 54px);
+      line-height: 1.04;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .caption-body {
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.58;
+      font-weight: 300;
+      color: var(--ink-soft);
+      max-width: 50ch;
+      margin-bottom: 18px;
+    }
+
+    .caption-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 24px;
+    }
+
+    .editorial-link {
+      background: none;
+      border: none;
+      border-bottom: 1px solid rgba(244, 241, 234, 0.55);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      padding: 0 0 3px;
+      cursor: pointer;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .editorial-link:hover {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    #gesture-hint {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, calc(env(safe-area-inset-bottom) + 14px));
+      transform: translateX(-50%);
+      z-index: 10;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.72);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.95);
+      white-space: nowrap;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+
+    #gesture-hint.hidden {
+      opacity: 0;
+    }
+
+    #monogram-btn {
+      position: fixed;
+      right: 7vw;
+      bottom: max(22px, calc(env(safe-area-inset-bottom) + 18px));
+      z-index: 12;
+      background: rgba(11, 11, 13, 0.42);
+      border: 1px solid rgba(221, 192, 145, 0.42);
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      padding: 8px 13px 8px 15px;
+      cursor: pointer;
+      transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    #monogram-btn:hover {
+      border-color: var(--gold);
+      background: rgba(11, 11, 13, 0.78);
+      color: var(--ink);
+    }
+
+    dialog {
+      margin: auto;
+      background: var(--panel-bg);
+      color: var(--ink);
+      border: 1px solid var(--hairline);
+      padding: 0;
+      max-width: min(92vw, 560px);
+      width: 100%;
+      max-height: 88dvh;
+      overflow-y: auto;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    dialog::backdrop {
+      background: rgba(6, 6, 8, 0.72);
+      backdrop-filter: blur(6px);
+    }
+
+    .dialog-inner {
+      padding: 34px 36px 32px;
+    }
+
+    .dialog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 24px;
+    }
+
+    .dialog-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .dialog-title {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 30px;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .dialog-close {
+      background: none;
+      border: none;
+      color: var(--ink-soft);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px 6px;
+      transition: color 0.2s ease;
+    }
+
+    .dialog-close:hover {
+      color: var(--gold);
+    }
+
+    .dir-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dir-item button {
+      width: 100%;
+      background: none;
+      border: none;
+      border-bottom: 1px solid var(--hairline);
+      padding: 16px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      text-align: left;
+      color: var(--ink);
+      cursor: pointer;
+      transition: color 0.25s ease, padding-left 0.25s ease;
+    }
+
+    .dir-item button:hover,
+    .dir-item button.current {
+      color: var(--gold);
+      padding-left: 6px;
+    }
+
+    .dir-num {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-right: 12px;
+    }
+
+    .dir-name {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    .dir-meta {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(231, 219, 203, 0.65);
+      white-space: nowrap;
+    }
+
+    .dir-footer {
+      margin-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: rgba(231, 219, 203, 0.7);
+    }
+
+    .dir-footer a {
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(221, 192, 145, 0.45);
+      padding-bottom: 2px;
+    }
+
+    .dir-footer a:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    #estimator-dialog {
+      max-width: min(94vw, 680px);
+    }
+
+    .plan-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 22px;
+    }
+
+    .plan-tab {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: rgba(231, 219, 203, 0.68);
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 12px 6px;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .plan-tab.active,
+    .plan-tab:hover {
+      color: var(--ink);
+    }
+
+    .plan-tab.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    .est-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 20px;
+    }
+
+    .est-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(231, 219, 203, 0.65);
+      margin-bottom: 5px;
+    }
+
+    .est-value {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .est-value.gold {
+      color: var(--gold);
+    }
+
+    .est-sub {
+      font-size: 12px;
+      color: rgba(231, 219, 203, 0.72);
+      margin-top: 3px;
+    }
+
+    .term-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .term-switches {
+      display: inline-flex;
+      border: 1px solid var(--hairline);
+    }
+
+    .term-btn {
+      background: none;
+      border: none;
+      color: rgba(231, 219, 203, 0.72);
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+
+    .term-btn.active {
+      background: rgba(221, 192, 145, 0.16);
+      color: var(--gold);
+    }
+
+    .est-note {
+      font-size: 12px;
+      line-height: 1.55;
+      color: rgba(231, 219, 203, 0.68);
+      margin-bottom: 22px;
+    }
+
+    .est-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--champagne);
+      color: #0B0B0D;
+      border: 1px solid var(--champagne);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 13px 22px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .tour-form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(231, 219, 203, 0.72);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      background: rgba(244, 241, 234, 0.04);
+      border: 1px solid var(--hairline);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      padding: 11px 12px;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--gold);
+    }
+
+    .field select option {
+      background: #141418;
+      color: var(--ink);
+    }
+
+    .tour-confirm {
+      display: none;
+      padding: 20px 0 8px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+
+    .tour-confirm.visible {
+      display: block;
+    }
+
+    .tour-confirm strong {
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    @media (max-width: 680px) {
+      .top-bar {
+        padding: max(16px, env(safe-area-inset-top)) 6vw 0;
+      }
+
+      .top-actions {
+        gap: 14px;
+      }
+
+      .top-link,
+      .back-link {
+        font-size: 11px;
+        letter-spacing: 0.12em;
+      }
+
+      #caption {
+        left: 6vw;
+        right: 6vw;
+        max-width: none;
+        bottom: max(10%, calc(env(safe-area-inset-bottom) + 56px));
+      }
+
+      .caption-title {
+        font-size: clamp(28px, 8.2vw, 38px);
+      }
+
+      .caption-body {
+        font-size: 13px;
+        margin-bottom: 14px;
+      }
+
+      .caption-links {
+        gap: 10px 18px;
+      }
+
+      #monogram-btn {
+        right: 6vw;
+        bottom: max(16px, calc(env(safe-area-inset-bottom) + 14px));
+        padding: 7px 11px 7px 13px;
+        font-size: 13px;
+      }
+
+      #gesture-hint {
+        left: 6vw;
+        right: 92px;
+        transform: none;
+        bottom: max(24px, calc(env(safe-area-inset-bottom) + 20px));
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .dialog-inner {
+        padding: 24px 20px 24px;
+      }
+
+      .plan-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .est-grid,
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="camera" aria-label="Magnus Brickell Interactive 3D Residence World">
+    <div id="frame">
+      <div class="stage-media" id="stage-media"></div>
+      <div id="hotspots" aria-label="Interactive architectural markers"></div>
+    </div>
+  </div>
+
+  <div class="cinema-scrim" aria-hidden="true"></div>
+
+  <header class="top-bar">
+    <button type="button" class="back-link" id="back-btn" aria-label="Back to Arrival">
+      <span id="back-btn-text">Magnus Brickell</span>
+    </button>
+    <nav class="top-actions" aria-label="Residence actions">
+      <button type="button" class="top-link" id="open-estimator-top">Floor Plans</button>
+      <button type="button" class="top-link" id="open-tour-top">Private Tour</button>
+    </nav>
+  </header>
+
+  <section id="caption" aria-live="polite">
+    <div class="caption-eyebrow" id="cap-eyebrow">201 SW 10TH ST · BRICKELL, MIAMI</div>
+    <h1 class="caption-title" id="cap-title">Magnus Brickell</h1>
+    <p class="caption-body" id="cap-body">Now leasing brand-new studios and one- to three-bedroom residences in the heart of Brickell. Limited time: lease now and receive one month free on select residences.</p>
+    <div class="caption-links" id="cap-links"></div>
+  </section>
+
+  <div id="gesture-hint" aria-hidden="true">Select any architectural marker to explore</div>
+
+  <button type="button" id="monogram-btn" aria-label="Open Magnus Brickell Room Directory">MGN</button>
+
+  <dialog id="directory-dialog" aria-labelledby="dir-heading">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <div class="dialog-eyebrow">201 SW 10TH ST · MIAMI, FL 33130</div>
+          <h2 class="dialog-title" id="dir-heading">Residence Directory</h2>
+        </div>
+        <button type="button" class="dialog-close" data-close="directory-dialog" aria-label="Close directory">&times;</button>
+      </div>
+      <ul class="dir-list" id="dir-list"></ul>
+      <div class="dir-footer">
+        <span>754-663-2834 · Info@MagnusBrickell.com</span>
+        <a href="walkthrough/">Executive Walkthrough &rarr;</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="estimator-dialog" aria-labelledby="est-heading">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <div class="dialog-eyebrow">MAGNUS BRICKELL · LIVE AVAILABILITY</div>
+          <h2 class="dialog-title" id="est-heading">Floor Plans &amp; Concession Estimator</h2>
+        </div>
+        <button type="button" class="dialog-close" data-close="estimator-dialog" aria-label="Close estimator">&times;</button>
+      </div>
+
+      <div class="plan-tabs" role="tablist" aria-label="Residence types">
+        <button type="button" class="plan-tab active" data-plan="1br" role="tab" aria-selected="true">1 Bed · 1 Bath</button>
+        <button type="button" class="plan-tab" data-plan="2br" role="tab" aria-selected="false">2 Bed · 2 Bath</button>
+        <button type="button" class="plan-tab" data-plan="3br" role="tab" aria-selected="false">3 Bed · 2 Bath</button>
+        <button type="button" class="plan-tab" data-plan="studio" role="tab" aria-selected="false">Studio · 1 Bath</button>
+      </div>
+
+      <div class="term-row">
+        <div class="est-label" style="margin:0;">Lease Term &amp; Concession Model</div>
+        <div class="term-switches" role="group" aria-label="Lease term">
+          <button type="button" class="term-btn active" data-term="12">12 Months (1 Mo Free)</button>
+          <button type="button" class="term-btn" data-term="14">14 Months (1 Mo Free)</button>
+        </div>
+      </div>
+
+      <div class="est-grid">
+        <div>
+          <div class="est-label">Interior Footprint</div>
+          <div class="est-value" id="est-sqft">589 – 598 sq. ft.</div>
+          <div class="est-sub" id="est-layout">Floor-to-ceiling windows* · Private terrace*</div>
+        </div>
+        <div>
+          <div class="est-label">Published Base Rent</div>
+          <div class="est-value" id="est-base">$3,039 / mo</div>
+          <div class="est-sub" id="est-range">Market residences $3,039 – $3,504/mo</div>
+        </div>
+        <div>
+          <div class="est-label">Est. Net Effective Rent</div>
+          <div class="est-value gold" id="est-effective">$2,786 / mo</div>
+          <div class="est-sub" id="est-savings">Saves $3,039 over a 12-month term</div>
+        </div>
+        <div>
+          <div class="est-label">Current Lease-Up Offer</div>
+          <div class="est-value" id="est-offer">One Month Free</div>
+          <div class="est-sub">Limited time on select residences · *Restrictions apply</div>
+        </div>
+      </div>
+
+      <p class="est-note" id="est-note">
+        Pricing reflects published market-rate residences on Magnus Brickell's RealPage leasing feed. Select workforce and RAD-designated floor plans are also administered directly through the leasing office at 201 SW 10th St.
+      </p>
+
+      <div class="est-actions">
+        <button type="button" class="btn-primary" id="est-schedule-btn">Schedule Private Tour</button>
+        <a class="editorial-link" href="https://9161593.onlineleasing.realpage.com/" target="_blank" rel="noopener noreferrer">View Live RealPage Availability &rarr;</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="tour-dialog" aria-labelledby="tour-heading">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <div class="dialog-eyebrow">201 SW 10TH ST · BRICKELL, MIAMI</div>
+          <h2 class="dialog-title" id="tour-heading">Schedule a Private Tour</h2>
+        </div>
+        <button type="button" class="dialog-close" data-close="tour-dialog" aria-label="Close tour scheduler">&times;</button>
+      </div>
+
+      <form class="tour-form" id="tour-form">
+        <div class="field-row">
+          <div class="field">
+            <label for="tour-name">Full Name</label>
+            <input id="tour-name" name="name" type="text" required placeholder="Alex Rivera" />
+          </div>
+          <div class="field">
+            <label for="tour-phone">Phone</label>
+            <input id="tour-phone" name="phone" type="tel" required placeholder="(305) 555-0194" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="tour-email">Email</label>
+            <input id="tour-email" name="email" type="email" required placeholder="alex@domain.com" />
+          </div>
+          <div class="field">
+            <label for="tour-plan">Residence Interest</label>
+            <select id="tour-plan" name="plan">
+              <option value="1 Bed · 1 Bath (from $3,039/mo)">1 Bed · 1 Bath (from $3,039/mo)</option>
+              <option value="2 Bed · 2 Bath (from $3,552/mo)">2 Bed · 2 Bath (from $3,552/mo)</option>
+              <option value="3 Bed · 2 Bath · C1 (from $4,752/mo)">3 Bed · 2 Bath · C1 (from $4,752/mo)</option>
+              <option value="Studio · 1 Bath (Inquire)">Studio · 1 Bath (Inquire)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="tour-date">Preferred Date</label>
+            <input id="tour-date" name="date" type="date" required />
+          </div>
+          <div class="field">
+            <label for="tour-format">Tour Format</label>
+            <select id="tour-format" name="format">
+              <option value="In-Person Private Tour">In-Person Private Tour</option>
+              <option value="Live Virtual Video Tour">Live Virtual Video Tour</option>
+            </select>
+          </div>
+        </div>
+        <div class="est-actions" style="margin-top:6px;">
+          <button type="submit" class="btn-primary">Request Private Showing</button>
+          <a class="editorial-link" href="tel:754-663-2834">Call 754-663-2834</a>
+          <a class="editorial-link" href="mailto:Info@MagnusBrickell.com">Info@MagnusBrickell.com</a>
+        </div>
+      </form>
+
+      <div class="tour-confirm" id="tour-confirm">
+        <p style="margin-bottom:14px;">
+          Your private showing request for <strong id="confirm-plan"></strong> at <strong>Magnus Brickell (201 SW 10th St, Miami)</strong> is prepared for <strong id="confirm-date"></strong>.
+        </p>
+        <p style="margin-bottom:20px;">
+          For immediate leasing confirmation or same-day access, connect directly with the Magnus Brickell leasing gallery at <a class="editorial-link" href="tel:754-663-2834">754-663-2834</a> or apply online via RealPage.
+        </p>
+        <div class="est-actions">
+          <a class="btn-primary" href="https://9161593.onlineleasing.realpage.com/" target="_blank" rel="noopener noreferrer">Open Online Leasing Portal</a>
+          <button type="button" class="editorial-link" id="reset-tour-btn">Edit Request</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const ROOMS = {
+        arrival: {
+          id: "arrival",
+          num: "01",
+          name: "Brickell Twilight Arrival",
+          shortMeta: "Porte-Cochère",
+          video: "assets/video/01-arrival.mp4",
+          poster: "assets/plates/01-arrival.jpg",
+          initialPan: 0.48,
+          eyebrow: "201 SW 10TH ST · BRICKELL, MIAMI",
+          title: "Magnus Brickell",
+          body: "Now leasing brand-new studios and one- to three-bedroom residences in the heart of Brickell. For a limited time, lease now and receive one month free on select residences.",
+          links: [
+            { label: "Enter Residence Showroom", action: () => enterRoom("residence") },
+            { label: "Floor Plans & Estimator", action: () => openDialog("estimator-dialog") },
+            { label: "Schedule Private Tour", action: () => openDialog("tour-dialog") }
+          ],
+          hotspots: [
+            { id: "door-lounge", x: 13.5, y: 55, label: "Resident Lounge", kind: "room", target: "lounge" },
+            { id: "door-residence", x: 46, y: 54, label: "Residence Showroom", kind: "room", target: "residence" },
+            { id: "door-pool", x: 85.5, y: 58, label: "Skyline Pool Deck", kind: "room", target: "pool" }
+          ]
+        },
+        pool: {
+          id: "pool",
+          num: "02",
+          name: "Skyline Pool Deck & Biscayne Terrace",
+          shortMeta: "Rooftop Amenity",
+          video: "assets/video/02-pool.mp4",
+          poster: "assets/plates/02-pool.jpg",
+          initialPan: 0.58,
+          eyebrow: "ROOFTOP TERRACE · BISCAYNE BAY VIEWS",
+          title: "Skyline Pool Deck",
+          body: "An elevated Brickell sanctuary framing the Miami skyline and Biscayne Bay, with private poolside cabanas, a fully appointed summer kitchen, and an outdoor lawn for fitness and evening gatherings.",
+          links: [
+            { label: "View Corner Residence", action: () => enterRoom("residence") },
+            { label: "Schedule Private Tour", action: () => openDialog("tour-dialog") }
+          ],
+          hotspots: [
+            {
+              id: "pool-cabanas", x: 15, y: 55, label: "Private Cabanas", kind: "station",
+              eyebrow: "ROOFTOP RESORT DECK",
+              title: "Private Cabanas & Poolside Lounging",
+              body: "Draped linen cabanas and sun loungers line the resort-style rooftop pool, offering shaded daytime retreats and illuminated twilight reflections above Brickell."
+            },
+            {
+              id: "pool-horizon", x: 59, y: 52, label: "Biscayne Horizon", kind: "station",
+              eyebrow: "PANORAMIC BRICKELL & BAY",
+              title: "Skyline & Biscayne Bay Terrace",
+              body: "Uninterrupted views across Brickell's tower canopy and Biscayne Bay, steps from the outdoor lawn designed for sunrise fitness sessions and resident events."
+            },
+            {
+              id: "pool-kitchen", x: 86, y: 57, label: "Summer Kitchen", kind: "station",
+              eyebrow: "ALFRESCO ENTERTAINING",
+              title: "Summer Kitchen & BBQ Lounge",
+              body: "Fully appointed outdoor summer kitchen with built-in BBQ grill, stone bar counter, and alfresco dining seating for sunset hosting."
+            }
+          ]
+        },
+        residence: {
+          id: "residence",
+          num: "03",
+          name: "Residence Showroom & Corner Suite",
+          shortMeta: "1–3 Bed & Studios",
+          video: "assets/video/03-residence.mp4",
+          poster: "assets/plates/03-residence.jpg",
+          initialPan: 0.46,
+          eyebrow: "CORNER GLASS RESIDENCE · NOW LEASING",
+          title: "Residence Showroom",
+          body: "Streamlined, sunlit interiors featuring floor-to-ceiling windows*, quartz countertops with tile backsplashes, generous walk-in closets, and private terraces* over Brickell and Biscayne Bay.",
+          links: [
+            { label: "Floor Plans & Concession Estimator", action: () => openDialog("estimator-dialog") },
+            { label: "Schedule Private Tour", action: () => openDialog("tour-dialog") },
+            { label: "Visit Resident Lounge", action: () => enterRoom("lounge") }
+          ],
+          hotspots: [
+            {
+              id: "res-kitchen", x: 19, y: 58, label: "Quartz Kitchen", kind: "station",
+              eyebrow: "CULINARY FINISHES",
+              title: "Quartz Island & Premium Appliances",
+              body: "Honed quartz countertops paired with refined tile backsplashes, a premium stainless appliance package, warm brass fixtures, and sleek wide-plank flooring throughout."
+            },
+            {
+              id: "res-living", x: 56, y: 55, label: "Open Living Salon", kind: "station",
+              eyebrow: "STREAMLINED INTERIORS",
+              title: "Flexible Living & In-Residence Utility",
+              body: "Open, flexible living areas complemented by generous walk-in closets, full-size in-residence washer and dryer, and bathrooms with spacious tubs and walk-in showers*."
+            },
+            {
+              id: "res-terrace", x: 84.5, y: 54, label: "Private Terrace", kind: "station",
+              eyebrow: "CITY & BAY VIEWS",
+              title: "Floor-to-Ceiling Glass & Private Terrace*",
+              body: "Expansive glass walls open to private terraces on select residences, capturing golden-hour light across Biscayne Bay and Brickell's culinary and cultural district."
+            }
+          ]
+        },
+        lounge: {
+          id: "lounge",
+          num: "04",
+          name: "Co-Working Atelier & Resident Lounge",
+          shortMeta: "Club & Wellness",
+          video: "assets/video/04-lounge.mp4",
+          poster: "assets/plates/04-lounge.jpg",
+          initialPan: 0.42,
+          eyebrow: "RESIDENT CLUB · 24-HOUR CONCIERGE",
+          title: "Co-Working Atelier & Lounge",
+          body: "Double-height fluted oak and honed marble club spaces pairing an espresso and wet bar with quiet co-working tables, a dedicated podcast studio, private theater, and restorative wellness suite.",
+          links: [
+            { label: "Explore Skyline Pool Deck", action: () => enterRoom("pool") },
+            { label: "Floor Plans & Estimator", action: () => openDialog("estimator-dialog") },
+            { label: "Schedule Private Tour", action: () => openDialog("tour-dialog") }
+          ],
+          hotspots: [
+            {
+              id: "lounge-bar", x: 12, y: 52, label: "Wet Bar & Espresso", kind: "station",
+              eyebrow: "RESIDENTS' LOUNGE",
+              title: "Marble Wet Bar & Morning Espresso",
+              body: "Anchored by 24-hour concierge hospitality, the residents' lounge transitions effortlessly from morning espresso service to evening gatherings at the illuminated stone wet bar."
+            },
+            {
+              id: "lounge-work", x: 38, y: 57, label: "Atelier & Theater", kind: "station",
+              eyebrow: "WORK & ENTERTAINMENT",
+              title: "Co-Working Atelier, Theater & Game Room",
+              body: "Communal walnut worktables and bouclé seating sit steps from Magnus Brickell's private surround-sound theater and billiards game room."
+            },
+            {
+              id: "lounge-podcast", x: 63, y: 54, label: "Podcast & Wellness", kind: "station",
+              eyebrow: "STUDIO & RESTORATION",
+              title: "Podcast Studio, Fitness & Pet Spa",
+              body: "Acoustically framed podcast studio plus full fitness center (cardio, rowing, free weights, reinforced jungle gym, yoga & spinning), sauna & massage wellness suite, bicycle storage, and pet spa."
+            }
+          ]
+        }
+      };
+
+      const PLANS = {
+        "1br": {
+          sqft: "589 – 598 sq. ft.",
+          layout: "1 Bedroom · 1 Bath · Private terrace* & walk-in closet",
+          base: 3039,
+          range: "Live market residences $3,039 – $3,504/mo",
+          offer: "One Month Free",
+          note: "Based on Magnus Brickell's live RealPage availability for 1-bedroom market residences (589–598 sq. ft., from $3,039/mo). Select workforce 1-bedroom residences (A1-WF, 531 sq. ft.) are also available via the leasing office."
+        },
+        "2br": {
+          sqft: "792 – 850 sq. ft.",
+          layout: "2 Bedrooms · 2 Baths · Split corner layout & quartz island",
+          base: 3552,
+          range: "Live market residences $3,552 – $4,254/mo",
+          offer: "One Month Free",
+          note: "Based on Magnus Brickell's live RealPage availability for 2-bedroom / 2-bath market residences (792–850 sq. ft., from $3,552/mo). Select workforce 2-bedroom floor plans (B3-WF, 839 sq. ft.) are administered via the leasing office."
+        },
+        "3br": {
+          sqft: "1,121 sq. ft.",
+          layout: "3 Bedrooms · 2 Baths · C1 Corner Residence",
+          base: 4752,
+          range: "C1 floor plan from $4,752/mo (current units $4,857 – $4,872/mo)",
+          offer: "One Month Free",
+          note: "Based on Magnus Brickell's published C1 3-bedroom / 2-bath floor plan (1,121 sq. ft., starting from $4,752/mo on magnusbrickell.com). Ask the leasing gallery for exact floor-level availability."
+        },
+        "studio": {
+          sqft: "420 sq. ft.",
+          layout: "Studio · 1 Bath · Streamlined Brickell pied-à-terre",
+          base: null,
+          range: "Inquire for current market-rate studio availability",
+          offer: "Inquire for Offer",
+          note: "Magnus Brickell offers modern studios alongside 1- to 3-bedroom residences. Current market-rate studio availability is confirmed directly with the leasing gallery at 754-663-2834 (select RAD studio units are income-restricted)."
+        }
+      };
+
+      const camera = document.getElementById("camera");
+      const frame = document.getElementById("frame");
+      const stageMedia = document.getElementById("stage-media");
+      const hotspotsEl = document.getElementById("hotspots");
+      const backBtn = document.getElementById("back-btn");
+      const backBtnText = document.getElementById("back-btn-text");
+      const captionEl = document.getElementById("caption");
+      const capEyebrow = document.getElementById("cap-eyebrow");
+      const capTitle = document.getElementById("cap-title");
+      const capBody = document.getElementById("cap-body");
+      const capLinks = document.getElementById("cap-links");
+      const gestureHint = document.getElementById("gesture-hint");
+      const dirList = document.getElementById("dir-list");
+
+      const PLATE_ASPECT = 16 / 9;
+      let currentRoomId = null;
+      let activeLayer = null;
+      let panProgress = 0.5;
+      let maxPanX = 0;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartPan = 0;
+      let hasInteracted = false;
+      let selectedPlanKey = "1br";
+      let selectedTerm = 12;
+
+      function markInteracted() {
+        if (!hasInteracted) {
+          hasInteracted = true;
+          gestureHint.classList.add("hidden");
+        }
+      }
+
+      function layoutFrame() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const isMobileNarrow = vw < 768 && vw / vh < 1.1;
+
+        let fw, fh, top = 0;
+        if (isMobileNarrow) {
+          fh = vh;
+          fw = Math.round(fh * PLATE_ASPECT);
+          maxPanX = Math.max(0, fw - vw);
+          camera.classList.add("pannable");
+          if (!hasInteracted) {
+            gestureHint.textContent = "Drag to pan · Tap markers";
+          }
+        } else {
+          const vpAspect = vw / vh;
+          if (vpAspect > PLATE_ASPECT) {
+            fw = vw;
+            fh = Math.round(vw / PLATE_ASPECT);
+            top = Math.round((vh - fh) / 2);
+          } else {
+            fh = vh;
+            fw = Math.round(vh * PLATE_ASPECT);
+          }
+          maxPanX = Math.max(0, fw - vw);
+          camera.classList.toggle("pannable", maxPanX > 4);
+          if (!hasInteracted) {
+            gestureHint.textContent = "Select any architectural marker to explore";
+          }
+        }
+
+        frame.style.width = fw + "px";
+        frame.style.height = fh + "px";
+        applyPan(top);
+      }
+
+      function applyPan(forcedTop) {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const fh = parseFloat(frame.style.height) || vh;
+        const top = typeof forcedTop === "number" ? forcedTop : Math.min(0, Math.round((vh - fh) / 2));
+        const tx = -Math.round(maxPanX * Math.max(0, Math.min(1, panProgress)));
+        frame.style.transform = "translate3d(" + tx + "px, " + top + "px, 0)";
+      }
+
+      function centerOnPercentX(pctX) {
+        if (maxPanX <= 4) return;
+        const target = Math.max(0, Math.min(1, (pctX - 18) / 64));
+        panProgress = target;
+        frame.style.transition = "transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)";
+        applyPan();
+        window.setTimeout(() => {
+          frame.style.transition = "";
+        }, 580);
+      }
+
+      camera.addEventListener("pointerdown", (e) => {
+        if (maxPanX <= 4) return;
+        if (e.target.closest("button, a, dialog")) return;
+        isDragging = true;
+        dragStartX = e.clientX;
+        dragStartPan = panProgress;
+        camera.classList.add("dragging");
+        frame.style.transition = "";
+        markInteracted();
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!isDragging || maxPanX <= 4) return;
+        const dx = e.clientX - dragStartX;
+        panProgress = Math.max(0, Math.min(1, dragStartPan - dx / maxPanX));
+        applyPan();
+      });
+
+      window.addEventListener("pointerup", () => {
+        if (!isDragging) return;
+        isDragging = false;
+        camera.classList.remove("dragging");
+      });
+
+      function setCaption(cfg) {
+        captionEl.classList.add("is-updating");
+        window.setTimeout(() => {
+          capEyebrow.textContent = cfg.eyebrow;
+          capTitle.textContent = cfg.title;
+          capBody.textContent = cfg.body;
+          capLinks.innerHTML = "";
+          (cfg.links || []).forEach((item) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "editorial-link";
+            btn.textContent = item.label;
+            btn.addEventListener("click", () => {
+              markInteracted();
+              item.action();
+            });
+            capLinks.appendChild(btn);
+          });
+          captionEl.classList.remove("is-updating");
+        }, 120);
+      }
+
+      function renderHotspots(room) {
+        hotspotsEl.innerHTML = "";
+        room.hotspots.forEach((hs) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "hotspot";
+          btn.style.left = hs.x + "%";
+          btn.style.top = hs.y + "%";
+          btn.dataset.hotspotId = hs.id;
+          btn.innerHTML =
+            '<span class="hotspot-node">' +
+            '<span class="hotspot-ring"></span>' +
+            '<span class="hotspot-dot"></span>' +
+            '</span>' +
+            '<span class="hotspot-label">' + hs.label + '</span>';
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            markInteracted();
+            if (hs.kind === "room") {
+              enterRoom(hs.target);
+            } else {
+              hotspotsEl.querySelectorAll(".hotspot").forEach((el) => el.classList.remove("is-selected"));
+              btn.classList.add("is-selected");
+              centerOnPercentX(hs.x);
+              setCaption({
+                eyebrow: hs.eyebrow,
+                title: hs.title,
+                body: hs.body,
+                links: room.links
+              });
+            }
+          });
+          hotspotsEl.appendChild(btn);
+        });
+      }
+
+      function enterRoom(roomId, fromHash) {
+        const room = ROOMS[roomId] || ROOMS.arrival;
+        if (currentRoomId === room.id) return;
+        currentRoomId = room.id;
+
+        if (!fromHash) {
+          history.replaceState(null, "", "#" + room.id);
+        }
+
+        panProgress = room.initialPan;
+        layoutFrame();
+
+        if (room.id === "arrival") {
+          backBtnText.textContent = "Magnus Brickell";
+          backBtn.dataset.mode = "home";
+        } else {
+          backBtnText.textContent = "← Back to Arrival";
+          backBtn.dataset.mode = "back";
+        }
+
+        renderDirectory();
+
+        setCaption({
+          eyebrow: room.eyebrow,
+          title: room.title,
+          body: room.body,
+          links: room.links
+        });
+        renderHotspots(room);
+
+        const incomingLayer = document.createElement("div");
+        incomingLayer.className = "room-layer";
+        incomingLayer.dataset.room = room.id;
+
+        const posterImg = document.createElement("img");
+        posterImg.className = "room-poster";
+        posterImg.src = room.poster;
+        posterImg.alt = room.name;
+
+        const video = document.createElement("video");
+        video.className = "room-video";
+        video.src = room.video;
+        video.poster = room.poster;
+        video.autoplay = true;
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.setAttribute("autoplay", "");
+        video.setAttribute("muted", "");
+        video.setAttribute("loop", "");
+        video.setAttribute("playsinline", "");
+        video.preload = "auto";
+
+        incomingLayer.appendChild(posterImg);
+        incomingLayer.appendChild(video);
+        stageMedia.appendChild(incomingLayer);
+
+        const outgoing = activeLayer;
+        activeLayer = incomingLayer;
+
+        let revealed = false;
+        const reveal = () => {
+          if (revealed) return;
+          revealed = true;
+          incomingLayer.classList.add("active");
+          if (outgoing && outgoing !== incomingLayer) {
+            window.setTimeout(() => {
+              const oldVid = outgoing.querySelector("video");
+              if (oldVid) {
+                oldVid.pause();
+                oldVid.removeAttribute("src");
+                oldVid.load();
+              }
+              outgoing.remove();
+            }, 520);
+          }
+        };
+
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {});
+        }
+
+        if (typeof video.requestVideoFrameCallback === "function") {
+          video.requestVideoFrameCallback(() => reveal());
+          window.setTimeout(reveal, 650);
+        } else {
+          video.addEventListener("loadeddata", () => requestAnimationFrame(reveal), { once: true });
+          window.setTimeout(reveal, 400);
+        }
+      }
+
+      function renderDirectory() {
+        dirList.innerHTML = "";
+        Object.values(ROOMS).forEach((room) => {
+          const li = document.createElement("li");
+          li.className = "dir-item";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          if (room.id === currentRoomId) btn.classList.add("current");
+          btn.innerHTML =
+            '<span><span class="dir-num">' + room.num + '</span><span class="dir-name">' + room.name + '</span></span>' +
+            '<span class="dir-meta">' + room.shortMeta + '</span>';
+          btn.addEventListener("click", () => {
+            markInteracted();
+            document.getElementById("directory-dialog").close();
+            enterRoom(room.id);
+          });
+          li.appendChild(btn);
+          dirList.appendChild(li);
+        });
+      }
+
+      function renderEstimator() {
+        const plan = PLANS[selectedPlanKey];
+        document.getElementById("est-sqft").textContent = plan.sqft;
+        document.getElementById("est-layout").textContent = plan.layout;
+        document.getElementById("est-range").textContent = plan.range;
+        document.getElementById("est-offer").textContent = plan.offer;
+        document.getElementById("est-note").textContent = plan.note;
+
+        if (plan.base) {
+          const netEffective = Math.round((plan.base * (selectedTerm - 1)) / selectedTerm);
+          document.getElementById("est-base").textContent = "$" + plan.base.toLocaleString() + " / mo";
+          document.getElementById("est-effective").textContent = "$" + netEffective.toLocaleString() + " / mo";
+          document.getElementById("est-savings").textContent =
+            "Saves $" + plan.base.toLocaleString() + " over a " + selectedTerm + "-month lease";
+        } else {
+          document.getElementById("est-base").textContent = "Inquire";
+          document.getElementById("est-effective").textContent = "By Request";
+          document.getElementById("est-savings").textContent = "Call 754-663-2834 for current studio release";
+        }
+      }
+
+      function openDialog(id) {
+        markInteracted();
+        const dlg = document.getElementById(id);
+        if (dlg && !dlg.open) dlg.showModal();
+      }
+
+      backBtn.addEventListener("click", () => {
+        markInteracted();
+        if (currentRoomId !== "arrival") {
+          enterRoom("arrival");
+        } else {
+          openDialog("directory-dialog");
+        }
+      });
+
+      document.getElementById("monogram-btn").addEventListener("click", () => openDialog("directory-dialog"));
+      document.getElementById("open-estimator-top").addEventListener("click", () => openDialog("estimator-dialog"));
+      document.getElementById("open-tour-top").addEventListener("click", () => openDialog("tour-dialog"));
+      document.getElementById("est-schedule-btn").addEventListener("click", () => {
+        document.getElementById("estimator-dialog").close();
+        openDialog("tour-dialog");
+      });
+
+      document.querySelectorAll("[data-close]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.dataset.close);
+          if (target) target.close();
+        });
+      });
+
+      document.querySelectorAll("dialog").forEach((dlg) => {
+        dlg.addEventListener("click", (e) => {
+          if (e.target === dlg) dlg.close();
+        });
+      });
+
+      document.querySelectorAll(".plan-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          selectedPlanKey = tab.dataset.plan;
+          document.querySelectorAll(".plan-tab").forEach((t) => {
+            t.classList.toggle("active", t === tab);
+            t.setAttribute("aria-selected", t === tab ? "true" : "false");
+          });
+          renderEstimator();
+        });
+      });
+
+      document.querySelectorAll(".term-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedTerm = Number(btn.dataset.term);
+          document.querySelectorAll(".term-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          renderEstimator();
+        });
+      });
+
+      const tourForm = document.getElementById("tour-form");
+      const tourConfirm = document.getElementById("tour-confirm");
+      const tourDateInput = document.getElementById("tour-date");
+      const tomorrow = new Date(Date.now() + 86400000);
+      tourDateInput.value = tomorrow.toISOString().split("T")[0];
+
+      tourForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        document.getElementById("confirm-plan").textContent = document.getElementById("tour-plan").value;
+        document.getElementById("confirm-date").textContent = tourDateInput.value;
+        tourForm.style.display = "none";
+        tourConfirm.classList.add("visible");
+      });
+
+      document.getElementById("reset-tour-btn").addEventListener("click", () => {
+        tourConfirm.classList.remove("visible");
+        tourForm.style.display = "grid";
+      });
+
+      window.addEventListener("resize", layoutFrame);
+      window.addEventListener("hashchange", () => {
+        const key = (location.hash || "").replace("#", "");
+        if (ROOMS[key]) enterRoom(key, true);
+      });
+
+      renderEstimator();
+      const initialKey = (location.hash || "").replace("#", "");
+      enterRoom(ROOMS[initialKey] ? initialKey : "arrival", true);
+    })();
+  </script>
+</body>
+</html>

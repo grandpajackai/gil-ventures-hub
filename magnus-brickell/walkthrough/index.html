@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magnus Brickell — Executive Q1 Lease-Up Walkthrough | Gil Marketing</title>
+  <meta name="description" content="Executive lease-up audit and Brickell Miami growth blueprint for Magnus Brickell (201 SW 10th St) by Gil Marketing." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0B0D;
+      --surface: #131317;
+      --surface-soft: #19191F;
+      --ink: #F4F1EA;
+      --ink-muted: #ABA498;
+      --champagne: #C6A972;
+      --champagne-soft: rgba(198, 169, 114, 0.16);
+      --line: rgba(244, 241, 234, 0.12);
+      --line-gold: rgba(198, 169, 114, 0.38);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 11, 13, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      height: 74px;
+    }
+
+    .brand-mark {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .brand-mark span {
+      color: var(--champagne);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink-muted);
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-link.gold {
+      color: var(--champagne);
+    }
+
+    .hero {
+      padding: 86px 0 72px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: 1.03;
+      letter-spacing: -0.015em;
+      max-width: 16ch;
+      margin-bottom: 26px;
+    }
+
+    .hero-lead {
+      font-size: 17px;
+      line-height: 1.68;
+      color: var(--ink-muted);
+      max-width: 62ch;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px 28px;
+      margin-bottom: 56px;
+    }
+
+    .btn-gold {
+      display: inline-block;
+      background: var(--champagne);
+      color: #0B0B0D;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 15px 26px;
+      border: 1px solid var(--champagne);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .link-underline {
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+      border-bottom: 1px solid var(--line-gold);
+      padding-bottom: 4px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .link-underline:hover {
+      color: var(--champagne);
+      border-bottom-color: var(--champagne);
+    }
+
+    .hero-plate {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border: 1px solid var(--line);
+    }
+
+    .plate-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 14px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .section {
+      padding: 84px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .section-heading {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(32px, 3.6vw, 46px);
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+
+    .section-note {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    .ledger {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ledger-cell {
+      padding: 28px 22px 28px 0;
+      border-right: 1px solid var(--line);
+    }
+
+    .ledger-cell:not(:first-child) {
+      padding-left: 22px;
+    }
+
+    .ledger-cell:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .ledger-label {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .ledger-value {
+      font-family: var(--serif);
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .ledger-value.gold {
+      color: var(--champagne);
+    }
+
+    .ledger-detail {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .audit-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .audit-row {
+      display: grid;
+      grid-template-columns: 200px 1fr 140px;
+      gap: 24px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+
+    .audit-area {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .audit-body h3 {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .audit-body p {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    .audit-status {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-align: right;
+      color: var(--ink);
+    }
+
+    .audit-status.warn {
+      color: var(--champagne);
+    }
+
+    .pillars {
+      display: grid;
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .pillar {
+      padding: 34px 0;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .pillar-num {
+      font-family: var(--serif);
+      font-size: 34px;
+      color: var(--champagne);
+      line-height: 1;
+    }
+
+    .pillar h3 {
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+
+    .pillar p {
+      font-size: 15px;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      max-width: 64ch;
+    }
+
+    .pillar-points {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 28px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .pillar-points li {
+      font-size: 13px;
+      color: var(--ink);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .pillar-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 5px;
+      height: 1px;
+      background: var(--champagne);
+    }
+
+    .econ-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .econ-table th,
+    .econ-table td {
+      text-align: left;
+      padding: 16px 12px 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .econ-table th {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .econ-table td.num {
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .econ-table td.gold {
+      color: var(--champagne);
+      font-weight: 500;
+    }
+
+    .closing {
+      padding: 96px 0 88px;
+    }
+
+    .closing-box {
+      border-top: 1px solid var(--line-gold);
+      border-bottom: 1px solid var(--line);
+      padding: 56px 0;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .closing-title {
+      font-family: var(--serif);
+      font-size: clamp(34px, 4.4vw, 54px);
+      font-weight: 400;
+      line-height: 1.06;
+      margin-bottom: 16px;
+    }
+
+    .closing-copy {
+      font-size: 15px;
+      color: var(--ink-muted);
+      max-width: 52ch;
+    }
+
+    .closing-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .site-footer {
+      padding: 36px 0 56px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .section-grid,
+      .closing-box {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .ledger {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ledger-cell:nth-child(2) {
+        border-right: none;
+      }
+
+      .ledger-cell:nth-child(3),
+      .ledger-cell:nth-child(4) {
+        border-top: 1px solid var(--line);
+        padding-left: 0;
+      }
+
+      .ledger-cell:nth-child(4) {
+        padding-left: 22px;
+      }
+
+      .audit-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .audit-status {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .header-inner {
+        height: 64px;
+      }
+
+      .header-nav {
+        gap: 16px;
+      }
+
+      .nav-link.hide-mobile {
+        display: none;
+      }
+
+      .hero {
+        padding: 54px 0 48px;
+      }
+
+      .section {
+        padding: 56px 0;
+      }
+
+      .ledger {
+        grid-template-columns: 1fr;
+      }
+
+      .ledger-cell,
+      .ledger-cell:not(:first-child),
+      .ledger-cell:nth-child(4) {
+        border-right: none;
+        padding: 20px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .ledger-cell:first-child {
+        border-top: none;
+      }
+
+      .pillar {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .pillar-points {
+        grid-template-columns: 1fr;
+      }
+
+      .econ-table {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="../">Gil <span>Marketing</span></a>
+      <nav class="header-nav" aria-label="Walkthrough navigation">
+        <a class="nav-link" href="../">&larr; 3D Residence World</a>
+        <a class="nav-link hide-mobile" href="#audit">Audit Findings</a>
+        <a class="nav-link hide-mobile" href="#blueprint">Q1 Blueprint</a>
+        <a class="nav-link gold" href="https://cal.com/brandongil/15min" target="_blank" rel="noopener noreferrer">Book 15-Min Review</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">EXECUTIVE LEASE-UP WALKTHROUGH · PREPARED FOR MAGNUS BRICKELL · DEC 25, 2026</div>
+        <h1 class="hero-title">Protecting Net Effective Rent During Brickell's Q1 Lease-Up</h1>
+        <p class="hero-lead">
+          Magnus Brickell (201 SW 10th St, Miami) is leasing brand-new residences with a public "One Month Free on Select Residences" offer. Our public technical audit of magnusbrickell.com scored 58/100 ("Leaking")—revealing missing paid-media attribution and uncaptured post-inquiry nurture that force concessions to carry the lease-up.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-gold" href="https://cal.com/brandongil/15min" target="_blank" rel="noopener noreferrer">Book 15-Min Lease-Up Review</a>
+          <a class="link-underline" href="../">Experience the 3D Residence World &rarr;</a>
+          <a class="link-underline" href="mailto:brandon@gil.marketing?subject=Magnus%20Brickell%20%E2%80%94%20Q1%20Lease-Up%20%26%203D%20World%20Walkthrough&amp;body=Hi%20Brandon%2C%0A%0AI%20reviewed%20the%20Magnus%20Brickell%203D%20residence%20world%20and%20Q1%20lease-up%20walkthrough.%20Let%27s%20connect%20on%20Brickell%20lease-up%20velocity%20and%20concession%20protection.%0A">Email Brandon Directly</a>
+        </div>
+
+        <img class="hero-plate" src="../assets/plates/01-arrival.jpg" alt="Magnus Brickell interactive 3D arrival porte-cochère concept" />
+        <div class="plate-caption">
+          <span>Bespoke filmed 3D residence world built for Magnus Brickell — 4 interactive rooms, zero template boilerplate.</span>
+          <a class="link-underline" href="../">Launch Interactive World &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="audit">
+      <div class="container">
+        <div class="eyebrow">PUBLIC TECHNICAL AUDIT · MAGNUSBRICKELL.COM (AUDIT ENGINE V2)</div>
+        <div class="ledger" style="margin-bottom:52px;">
+          <div class="ledger-cell">
+            <div class="ledger-label">Lease-Up Readiness</div>
+            <div class="ledger-value gold">58 / 100</div>
+            <div class="ledger-detail">Band: Leaking · Core retainer opportunity across attribution &amp; tour nurture.</div>
+          </div>
+          <div class="ledger-cell">
+            <div class="ledger-label">Site &amp; Leasing Stack</div>
+            <div class="ledger-value">WP + RP</div>
+            <div class="ledger-detail">WordPress + RealPage Online Leasing (9161593.onlineleasing.realpage.com).</div>
+          </div>
+          <div class="ledger-cell">
+            <div class="ledger-label">Detected Pixels</div>
+            <div class="ledger-value">GTM Only</div>
+            <div class="ledger-detail">GTM-PK35W3CC detected. Meta Pixel, GA4, Google Ads AW-, TikTok Pixel not detected.</div>
+          </div>
+          <div class="ledger-cell">
+            <div class="ledger-label">Lead &amp; SMS Capture</div>
+            <div class="ledger-value">1 Form</div>
+            <div class="ledger-detail">Homepage email/phone form + Tour CTAs. 0 SMS opt-in cues; no EliseAI or Knock CRM detected.</div>
+          </div>
+        </div>
+
+        <div class="section-grid">
+          <div>
+            <h2 class="section-heading">Verified Public Findings</h2>
+            <p class="section-note">
+              Every diagnostic below comes strictly from public HTML inspection of magnusbrickell.com on Dec 25, 2026. Where internal CRM response speed or Meta Ad Library creative counts cannot be observed from HTML alone, we state that explicitly.
+            </p>
+          </div>
+          <div class="audit-list">
+            <div class="audit-row">
+              <div class="audit-area">Finding #1 · Attribution &amp; Follow-Up</div>
+              <div class="audit-body">
+                <h3>Paid Leads &amp; Tours Lack Visible Retargeting and SMS Nurture</h3>
+                <p>magnusbrickell.com runs GTM-PK35W3CC with one homepage form (email + phone) and RealPage tour links, but no Meta Pixel (fbevents.js), no Google Ads AW- tag, and no SMS opt-in cue were detected. Brickell renters routinely tour 4–6 towers in a single weekend; without instant automated email/SMS follow-up and floor-plan retargeting, paid clicks leak to neighboring properties.</p>
+              </div>
+              <div class="audit-status warn">18 / 35 pts</div>
+            </div>
+            <div class="audit-row">
+              <div class="audit-area">Finding #2 · Concession Framing</div>
+              <div class="audit-body">
+                <h3>"One Month Free" Is Carrying the Value Proposition</h3>
+                <p>The homepage currently leads with "For a Limited Time Only Lease Now &amp; Receive One Month Free on Select Residences." Heavy upfront discounting trains Brickell renters to shop strictly on concessions rather than skyline, bay views, podcast studio, and wellness lifestyle—eroding net effective rent across the building.</p>
+              </div>
+              <div class="audit-status warn">4 / 10 pts</div>
+            </div>
+            <div class="audit-row">
+              <div class="audit-area">Finding #3 · Paid Creative Check</div>
+              <div class="audit-body">
+                <h3>Meta Ad Library Verification Pending Manual Review</h3>
+                <p>Before launching paid acquisition, we verify active Meta Ad Library creative and Google Business Profile demand by hand. Across Brickell lease-ups, static stock amenity grids blend into every neighboring tower—whereas an interactive 3D residence world paired with vertical video walkthroughs earns materially higher tour intent.</p>
+              </div>
+              <div class="audit-status">Pending Review</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-grid">
+          <div>
+            <div class="eyebrow">CONCESSION PROTECTION MATH</div>
+            <h2 class="section-heading">What One Month Free Costs Per Lease</h2>
+            <p class="section-note">
+              Using Magnus Brickell's published RealPage market-rate pricing on magnusbrickell.com, every lease signed via a 1-month concession sacrifices 8.3% of first-year gross rent on a 12-month term. Lifting tour-to-lease conversion through faster bilingual nurture and higher-intent creative lets leasing teams pull back concessions sooner.
+            </p>
+          </div>
+          <div>
+            <table class="econ-table">
+              <thead>
+                <tr>
+                  <th>Published Market Plan</th>
+                  <th>Sq. Ft.</th>
+                  <th>Base Rent</th>
+                  <th>1-Mo Concession</th>
+                  <th>12-Mo Net Effective</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1 Bed · 1 Bath</td>
+                  <td class="num">589 – 598</td>
+                  <td class="num">$3,039 / mo</td>
+                  <td class="num gold">-$3,039 / lease</td>
+                  <td class="num">$2,786 / mo</td>
+                </tr>
+                <tr>
+                  <td>2 Bed · 2 Bath</td>
+                  <td class="num">792 – 850</td>
+                  <td class="num">$3,552 / mo</td>
+                  <td class="num gold">-$3,552 / lease</td>
+                  <td class="num">$3,256 / mo</td>
+                </tr>
+                <tr>
+                  <td>3 Bed · 2 Bath (C1)</td>
+                  <td class="num">1,121</td>
+                  <td class="num">$4,752 / mo</td>
+                  <td class="num gold">-$4,752 / lease</td>
+                  <td class="num">$4,356 / mo</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="section-note" style="margin-top:18px;">
+              Protecting even 20 leases from requiring a full month free preserves <strong style="color:var(--ink);font-weight:500;">$60,780 to $95,040</strong> in first-year NOI—before counting lower blended cost-per-lease from cleaner Meta and Google attribution.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="blueprint">
+      <div class="container">
+        <div class="eyebrow">Q1 BRICKELL LEASE-UP SYSTEM · GIL MARKETING</div>
+        <h2 class="section-heading" style="margin-bottom:36px;">Three Levers to Accelerate Velocity Without Over-Discounting</h2>
+
+        <div class="pillars">
+          <article class="pillar">
+            <div class="pillar-num">01</div>
+            <div>
+              <h3>Bilingual EN/ES Paid Acquisition (Meta + Google Search)</h3>
+              <p>
+                Brickell's Q1 renter demand spans domestic relocations (NYC, SF, Chicago) and Latin American / local Miami executives who search and convert in both English and Spanish. We deploy dedicated English and Spanish ad sets on Meta and high-intent Google Search inside GTM-PK35W3CC with full Meta Pixel + Conversions API and Google Ads AW- tracking through to RealPage tour bookings.
+              </p>
+              <ul class="pillar-points">
+                <li>Native EN &amp; ES ad creative and landing hooks for Brickell 33130</li>
+                <li>Server-side Meta CAPI + Google Ads conversion tracking via GTM</li>
+                <li>Experience-led creative tested head-to-head vs. 1-month-free ads</li>
+                <li>Weekly reporting tied to net effective rent &amp; cost per signed lease</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-num">02</div>
+            <div>
+              <h3>Interactive 3D Residence World as the Ad Destination</h3>
+              <p>
+                Instead of sending cold clicks to a generic photo gallery or unframed RealPage table, paid social traffic lands inside the filmed 3D Magnus Brickell world—walking from the twilight porte-cochère to the Biscayne rooftop pool, corner glass residence, and co-working atelier before booking a private tour.
+              </p>
+              <ul class="pillar-points">
+                <li>Differentiates Magnus Brickell instantly from neighboring Brickell towers</li>
+                <li>Built-in Floor Plan &amp; Concession Estimator tied to live RealPage tiers</li>
+                <li>Mobile-first horizontal pan so Instagram &amp; Reels traffic stays immersed</li>
+                <li>Retargeting pools segmented by room visited (1BR vs. 2BR/3BR intent)</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-num">03</div>
+            <div>
+              <h3>Sub-60-Second Inquiry Response &amp; Tour-Show Nurture</h3>
+              <p>
+                The first Brickell leasing team to text and confirm a tour wins the showing. We wire automated, personalized email and SMS flows triggered on every web form and ad lead—handling instant inquiry reply, 24-hour and 2-hour tour reminders, no-show recovery, and a 14-day post-tour lease-closing sequence in the prospect's preferred language.
+              </p>
+              <ul class="pillar-points">
+                <li>Instant SMS + email confirmation with 201 SW 10th St parking &amp; arrival guide</li>
+                <li>Automated tour reminders engineered to lift show rates across weekend slots</li>
+                <li>Post-tour floor-plan follow-up highlighting sunset views, wellness &amp; podcast studio</li>
+                <li>Zero extra headcount required from the on-site RealPage leasing desk</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="container">
+        <div class="eyebrow">GIL MARKETING · MIAMI, FL · 66 W FLAGLER ST #900</div>
+        <div class="ledger" style="margin-bottom:56px;">
+          <div class="ledger-cell">
+            <div class="ledger-label">Managed Ad Spend</div>
+            <div class="ledger-value gold">$30M+</div>
+            <div class="ledger-detail">Annual paid media managed across Meta and Google.</div>
+          </div>
+          <div class="ledger-cell">
+            <div class="ledger-label">Client Revenue</div>
+            <div class="ledger-value">$425M+</div>
+            <div class="ledger-detail">Tracked revenue across 100+ high-growth brands.</div>
+          </div>
+          <div class="ledger-cell">
+            <div class="ledger-label">Email &amp; SMS Revenue</div>
+            <div class="ledger-value">$40M+</div>
+            <div class="ledger-detail">Attributed to automated lifecycle and follow-up flows.</div>
+          </div>
+          <div class="ledger-cell">
+            <div class="ledger-label">Local Brickell Presence</div>
+            <div class="ledger-value">5 Min</div>
+            <div class="ledger-detail">Miami-based team available in person at 201 SW 10th St.</div>
+          </div>
+        </div>
+
+        <div class="closing-box">
+          <div>
+            <h2 class="closing-title">Walk Through the Q1 Brickell Lease-Up Plan</h2>
+            <p class="closing-copy">
+              Fifteen minutes to review the live 3D residence experience, finalize the Meta Ad Library creative audit, and map a 30-day bilingual acquisition and tour-nurture sprint for Magnus Brickell.
+            </p>
+          </div>
+          <div class="closing-actions">
+            <a class="btn-gold" href="https://cal.com/brandongil/15min" target="_blank" rel="noopener noreferrer">Book 15-Min Call on Cal.com</a>
+            <a class="link-underline" href="mailto:brandon@gil.marketing?subject=Magnus%20Brickell%20%E2%80%94%20Q1%20Lease-Up%20%26%203D%20World%20Walkthrough&amp;body=Hi%20Brandon%2C%0A%0AI%20reviewed%20the%20Magnus%20Brickell%203D%20residence%20world%20and%20Q1%20lease-up%20walkthrough.%20Let%27s%20connect%20on%20Brickell%20lease-up%20velocity%20and%20concession%20protection.%0A">brandon@gil.marketing &rarr;</a>
+            <a class="link-underline" href="../">&larr; Return to Magnus Brickell 3D World</a>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <span>Prepared by Brandon Gil · Gil Marketing · Gil Ventures LLC · 66 W Flagler St #900, Miami, FL</span>
+          <span>Public audit source: magnusbrickell.com (Dec 25, 2026) · 201 SW 10th St, Miami, FL 33130</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
