@@ -83,7 +83,7 @@
     groups.forEach(function (g, gi) {
       var list = visible.filter(function (e) { return e.cat === g.id; });
       if (!list.length) return;
-      html += '<section class="section" data-section="' + g.id + '"><div class="section-head"><h2><span>' + ["I", "II", "III", "IV"][cats.indexOf(g) - 1] + "</span>" + esc(g.label) + '</h2><span class="count">' + pad(list.length) + (list.length === 1 ? " entry" : " entries") + "</span></div>";
+      html += '<section class="section" data-section="' + g.id + '"><div class="section-head"><h2><span>' + ["I", "II", "III", "IV", "V", "VI"][cats.indexOf(g) - 1] + "</span>" + esc(g.label) + '</h2><span class="count">' + pad(list.length) + (list.length === 1 ? " entry" : " entries") + "</span></div>";
       list.forEach(function (e) { n += 1; html += entryHTML(e, n); });
       html += "</section>";
     });

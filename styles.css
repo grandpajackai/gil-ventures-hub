@@ -124,8 +124,9 @@ main{padding-bottom:clamp(56px,8vw,120px)}
 /* Tablet */
 @media (min-width:901px){
   .controls-row{gap:26px}
-  .search{flex-basis:230px;padding-right:22px}
-  .tabs{gap:22px;flex:1;justify-content:space-between}
+  .search{flex-basis:170px;padding-right:18px}
+  .tabs{gap:12px;flex:1;justify-content:space-between}
+  .tab{letter-spacing:.12em;gap:6px}
 }
 @media (min-width:901px) and (max-width:1360px){
   .tabs{gap:16px}
