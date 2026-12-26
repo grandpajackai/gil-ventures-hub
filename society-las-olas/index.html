@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Society Las Olas — Interactive Residence Tour · Fort Lauderdale</title>
+  <meta name="description" content="Explore Society Las Olas in downtown Fort Lauderdale. Step through the Las Olas Riverwalk arrival, resort pool deck, co-working lounge, sky fitness club, and corner sky-view residences." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/world.css" />
+</head>
+<body>
+  <main id="stage" data-scene="arrival">
+    <div id="camera">
+      <div id="frame">
+        <div id="screen" aria-hidden="true"></div>
+        <div id="layer" aria-label="Interactive spaces"></div>
+      </div>
+    </div>
+
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header id="topbar">
+      <div class="topbar-left">
+        <button id="back" type="button" hidden aria-label="Return to Las Olas Riverwalk Arrival">
+          <span class="arrow" aria-hidden="true">&larr;</span>
+          <span>Back to Arrival</span>
+        </button>
+        <div id="wordmark">
+          <span class="wm-title">SOCIETY LAS OLAS</span>
+          <span class="wm-sub">301 SW 1st Ave &middot; Fort Lauderdale</span>
+        </div>
+      </div>
+
+      <nav id="room-nav" aria-label="Destinations">
+        <button type="button" class="nav-link is-active" data-goto="arrival">Arrival</button>
+        <button type="button" class="nav-link" data-goto="pool">Pool Deck</button>
+        <button type="button" class="nav-link" data-goto="coworking">Co-Working &amp; Fitness</button>
+        <button type="button" class="nav-link" data-goto="residence">Residences</button>
+      </nav>
+
+      <div class="topbar-right">
+        <a href="tel:9542808449" class="quiet-link tel-link">954.280.8449</a>
+        <button id="open-tour-top" type="button" class="quiet-link accent-link">Private Tour</button>
+      </div>
+    </header>
+
+    <section id="caption" aria-live="polite">
+      <p id="cap-eyebrow"></p>
+      <h1 id="cap-title"></h1>
+      <p id="cap-body"></p>
+      <div id="residence-controls" hidden>
+        <div class="inline-row" id="fp-tabs" role="tablist" aria-label="Floorplans"></div>
+        <p id="fp-meta"></p>
+        <div class="inline-row" id="finish-tabs" role="tablist" aria-label="Interior finish palette">
+          <button type="button" class="editorial-tab is-active" data-finish="warm">Warm Oak &amp; Quartz</button>
+          <button type="button" class="editorial-tab" data-finish="coastal">Coastal Alabaster</button>
+        </div>
+      </div>
+      <div id="cap-actions"></div>
+    </section>
+
+    <div id="guide" aria-hidden="true">Select any marker to explore &middot; Drag to pan</div>
+
+    <div id="bottom-right">
+      <a href="walkthrough/index.html" class="quiet-link walkthrough-link">Executive Walkthrough</a>
+      <button id="mark" type="button" aria-label="Open destination directory" aria-haspopup="dialog">SLO</button>
+    </div>
+
+    <dialog id="directory" aria-label="Destination directory">
+      <div class="dialog-inner">
+        <div class="dialog-head">
+          <span class="dialog-eyebrow">SOCIETY LAS OLAS &middot; FORT LAUDERDALE</span>
+          <button type="button" class="dialog-close" data-close-dialog aria-label="Close directory">&times;</button>
+        </div>
+        <ul class="dir-list">
+          <li><button type="button" data-goto="arrival"><span class="dir-num">01</span><span class="dir-name">Las Olas Riverwalk Arrival</span><span class="dir-note">Porte-Coch&egrave;re &amp; Valet</span></button></li>
+          <li><button type="button" data-goto="pool"><span class="dir-num">02</span><span class="dir-name">Resort Pool Deck &amp; Social Club</span><span class="dir-note">Infinity Pool &middot; Outdoor Bar</span></button></li>
+          <li><button type="button" data-goto="coworking"><span class="dir-num">03</span><span class="dir-name">Co-Working Hub &amp; Sky Fitness</span><span class="dir-note">Espresso Bar &middot; Glass Gym</span></button></li>
+          <li><button type="button" data-goto="residence"><span class="dir-num">04</span><span class="dir-name">Corner Sky-View Residence</span><span class="dir-note">Floorplans &amp; Private Tour</span></button></li>
+        </ul>
+        <div class="dialog-foot">
+          <span>140 SW 2nd St &middot; 301 SW 1st Ave, Fort Lauderdale, FL 33301</span>
+          <a href="walkthrough/index.html" class="quiet-link">Executive Walkthrough &rarr;</a>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="tour-modal" aria-label="Schedule a private residence tour">
+      <div class="dialog-inner">
+        <div class="dialog-head">
+          <span class="dialog-eyebrow">PRIVATE LEASING GALLERY &middot; SOCIETY LAS OLAS</span>
+          <button type="button" class="dialog-close" data-close-tour aria-label="Close tour reservation">&times;</button>
+        </div>
+        <h2 class="modal-title">Reserve Your Private Tour</h2>
+        <p class="modal-sub">140 SW 2nd Street, Fort Lauderdale, FL 33301 &middot; Up to 3 months free on select residences.</p>
+        <form id="tour-form" novalidate>
+          <div class="field-grid">
+            <label class="field">
+              <span>Full Name</span>
+              <input type="text" name="name" required placeholder="Alex Morgan" autocomplete="name" />
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input type="email" name="email" required placeholder="alex@domain.com" autocomplete="email" />
+            </label>
+            <label class="field">
+              <span>Residence Type</span>
+              <select name="floorplan" id="tour-fp-select">
+                <option value="Jr 1 Bedroom (from $2,825)">Jr 1 Bedroom &mdash; from $2,825</option>
+                <option value="1 Bedroom (from $2,850)">1 Bedroom &mdash; from $2,850</option>
+                <option value="2 Bedroom (from $3,950)" selected>2 Bedroom &mdash; from $3,950</option>
+                <option value="2 Bedroom + Den (from $4,910)">2 Bedroom + Den &mdash; from $4,910</option>
+                <option value="3 Bedroom (from $5,100)">3 Bedroom &mdash; from $5,100</option>
+                <option value="Penthouse Loft">Penthouse Loft &mdash; Private Inquiry</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Preferred Tour Format</span>
+              <select name="format">
+                <option value="In-Person Riverwalk Gallery">In-Person Riverwalk Gallery</option>
+                <option value="Live Guided Video Walkthrough">Live Guided Video Walkthrough</option>
+              </select>
+            </label>
+          </div>
+          <div class="modal-actions">
+            <button type="submit" class="submit-link">Request Tour Confirmation &rarr;</button>
+            <a href="tel:9542808449" class="quiet-link">Or call 954.280.8449</a>
+          </div>
+          <p id="tour-feedback" class="tour-feedback" hidden></p>
+        </form>
+      </div>
+    </dialog>
+  </main>
+
+  <script src="assets/world.js"></script>
+</body>
+</html>
