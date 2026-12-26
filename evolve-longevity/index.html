@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Evolve Longevity — Miami Beach Coastal Sanctuary</title>
+  <meta name="description" content="Explore Evolve Longevity in Miami Beach's SoFi District — physician-led diagnostics, OXYPRO ULTRA 6500 hyperbaric recovery, custom IV therapy, regenerative medicine, and VIP longevity memberships." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/world.css" />
+</head>
+<body>
+  <main id="viewport" aria-label="Evolve Longevity 3D Clinic Sanctuary">
+    <div id="camera">
+      <div id="frame">
+        <div id="video-stage"></div>
+        <div class="film-vignette" aria-hidden="true"></div>
+        <div id="hotspots" aria-label="Interactive clinic doorways and clinical stations"></div>
+      </div>
+    </div>
+
+    <button id="back-btn" class="is-hidden" type="button" aria-label="Back to Arrival">← Back to Arrival</button>
+
+    <section id="caption" aria-live="polite"></section>
+
+    <div id="gesture-hint" aria-hidden="true">Select a doorway to enter</div>
+
+    <button id="monogram-btn" type="button" aria-haspopup="dialog" aria-controls="directory-dialog" aria-label="Open Evolve Longevity Room Directory">EVL</button>
+  </main>
+
+  <div id="overlay-backdrop" class="overlay-backdrop" aria-hidden="true"></div>
+
+  <!-- Quiet Bottom-Right Room Directory Dialog -->
+  <aside id="directory-dialog" role="dialog" aria-modal="true" aria-label="Evolve Longevity Room Directory">
+    <div class="dialog-head">
+      <span class="dialog-kicker">Evolve Longevity · SoFi Miami Beach</span>
+      <button type="button" class="icon-close" data-close-overlay aria-label="Close directory">&times;</button>
+    </div>
+    <ul id="directory-list" class="directory-list"></ul>
+    <div class="directory-footer">
+      <div class="dir-meta-line">555 Washington Avenue, Suite 260, Miami Beach, FL 33139<br />(645) 220-0575 · Mon–Sat 9AM–7PM</div>
+      <a class="dir-walkthrough" href="walkthrough/">Executive Growth Walkthrough →</a>
+    </div>
+  </aside>
+
+  <!-- Longevity Protocol Explorer Slide-Over (On-Demand) -->
+  <aside id="protocol-drawer" role="dialog" aria-modal="true" aria-label="Longevity Protocol Explorer">
+    <div class="drawer-header">
+      <div class="dialog-head" style="border-bottom:0; padding-bottom:0; margin-bottom:0;">
+        <span class="dialog-kicker">Physician-Supervised Clinical Menu</span>
+        <button type="button" class="icon-close" data-close-overlay aria-label="Close protocol explorer">&times;</button>
+      </div>
+      <h2 class="drawer-title">Longevity Protocols &amp; VIP Plans</h2>
+      <div id="drawer-tabs" class="drawer-tabs" role="tablist"></div>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <!-- Book Private Consultation Modal -->
+  <aside id="consult-modal" role="dialog" aria-modal="true" aria-label="Book Private Physician Consultation">
+    <div class="dialog-head" style="border-bottom:0; padding-bottom:0; margin-bottom:0;">
+      <span class="dialog-kicker">SoFi District · Miami Beach</span>
+      <button type="button" class="icon-close" data-close-overlay aria-label="Close consultation modal">&times;</button>
+    </div>
+    <h2 class="modal-title">Complimentary Physician Consultation</h2>
+    <p class="modal-lead">Meet with our medical team at 555 Washington Avenue, Suite 260 to review your baseline biomarkers and build a personalized longevity roadmap.</p>
+
+    <form id="consult-form">
+      <div class="field-group">
+        <label class="field-label" for="consult-name">Full Name</label>
+        <input class="field-input" id="consult-name" type="text" placeholder="Your name" required />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="consult-email">Email Address</label>
+        <input class="field-input" id="consult-email" type="email" placeholder="you@domain.com" required />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="consult-interest">Primary Clinical Focus</label>
+        <select class="field-select" id="consult-interest">
+          <option value="Complimentary Physician Consultation">Complimentary Physician Consultation</option>
+          <option value="Full Blood Panel (100+ Biomarkers)">Full Blood Panel (100+ Biomarkers)</option>
+          <option value="Bio Resonant NeuroScan (From $300)">Bio Resonant NeuroScan (From $300)</option>
+          <option value="OXYPRO ULTRA 6500 Hyperbaric Chamber ($200)">OXYPRO ULTRA 6500 Hyperbaric Chamber ($200)</option>
+          <option value="EBOO Therapy ($1,600/session)">EBOO Therapy ($1,600/session)</option>
+          <option value="Custom IV Vitamin Therapy">Custom IV Vitamin Therapy</option>
+          <option value="Regenerative Medicine &amp; Peptides">Regenerative Medicine &amp; Peptides</option>
+          <option value="VIP Longevity Membership">VIP Longevity Membership ($6K–$25K/yr)</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button type="submit" class="btn-primary-line">Request Consultation</button>
+        <a class="editorial-link" href="https://www.evolvelongevity.co/book-consultation" target="_blank" rel="noopener noreferrer">Official Clinic Booking Desk →</a>
+      </div>
+    </form>
+
+    <div id="consult-confirm" class="modal-confirm" role="status"></div>
+
+    <div class="modal-clinic-details">
+      555 Washington Avenue, Suite 260, Miami Beach, FL 33139<br />
+      Direct Line: (645) 220-0575 · support@evolvelongevity.co<br />
+      Mon–Sat: 9AM–7PM · Sun: By Appointment
+    </div>
+  </aside>
+
+  <script src="assets/world.js"></script>
+</body>
+</html>
