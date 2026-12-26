@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaGenix — Executive Growth Walkthrough | Gil Marketing</title>
+  <meta name="description" content="Compliant restricted-health paid acquisition, filmed 3D private-clinic trust architecture, and automated patient onboarding &amp; quarterly lab-panel retention flows for NovaGenix." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0a09;
+      --surface: #12100e;
+      --ink: #f3ede3;
+      --ink-soft: #d9cfc0;
+      --ink-muted: #9e9383;
+      --gold: #d6b888;
+      --line: rgba(243, 237, 227, 0.16);
+      --line-strong: rgba(214, 184, 136, 0.45);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1140px, 88vw);
+      margin: 0 auto;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--line);
+      padding: 24px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink-soft);
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 3px;
+      transition: color 0.25s ease;
+    }
+
+    .back-link:hover { color: var(--gold); }
+
+    .brand-note {
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .hero {
+      padding: clamp(56px, 8vw, 108px) 0 clamp(48px, 6vw, 84px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero h1 {
+      margin: 0 0 24px;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(42px, 6.2vw, 76px);
+      line-height: 1.02;
+      letter-spacing: -0.015em;
+      max-width: 920px;
+    }
+
+    .hero-lead {
+      margin: 0 0 36px;
+      max-width: 680px;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--ink-soft);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 14px 26px;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: #0b0a09;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--gold);
+    }
+
+    .link-underline {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      color: var(--ink);
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 3px;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .link-underline:hover {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    .visual-strip {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .strip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .strip-figure { margin: 0; }
+
+    .strip-figure img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      border: 1px solid var(--line);
+    }
+
+    .strip-figure figcaption {
+      margin-top: 12px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .section {
+      padding: clamp(54px, 7vw, 92px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0 0 12px;
+    }
+
+    .section-title {
+      margin: 0 0 16px;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(32px, 3.6vw, 46px);
+      line-height: 1.08;
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--ink-muted);
+    }
+
+    .ledger { border-top: 1px solid var(--line); }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 28px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ledger-label {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding-top: 4px;
+    }
+
+    .ledger-content h3 {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 26px;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .ledger-content p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--ink-soft);
+    }
+
+    .closing { padding: clamp(64px, 8vw, 104px) 0; }
+
+    .closing-inner {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .closing h2 {
+      margin: 0 0 14px;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(34px, 4.4vw, 54px);
+      line-height: 1.06;
+      max-width: 660px;
+    }
+
+    .closing p {
+      margin: 0;
+      max-width: 580px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--ink-soft);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 42px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 900px) {
+      .section-grid { grid-template-columns: 1fr; gap: 32px; }
+      .strip-grid { grid-template-columns: 1fr; }
+      .ledger-row { grid-template-columns: 1fr; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="back-link" href="../">&larr;&nbsp;&nbsp;Return to 3D Clinic World</a>
+      <span class="brand-note">Prepared by Gil Marketing &middot; December 2026</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Executive Growth Walkthrough &middot; NovaGenix · Jupiter, FL</p>
+        <h1>Compliant Paid Acquisition &amp; Patient Lifetime Value Architecture</h1>
+        <p class="hero-lead">
+          NovaGenix already owns the hardest asset in hormone and longevity medicine: a decade of physician-led credibility in Jupiter with Dr. Timothy W. Mackey, BBB A+ accreditation, and statewide Florida telehealth reach. This walkthrough outlines how pairing a cinema-grade digital arrival with policy-safe paid acquisition and automated quarterly lab-panel retention flows turns Q1 demand into compounding patient revenue.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://cal.com/brandongil/15min" target="_blank" rel="noopener">Book 15-Minute Walkthrough</a>
+          <a class="link-underline" href="mailto:brandon@gil.marketing?subject=NovaGenix%20%E2%80%94%20Q1%20Private%20Clinic%20Growth%20Walkthrough&amp;body=Hi%20Brandon%2C%0A%0AI%20reviewed%20the%20NovaGenix%203D%20clinic%20experience%20and%20executive%20walkthrough.%20Let%27s%20connect%20on%20Q1%20paid%20acquisition%20and%20patient%20retention%20for%20our%20Jupiter%20clinic%20and%20Florida%20telehealth%20program.">Email brandon@gil.marketing</a>
+          <a class="link-underline" href="../">Explore 3D Clinic Experience &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="visual-strip" aria-label="Interactive Clinic World Preview">
+      <div class="wrap">
+        <div class="strip-grid">
+          <figure class="strip-figure">
+            <img src="../assets/media/arrival-poster.jpg" alt="NovaGenix Jupiter private clinic architectural arrival" />
+            <figcaption>01 &middot; Palm Beach Private Arrival</figcaption>
+          </figure>
+          <figure class="strip-figure">
+            <img src="../assets/media/diagnostics-poster.jpg" alt="Biomarker diagnostics and lab suite" />
+            <figcaption>02 &middot; Biomarker Diagnostics Suite</figcaption>
+          </figure>
+          <figure class="strip-figure">
+            <img src="../assets/media/consultation-poster.jpg" alt="Physician consultation lounge" />
+            <figcaption>03 &middot; Physician Consultation Lounge</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap section-grid">
+        <div>
+          <p class="section-kicker">01 &middot; Public Baseline</p>
+          <h2 class="section-title">Verified Snapshot Heading Into Q1</h2>
+          <p class="section-sub">Observations gathered strictly from public web pages and the Meta Ad Library on December 25, 2026.</p>
+        </div>
+        <div class="ledger">
+          <div class="ledger-row">
+            <div class="ledger-label">Meta Ad Library</div>
+            <div class="ledger-content">
+              <h3>0 Active US Ads Detected</h3>
+              <p>As of December 25, 2026, no active US ads were detected on the NovaGenix Page (@NovaGenixJupiter) or novagenix.org entering the peak Q1 men&rsquo;s TRT, women&rsquo;s hormone care, and medical weight management window.</p>
+            </div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-label">Tracking &amp; Attribution</div>
+            <div class="ledger-content">
+              <h3>No Meta Pixel or Lifecycle Script Detected</h3>
+              <p>Public HTML inspection on novagenix.org showed an email signup field, but no detected Meta Pixel or automated email/SMS retention script—leaving high-intent site visitors without structured follow-up.</p>
+            </div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-label">Core Advantage</div>
+            <div class="ledger-content">
+              <h3>Local Trust Plus Statewide Florida Telehealth</h3>
+              <p>Unlike faceless national telehealth mills, NovaGenix pairs a physical Jupiter clinic (609 N Hepburn Ave Ste 106) and named Medical Director with statewide Florida eligibility—an ideal foundation for high-trust paid media.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap section-grid">
+        <div>
+          <p class="section-kicker">02 &middot; Growth System</p>
+          <h2 class="section-title">Three-Pillar Restricted-Health Architecture</h2>
+          <p class="section-sub">Built specifically for regulated health and wellness categories where policy compliance and post-click patient retention drive unit economics.</p>
+        </div>
+        <div class="ledger">
+          <div class="ledger-row">
+            <div class="ledger-label">Pillar I &middot; Acquisition</div>
+            <div class="ledger-content">
+              <h3>Meta &amp; Google Policy-Safe Paid Media</h3>
+              <p>Education-led creative framing focused on physician oversight, lab-first evaluation, and transparent care—avoiding restricted-category triggers (no body-shaming, no unverified medical claims, and privacy-conscious conversion architecture that keeps protected health information out of ad platforms).</p>
+            </div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-label">Pillar II &middot; Experience</div>
+            <div class="ledger-content">
+              <h3>3D Private-Clinic Trust Sanctuary</h3>
+              <p>Instead of dropping cold paid clicks onto a generic intake form, prospects step directly into the filmed NovaGenix arrival, biomarker lab, and consultation lounge—pre-qualifying high-net-worth Jupiter and Florida patients before they submit an inquiry.</p>
+            </div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-label">Pillar III &middot; Retention</div>
+            <div class="ledger-content">
+              <h3>Automated Onboarding &amp; Quarterly Lab-Panel Flows</h3>
+              <p>What happens after the click is where lifetime value compounds: pre-consultation education emails/SMS that lift show rates, bloodwork &amp; outside-lab submission reminders, 30/60/90-day onboarding check-ins, and automated quarterly lab-panel &amp; protocol renewal nudges.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap section-grid">
+        <div>
+          <p class="section-kicker">03 &middot; Execution</p>
+          <h2 class="section-title">90-Day Rollout Sequence</h2>
+          <p class="section-sub">A disciplined implementation cadence designed to launch cleanly without disrupting current clinic operations.</p>
+        </div>
+        <div class="ledger">
+          <div class="ledger-row">
+            <div class="ledger-label">Days 1&ndash;30</div>
+            <div class="ledger-content">
+              <h3>Compliance Foundation &amp; Owned Lifecycle Flows</h3>
+              <p>Deploy privacy-safe attribution, connect the consultation &amp; lab intake pathway, and activate automated pre-consult education, lab-reminder, and quarterly follow-up email/SMS sequences.</p>
+            </div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-label">Days 31&ndash;60</div>
+            <div class="ledger-content">
+              <h3>Palm Beach County &amp; Florida Telehealth Launch</h3>
+              <p>Launch geo-segmented Meta and Google campaigns separating Jupiter in-clinic high-intent demand from statewide Florida telehealth across Men&rsquo;s TRT, Women&rsquo;s Hormone Care, and Peptide Therapy.</p>
+            </div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-label">Days 61&ndash;90</div>
+            <div class="ledger-content">
+              <h3>LTV Compounding &amp; Reactivation</h3>
+              <p>Optimize creative toward completed lab evaluations and active plans, layer in lapsed-inquiry reactivation sequences, and scale winning ad sets with controlled acquisition cost.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap closing-inner">
+        <div>
+          <p class="eyebrow">Next Step &middot; Gil Marketing</p>
+          <h2>Walk Through the System in 15 Minutes</h2>
+          <p>We can review the 3D clinic experience, your Q1 Palm Beach &amp; Florida telehealth acquisition plan, and the exact email/SMS retention flows live—with zero obligation.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://cal.com/brandongil/15min" target="_blank" rel="noopener">Schedule on Cal.com</a>
+          <a class="link-underline" href="mailto:brandon@gil.marketing?subject=NovaGenix%20%E2%80%94%20Q1%20Private%20Clinic%20Growth%20Walkthrough">brandon@gil.marketing</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+      <span>Gil Marketing &middot; Prepared exclusively for NovaGenix (Jupiter, FL)</span>
+      <span><a class="link-underline" href="../">&larr; Back to NovaGenix 3D World</a></span>
+    </div>
+  </footer>
+</body>
+</html>
