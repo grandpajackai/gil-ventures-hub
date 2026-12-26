@@ -335,20 +335,134 @@ window.HUB = {
     },
     {
       "cat": "worlds",
-      "thumb": "tropical",
-      "title": "Tropical Madness",
-      "place": "FROZEN — AWAITING PAYMENT (NO FURTHER CREDITS)",
-      "desc": "Photoreal cinematic flavor world and storefront for the Tropical Madness chip brand. FROZEN — AWAITING PAYMENT (NO FURTHER CREDITS).",
-      "tags": "tropical madness chips plantain snack cpg dtc food beverage frozen awaiting payment",
+      "thumb": "brez",
+      "title": "BRĒZ",
+      "place": "West Palm Beach · Functional Social Tonic",
+      "desc": "Twilight botanical arrival, tasting bar, conservatory and lounge for the BRĒZ functional social tonic, built for Dry January acquisition.",
+      "tags": "brez functional social tonic dry january west palm beach botanical restricted dtc",
       "links": [
         {
           "label": "Enter the World",
-          "url": "https://grandpajackai.github.io/tropical-madness-world/",
+          "url": "https://grandpajackai.github.io/gil-ventures-hub/brez-world/",
           "primary": true
         },
         {
           "label": "Executive Walkthrough",
-          "url": "https://grandpajackai.github.io/tropical-madness-world/walkthrough/"
+          "url": "https://grandpajackai.github.io/gil-ventures-hub/brez-world/walkthrough/"
+        }
+      ]
+    },
+    {
+      "cat": "worlds",
+      "thumb": "magnus",
+      "title": "Magnus Brickell",
+      "place": "Brickell, Miami · Luxury Multifamily Lease-Up",
+      "desc": "Twilight arrival, rooftop pool and skyline residence for the brand-new Magnus Brickell luxury residences.",
+      "tags": "magnus brickell miami multifamily lease-up residences",
+      "links": [
+        {
+          "label": "Enter the World",
+          "url": "https://grandpajackai.github.io/gil-ventures-hub/magnus-brickell/",
+          "primary": true
+        },
+        {
+          "label": "Executive Walkthrough",
+          "url": "https://grandpajackai.github.io/gil-ventures-hub/magnus-brickell/walkthrough/"
+        }
+      ]
+    },
+    {
+      "cat": "worlds",
+      "thumb": "evolve",
+      "title": "Evolve Longevity",
+      "place": "SoFi, Miami Beach · Concierge Longevity Clinic",
+      "desc": "Coastal sanctuary arrival, diagnostics suite and recovery lounge for the Evolve Longevity concierge clinic.",
+      "tags": "evolve longevity miami beach sofi trt peptide concierge clinic medspa",
+      "links": [
+        {
+          "label": "Enter the World",
+          "url": "https://grandpajackai.github.io/gil-ventures-hub/evolve-longevity/",
+          "primary": true
+        },
+        {
+          "label": "Executive Walkthrough",
+          "url": "https://grandpajackai.github.io/gil-ventures-hub/evolve-longevity/walkthrough/"
+        }
+      ]
+    },
+    {
+      "cat": "worlds",
+      "thumb": "azure",
+      "title": "Azure Yacht Group",
+      "place": "Fort Lauderdale · Yacht Charter & Brokerage",
+      "desc": "Twilight boarding pier, aft deck champagne lounge, main salon brokerage showcase and flybridge charter desk.",
+      "tags": "azure yacht group fort lauderdale charter brokerage marine",
+      "links": [
+        {
+          "label": "Enter the World",
+          "url": "https://grandpajackai.github.io/gil-ventures-hub/azure-yacht-group/",
+          "primary": true
+        },
+        {
+          "label": "Executive Walkthrough",
+          "url": "https://grandpajackai.github.io/gil-ventures-hub/azure-yacht-group/walkthrough/"
+        }
+      ]
+    },
+    {
+      "cat": "worlds",
+      "thumb": "odyssey",
+      "title": "Odyssey Functional Energy",
+      "place": "Fort Lauderdale · Functional Mushroom & Clean-Energy DTC",
+      "desc": "Coastal botanical house with the tasting bar, mycology and clean-energy lab, and performance lounge.",
+      "tags": "odyssey functional energy mushroom lions mane cordyceps dtc fort lauderdale",
+      "links": [
+        {
+          "label": "Enter the World",
+          "url": "https://grandpajackai.github.io/gil-ventures-hub/odyssey-energy/",
+          "primary": true
+        },
+        {
+          "label": "Executive Walkthrough",
+          "url": "https://grandpajackai.github.io/gil-ventures-hub/odyssey-energy/walkthrough/"
+        }
+      ]
+    },
+    {
+      "cat": "worlds",
+      "thumb": "ryanhughes",
+      "title": "Ryan Hughes Design Build",
+      "place": "Tampa Bay · Luxury Outdoor Living",
+      "desc": "Waterfront estate motor court, infinity pool and fire-bowl deck, outdoor culinary pavilion and private design atelier.",
+      "tags": "ryan hughes design build tampa bay outdoor living luxury design build",
+      "links": [
+        {
+          "label": "Enter the World",
+          "url": "https://grandpajackai.github.io/gil-ventures-hub/ryan-hughes-design/",
+          "primary": true
+        },
+        {
+          "label": "Executive Walkthrough",
+          "url": "https://grandpajackai.github.io/gil-ventures-hub/ryan-hughes-design/walkthrough/"
+        }
+      ]
+    },
+    {
+      "cat": "worlds",
+      "thumb": "uptown550",
+      "title": "Uptown 550 on Brooklyn",
+      "place": "Uptown Charlotte · 550-Unit Luxury Tower Lease-Up",
+      "desc": "Twilight porte-cochère arrival, elevated resort pool and skyline deck, corner skyline residence and Level 21 sky lounge.",
+      "tags": "uptown 550 brooklyn charlotte multifamily lease-up tower residences",
+      "links": [
+        {
+          "label": "Enter the World",
+          "url": "https://grandpajackai.github.io/gil-ventures-hub/uptown-550/",
+          "primary": true
+        },
+        {
+          "label": "Executive Walkthrough",
+          "url": "https://grandpajackai.github.io/gil-ventures-hub/uptown-550/walkthrough/"
         }
       ]
     },
@@ -719,6 +833,51 @@ window.HUB = {
         {
           "label": "View System Index",
           "url": "https://grandpajackai.github.io/gil-ventures-hub/local-systems/#linkedin-engine",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "cat": "local",
+      "thumb": "contentengine",
+      "title": "Open-Loop Content Script & Repurposing Engine",
+      "place": "Open-Loop Script Engine · 14-Day Multi-Channel Queue",
+      "desc": "Writes 45 to 60 second open-loop scripts, scores retention, and repurposes each approved script into LinkedIn posts, X threads and Beehiiv snippets for a 14-day Q1 queue. Folder: /workspace/gil-content-engine/",
+      "tags": "local mac zero credit content script open loop repurposing linkedin x beehiiv",
+      "links": [
+        {
+          "label": "View System Index",
+          "url": "https://grandpajackai.github.io/gil-ventures-hub/local-systems/#content-engine",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "cat": "local",
+      "thumb": "crmdashboard",
+      "title": "Agency CRM & Revenue Pipeline Dashboard",
+      "place": "Local SQLite CRM · Deal Pipeline · Scenario Modeler",
+      "desc": "Unifies audited prospects, battlecards, priority deals, live proof links and SkillMaxx sponsor inventory in a local SQLite database and an offline editorial ledger. Folder: /workspace/gil-crm-dashboard/",
+      "tags": "local mac zero credit crm pipeline dashboard sqlite revenue",
+      "links": [
+        {
+          "label": "View System Index",
+          "url": "https://grandpajackai.github.io/gil-ventures-hub/local-systems/#crm-dashboard",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "cat": "local",
+      "thumb": "onboarding",
+      "title": "Client Onboarding & Day-1 Kickoff Generator",
+      "place": "Onboarding Portal · Welcome Email · Kickoff Agenda",
+      "desc": "Generates a print-ready client onboarding portal, welcome and access-request email, Day-1 kickoff agenda and manifest the moment a client closes. Folder: /workspace/gil-client-onboarding/",
+      "tags": "local mac zero credit client onboarding kickoff portal",
+      "links": [
+        {
+          "label": "View System Index",
+          "url": "https://grandpajackai.github.io/gil-ventures-hub/local-systems/#client-onboarding",
           "primary": true
         }
       ]
