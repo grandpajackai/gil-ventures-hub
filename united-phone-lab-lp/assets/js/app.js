@@ -239,7 +239,7 @@
       var smsUrl = buildSmsHref(device, issue, 'Solicitud web');
       holdConfirm.innerHTML = '<strong>Solicitud lista para ' + name + '</strong><br>' +
         'Equipo: <strong>' + device + '</strong> (' + issue + ').<br>' +
-        'Puedes traerlo a <strong>12250 NW 7th Ave, Miami, FL 33168</strong>, llamar al <a href="tel:' + PHONE_RAW + '" style="color:#f2be6b;text-decoration:underline;">' + PHONE_DISPLAY + '</a> o <a href="' + smsUrl + '" style="color:#60a5fa;text-decoration:underline;">abrir SMS directo 24/7</a>.';
+        'Puedes traerlo a <strong>12250 NW 7th Ave, Miami, FL 33168</strong>, llamar al <a href="tel:' + PHONE_RAW + '" style="color:#E86400;text-decoration:underline;">' + PHONE_DISPLAY + '</a> o <a href="' + smsUrl + '" style="color:#0F1115;text-decoration:underline;">abrir SMS directo 24/7</a>.';
       holdConfirm.classList.add('show');
       holdForm.reset();
     });
