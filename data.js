@@ -92,12 +92,20 @@ window.HUB = {
       "title": "Anuel AA",
       "place": "El Arco · Real Hasta la Muerte",
       "desc": "Cinematic journey from 2018 Carolina, Puerto Rico to 2026: El Patio de Oro courtyard, the Real Hasta la Muerte Boutique, vinyl record shop and El Estudio.",
-      "tags": "anuel aa anuelaa rhlm real hasta la muerte puerto rico carolina music artist latin trap reggaeton el arco",
+      "tags": "anuel aa case study anuelaa rhlm real hasta la muerte puerto rico carolina music artist latin trap reggaeton el arco",
       "links": [
         {
           "label": "Enter the World",
           "url": "https://grandpajackai.github.io/anuel-aa-demo/",
           "primary": true
+        },
+        {
+          "label": "Read Case Study",
+          "url": "https://grandpajackai.github.io/gil-ventures-hub/case-studies/anuel-aa/"
+        },
+        {
+          "label": "Pitch Deck Slide",
+          "url": "https://grandpajackai.github.io/artist-world-pitch-hub/deck.html#slide-8"
         }
       ]
     },
