@@ -88,6 +88,21 @@ window.HUB = {
     },
     {
       "cat": "worlds",
+      "thumb": "anuel",
+      "title": "Anuel AA",
+      "place": "El Arco · Real Hasta la Muerte",
+      "desc": "Cinematic journey from 2018 Carolina, Puerto Rico to 2026: El Patio de Oro courtyard, the Real Hasta la Muerte Boutique, vinyl record shop and El Estudio.",
+      "tags": "anuel aa anuelaa rhlm real hasta la muerte puerto rico carolina music artist latin trap reggaeton el arco",
+      "links": [
+        {
+          "label": "Enter the World",
+          "url": "https://grandpajackai.github.io/anuel-aa-demo/",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "cat": "worlds",
       "thumb": "caonabo",
       "title": "Casa Caonabo",
       "place": "Caonabo Cigars · Vintage Dominican",
@@ -500,9 +515,9 @@ window.HUB = {
       "cat": "tools",
       "thumb": "artist",
       "title": "Artist World & Management Pitch Hub",
-      "place": "Music Management · Benny, Kevin Gates, Mike WiLL",
-      "desc": "Pitch hub presenting all three live artist worlds, with an 11-slide executive deck for label, management and artist conversations.",
-      "tags": "artist world pitch hub deck slides music management roster",
+      "place": "Music Management · Benny, Kevin Gates, Mike WiLL, Anuel AA",
+      "desc": "Pitch hub presenting all four live artist worlds, with an 11-slide executive deck for label, management and artist conversations.",
+      "tags": "artist world pitch hub deck slides music management roster anuel aa",
       "links": [
         {
           "label": "Open Pitch Hub",
