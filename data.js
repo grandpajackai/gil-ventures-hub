@@ -516,7 +516,7 @@ window.HUB = {
       "thumb": "artist",
       "title": "Artist World & Management Pitch Hub",
       "place": "Music Management · Benny, Kevin Gates, Mike WiLL, Anuel AA",
-      "desc": "Pitch hub presenting all four live artist worlds, with an 11-slide executive deck for label, management and artist conversations.",
+      "desc": "Pitch hub presenting all four live artist worlds, with a 12-slide executive deck for label, management and artist conversations.",
       "tags": "artist world pitch hub deck slides music management roster anuel aa",
       "links": [
         {
@@ -525,7 +525,7 @@ window.HUB = {
           "primary": true
         },
         {
-          "label": "Executive Deck (11 Slides)",
+          "label": "Executive Deck (12 Slides)",
           "url": "https://grandpajackai.github.io/artist-world-pitch-hub/deck.html"
         }
       ]
