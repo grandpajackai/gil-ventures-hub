@@ -111,6 +111,21 @@ window.HUB = {
     },
     {
       "cat": "worlds",
+      "thumb": "source",
+      "title": "The Source Accelerator",
+      "place": "Source Accelerator × VURT Revenue Sprint",
+      "desc": "Executive preview for The Source Groups, Slip-N-Slide Records and VURT: Source Accelerator infrastructure, VURT sponsor monetization and paid engagement options.",
+      "tags": "source accelerator vurt slip-n-slide prospect demo executive preview",
+      "links": [
+        {
+          "label": "Open the Demo",
+          "url": "https://grandpajackai.github.io/source-accelerator-demo/",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "cat": "worlds",
       "thumb": "caonabo",
       "title": "Casa Caonabo",
       "place": "Caonabo Cigars · Vintage Dominican",
@@ -674,7 +689,7 @@ window.HUB = {
         },
         {
           "label": "Growth Audit Walkthrough",
-          "url": "https://grandpajackai.github.io/united-phone-lab-showcase/walkthrough/"
+          "url": "https://grandpajackai.github.io/gil-ventures-hub/united-phone-lab-archive/walkthrough/"
         },
         {
           "label": "Spanish Landing",
@@ -682,7 +697,7 @@ window.HUB = {
         },
         {
           "label": "Launch Kit",
-          "url": "https://grandpajackai.github.io/united-phone-lab-showcase/launch-kit/"
+          "url": "https://grandpajackai.github.io/gil-ventures-hub/united-phone-lab-archive/launch-kit/"
         },
         {
           "label": "Spanish 24/7 Landing Page",

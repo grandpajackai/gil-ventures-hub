@@ -150,7 +150,7 @@
     ];
     bp.forEach(function (p) { lines.push("- " + p.days + " — " + p.name + ": " + p.desc); });
     lines.push("", "Property name / location: ", "Best time for a 15-minute lease-up audit: ");
-    lines.push("", "Modeled at https://grandpajackai.github.io/gil-multifamily-growth/");
+    lines.push("", "Modeled at https://grandpajackai.github.io/gil-ventures-hub/multifamily/");
     latestSummary = lines.join("\n");
 
     var href = "mailto:brandon@gil.marketing?subject=" +

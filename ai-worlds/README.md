@@ -8,7 +8,7 @@ Luxury-editorial service hub for Gil Marketing's three flagship offers:
 
 Includes the Interactive Scope & Engagement Architect, which builds a tailored engagement blueprint and pre-fills a scope brief email to brandon@gil.marketing.
 
-Live: https://grandpajackai.github.io/gil-ai-worlds-services/
+Live: https://grandpajackai.github.io/gil-ventures-hub/ai-worlds/
 
 Static site: `index.html`, `styles.css`, `app.js`, self-hosted fonts and images in `assets/`.
 QA: `python3 qa.py <base-url> <tag>` (Playwright).

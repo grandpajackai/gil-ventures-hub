@@ -242,7 +242,7 @@
     lines.push("");
     lines.push("About the brand / notes:");
     lines.push("");
-    lines.push("Sent from https://grandpajackai.github.io/gil-ai-worlds-services/");
+    lines.push("Sent from https://grandpajackai.github.io/gil-ventures-hub/ai-worlds/");
     return lines.join("\n");
   }
 
